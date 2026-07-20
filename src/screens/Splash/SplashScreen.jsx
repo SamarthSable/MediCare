@@ -1,0 +1,49 @@
+import { StyleSheet, Text, View } from 'react-native';
+import React from 'react';
+import Logo from '../../assets/svg/logo.svg';
+import { STRINGS } from '../../constants/Strings';
+import { FONTS } from '../../constants/Fonts';
+import { s, vs, ms } from 'react-native-size-matters';
+const SplashScreen = () => {
+  return (
+    <View style={styles.container}>
+      <Logo width={ms(130)} height={ms(130)} style={styles.logo} />
+      <Text style={styles.SplashTitle}>{STRINGS.SplashTitle1}</Text>
+      <Text style={styles.SplashTitle}>{STRINGS.SplashTitle2}</Text>
+      <Text style={styles.SplashSubTitle}>{STRINGS.SplashSubTitle}</Text>
+    </View>
+  );
+};
+
+export default SplashScreen;
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#2260FF',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  logo: {
+    margin: ms(16),
+  },
+  SplashTitle: {
+    fontFamily: FONTS.THIN,
+    color: '#fff',
+    fontSize: ms(48),
+    // width: s(142),
+    // height: vs(42),
+    lineHeight: ms(40),
+    textAlign: 'center',
+    padding: 0,
+    margin: 0,
+  },
+  SplashSubTitle: {
+    fontFamily: FONTS.SEMIBOLD,
+    color: '#fff',
+    fontSize: ms(12),
+    marginTop: ms(12),
+    width: s(142),
+    textAlign: 'center',
+  },
+});
