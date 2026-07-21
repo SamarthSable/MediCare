@@ -1,14 +1,27 @@
-import { StyleSheet, Text, View } from 'react-native';
 import React from 'react';
-import Vector from '../../assets/svg/Vector.svg';
+import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
 import { ms, vs } from 'react-native-size-matters';
+
+import Vector from '../../assets/svg/Vector.svg';
 import { FONTS } from '../../constants/Fonts';
 
 const Header = ({ title }) => {
+  const navigation = useNavigation();
+
   return (
     <View style={styles.container}>
-      <Vector />
+      <TouchableOpacity
+        style={styles.backButton}
+        onPress={() => navigation.goBack()}
+      >
+        <Vector />
+      </TouchableOpacity>
+
       <Text style={styles.title}>{title}</Text>
+
+      {/* Keeps the title centered */}
+      <View style={styles.backButton} />
     </View>
   );
 };
@@ -23,10 +36,15 @@ const styles = StyleSheet.create({
     paddingVertical: vs(16),
   },
 
+  backButton: {
+    width: ms(24),
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+
   title: {
-    // flex: 1,
+    flex: 1,
     textAlign: 'center',
-    marginLeft: ms(16),
     fontSize: ms(24),
     fontFamily: FONTS.SEMIBOLD,
     color: '#2260FF',

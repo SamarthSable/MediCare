@@ -20,20 +20,25 @@ import {
   useSafeAreaInsets,
 } from 'react-native-safe-area-context';
 
-import SplashScreen from './src/screens/Splash/SplashScreen';
-import WelcomeScreen from './src/screens/Welcome/WelcomeScreen';
-import LoginScreen from './src/screens/Auth/LoginScreen';
+import SetPassScreen from './src/screens/Auth/setpassword/SetPassScreen';
+import HomeScreen from './src/screens/Home/HomeScreen';
+import StackNavigator from './src/navigation/StackNavigator';
+import { NavigationContainer } from '@react-navigation/native';
 function App() {
   const isDarkMode = useColorScheme() === 'dark';
 
   return (
-    <SafeAreaProvider>
-      <SafeAreaView style={{ flex: 1 }}>
-        <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-        {/* <SplashScreen /> */}
-        {/* <WelcomeScreen /> */}
-        <LoginScreen />
-      </SafeAreaView>
+    <SafeAreaProvider style={{ flex: 1 }}>
+      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
+      {/* <SplashScreen /> */}
+      {/* <WelcomeScreen /> */}
+      {/* <LoginScreen /> */}
+      {/* <SignupScreen /> */}
+      {/* <SetPassScreen /> */}
+      {/* <HomeScreen /> */}
+      <NavigationContainer>
+        <StackNavigator />
+      </NavigationContainer>
     </SafeAreaProvider>
   );
 }

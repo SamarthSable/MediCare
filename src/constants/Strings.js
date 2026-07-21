@@ -6,4 +6,6 @@ export const STRINGS = {
   SIGN_UP: 'Sign Up',
   EMAIL_PLACEHOLDER: 'exaple@example.com',
   PASSWORD: '* * * * * * * *',
+  NEW_ACCOUNT: 'New Account',
+  SET_PASS: 'Set Password',
 };

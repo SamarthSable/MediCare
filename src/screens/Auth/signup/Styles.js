@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native';
 import { ms, vs, s } from 'react-native-size-matters';
-import { FONTS } from '../../constants/Fonts';
+import { FONTS } from '../../../constants/Fonts';
 
 const Styles = StyleSheet.create({
   container: {
@@ -32,16 +32,16 @@ const Styles = StyleSheet.create({
   formContainer: {
     width: '100%',
     paddingHorizontal: ms(24),
-    marginTop: vs(16),
+    // marginTop: vs(16),
   },
 
   inputLabel: {
     alignSelf: 'flex-start',
-    marginBottom: vs(8),
+    marginBottom: vs(4),
     fontFamily: FONTS.MEDIUM,
     color: '#000',
-    fontWeight: 'bold',
-    fontSize: s(20),
+    // fontWeight: 'bold',
+    fontSize: s(18),
   },
 
   forgotPassword: {
@@ -75,6 +75,10 @@ const Styles = StyleSheet.create({
     marginTop: vs(20),
     fontFamily: FONTS.REGULAR,
     color: '#000',
+  },
+  loginLink: {
+    color: '#2260FF',
+    fontFamily: FONTS.MEDIUM,
   },
 });
 

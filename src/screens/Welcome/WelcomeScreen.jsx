@@ -5,7 +5,7 @@ import WelLogo from '../../assets/svg/WelLogo';
 import { STRINGS } from '../../constants/Strings';
 import { ms, vs } from 'react-native-size-matters';
 import CustomButton from '../../components/common/CustomButton';
-export default function WelcomeScreen() {
+export default function WelcomeScreen({ navigation }) {
   return (
     <View style={Styles.container}>
       <View style={Styles.contentContainer}>
@@ -20,12 +20,16 @@ export default function WelcomeScreen() {
       </View>
 
       <View style={Styles.buttonContainer}>
-        <CustomButton text={STRINGS.LOG_IN} />
+        <CustomButton
+          text={STRINGS.LOG_IN}
+          onPress={() => navigation.navigate('Login')}
+        />
 
         <CustomButton
           text={STRINGS.SIGN_UP}
           buttonStyle={Styles.secondaryButton}
           textStyle={Styles.secondaryText}
+          onPress={() => navigation.navigate('SignUp')}
         />
       </View>
     </View>

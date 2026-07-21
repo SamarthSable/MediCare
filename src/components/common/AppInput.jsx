@@ -1,6 +1,13 @@
-import { StyleSheet, TextInput, TouchableOpacity, View } from 'react-native';
+// React imports
 import React from 'react';
+
+// React Native imports
+import { StyleSheet, TextInput, TouchableOpacity, View } from 'react-native';
+
+// Third-party imports
 import { ms, vs } from 'react-native-size-matters';
+
+// Constants
 import { FONTS } from '../../constants/Fonts';
 
 const AppInput = ({
@@ -10,9 +17,12 @@ const AppInput = ({
   keyboardType = 'default',
   secureTextEntry = false,
   rightIcon,
+  onRightIconPress,
+  ...props
 }) => {
   return (
     <View style={styles.container}>
+      {/* Input Field */}
       <TextInput
         style={styles.input}
         placeholder={placeholder}
@@ -21,10 +31,16 @@ const AppInput = ({
         onChangeText={onChangeText}
         keyboardType={keyboardType}
         secureTextEntry={secureTextEntry}
+        {...props}
       />
 
+      {/* Right Icon (Eye, Search, etc.) */}
       {rightIcon && (
-        <TouchableOpacity style={styles.iconContainer}>
+        <TouchableOpacity
+          style={styles.iconContainer}
+          onPress={onRightIconPress}
+          activeOpacity={0.7}
+        >
           {rightIcon}
         </TouchableOpacity>
       )}
@@ -37,13 +53,11 @@ export default AppInput;
 const styles = StyleSheet.create({
   container: {
     width: '100%',
-    height: vs(40),
+    height: vs(36),
     backgroundColor: '#ECF1FF',
     borderRadius: ms(16),
-
     flexDirection: 'row',
     alignItems: 'center',
-
     paddingHorizontal: ms(16),
     marginBottom: vs(10),
   },

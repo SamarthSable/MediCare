@@ -1,10 +1,17 @@
 import { StyleSheet, Text, View } from 'react-native';
-import React from 'react';
+import React, { useEffect } from 'react';
 import Logo from '../../assets/svg/logo.svg';
 import { STRINGS } from '../../constants/Strings';
 import { FONTS } from '../../constants/Fonts';
 import { s, vs, ms } from 'react-native-size-matters';
-const SplashScreen = () => {
+const SplashScreen = ({ navigation }) => {
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      navigation.replace('Welcome'); // Navigate after 2 seconds
+    }, 2000);
+
+    return () => clearTimeout(timer); // Cleanup
+  }, [navigation]);
   return (
     <View style={styles.container}>
       <Logo width={ms(130)} height={ms(130)} style={styles.logo} />
