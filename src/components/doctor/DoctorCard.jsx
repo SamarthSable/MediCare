@@ -6,54 +6,72 @@ import Star from '../../assets/svg/Star.svg';
 import Chat from '../../assets/svg/Chat.svg';
 import Heart from '../../assets/svg/Heart.svg';
 import QuestionMark from '../../assets/svg/QuestionMark.svg';
-
+import ProfessionalHeader from '../doctor/ProfessionalHeader';
+import FavoriteFooter from '../doctor/FavoriteFooter';
+import DoctorFooter from '../doctor/DoctorFooter';
 import { FONTS } from '../../constants/Fonts';
-
-export default function DoctorCard() {
+export default function DoctorCard({ doctor, varient, setDoctorInfo }) {
   return (
     <View style={styles.container}>
-      {/* Doctor Image */}
-      <Image
-        source={require('../../assets/images/Doctor1.png')}
-        style={styles.image}
-      />
+      <Image source={{ uri: doctor.avatar }} style={styles.image} />
 
-      {/* Doctor Details */}
       <View style={styles.content}>
-        <View style={styles.info}>
-          <Text style={styles.name}>Dr. Olivia Turner, M.D.</Text>
-          <Text style={styles.dept}>Dermato-Endocrinology</Text>
+        {(varient === 'Rating' || varient === 'Favorite') && (
+          <ProfessionalHeader doctor={doctor} varient={varient} />
+        )}
+        <View
+          style={[
+            styles.info,
+            ['Doctor', 'Male', 'Female'].includes(varient) && {
+              backgroundColor: '#CAD6FF',
+            },
+          ]}
+        >
+          <View>
+            <Text style={styles.name}>{doctor.name}</Text>
+            <Text style={styles.dept}>{doctor.department}</Text>
+          </View>
+          {varient === 'Favorite' && (
+            <Heart color="#2260FF" fill="#2260FF" height={18} width={18} />
+          )}
         </View>
+        {varient === 'Home' && (
+          <View style={styles.bottomRow}>
+            <View style={styles.ratingRow}>
+              <View style={styles.badge}>
+                <Star color="#2260FF" />
+                <Text style={styles.badgeText}>
+                  {doctor.ratings.toFixed(1)}
+                </Text>
+              </View>
 
-        <View style={styles.bottomRow}>
-          {/* Rating */}
-          <View style={styles.badge}>
-            <Star />
-            <Text style={styles.badgeText}>4.5</Text>
-          </View>
-
-          {/* Reviews */}
-          <View style={styles.badge}>
-            <Chat />
-            <Text style={styles.badgeText}>40</Text>
-          </View>
-
-          {/* Action Icons */}
-          <View style={styles.iconRow}>
-            <View style={styles.iconCircle}>
-              <QuestionMark />
+              <View style={styles.badge}>
+                <Chat color="#2260FF" />
+                <Text style={styles.badgeText}>{doctor.comments}</Text>
+              </View>
             </View>
+            <View style={styles.iconRow}>
+              <View style={styles.iconCircle}>
+                <QuestionMark />
+              </View>
 
-            <View style={styles.iconCircle}>
-              <Heart />
+              <View style={styles.iconCircle}>
+                <Heart color="#2260FF" />
+              </View>
             </View>
           </View>
-        </View>
+        )}
+        {varient === 'Favorite' && <FavoriteFooter />}
+        {(varient === 'Doctor' ||
+          varient === 'Male' ||
+          varient === 'Female' ||
+          varient === 'Rating') && (
+          <DoctorFooter doctor={doctor} setDoctorInfo={setDoctorInfo} />
+        )}
       </View>
     </View>
   );
 }
-
 const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
@@ -62,13 +80,16 @@ const styles = StyleSheet.create({
     borderRadius: ms(17),
     width: '85%',
     gap: s(15),
-    alignItems: 'center',
+    alignSelf: 'center',
+    marginVertical: vs(10),
   },
 
   image: {
     width: s(58),
     height: vs(50),
     resizeMode: 'cover',
+    borderRadius: ms(40),
+    alignSelf: 'center',
   },
 
   content: {
@@ -79,6 +100,9 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
     padding: ms(8),
     borderRadius: ms(17),
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
   },
 
   name: {
@@ -100,7 +124,10 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     marginTop: vs(2),
   },
-
+  ratingRow: {
+    flexDirection: 'row',
+    gap: ms(8),
+  },
   badge: {
     flexDirection: 'row',
     alignItems: 'center',

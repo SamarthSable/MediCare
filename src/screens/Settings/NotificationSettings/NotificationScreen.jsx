@@ -1,13 +1,13 @@
-import { View, Text } from 'react-native';
+import { View, Text, StyleSheet } from 'react-native';
 import React from 'react';
-import Notification from '../../components/common/Notification';
+import Notification from '../../../components/common/Notification';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import Header from '../../components/common/Header';
+import Header from '../../../components/common/Header';
 export default function NotificationScreen() {
   return (
-    <SafeAreaView style={{ flex: 1 }}>
+    <SafeAreaView style={Styles.container}>
       <View>
-        <Header title={'Notification Setting'} />{' '}
+        <Header title={'Notification Setting'} />
         <Notification title={'General Notification'} />
         <Notification title={'Sound'} />
         <Notification title={'Sound Call'} />
@@ -20,3 +20,10 @@ export default function NotificationScreen() {
     </SafeAreaView>
   );
 }
+const Styles = StyleSheet.create({
+  container: {
+    flex: 1,
+
+    backgroundColor: '#FFFFFF',
+  },
+});

@@ -6,9 +6,7 @@ import { FONTS } from '../../constants/Fonts';
 import { s, vs, ms } from 'react-native-size-matters';
 const SplashScreen = ({ navigation }) => {
   useEffect(() => {
-    const timer = setTimeout(() => {
-      navigation.replace('Welcome'); // Navigate after 2 seconds
-    }, 2000);
+    const timer = setTimeout(() => {}, 2000);
 
     return () => clearTimeout(timer); // Cleanup
   }, [navigation]);

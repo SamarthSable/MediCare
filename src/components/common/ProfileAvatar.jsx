@@ -1,22 +1,21 @@
 import React from 'react';
 import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import Ionicons from 'react-native-vector-icons/Ionicons';
 
+import Edit from '../../assets/icons/Edit.svg';
+import { useSelector } from 'react-redux';
 export default function ProfileAvatar() {
+  const user = useSelector(state => state.auth.user);
   return (
     <View style={styles.container}>
       <View>
-        <Image
-          source={require('../../assets/images/Doctor1.png')}
-          style={styles.image}
-        />
+        <Image source={{ uri: user.avatar }} style={styles.image} />
 
         <TouchableOpacity style={styles.editButton}>
-          <Ionicons name="create-outline" color="#fff" size={16} />
+          <Edit />
         </TouchableOpacity>
       </View>
 
-      <Text style={styles.name}>John Doe</Text>
+      <Text style={styles.name}>{user.name}</Text>
     </View>
   );
 }

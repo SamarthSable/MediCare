@@ -1,11 +1,12 @@
 import { StyleSheet } from 'react-native';
 import { ms, vs, s } from 'react-native-size-matters';
 import { FONTS } from '../../../constants/Fonts';
-
+import Colors from '../../../constants/GloablStyle';
 const Styles = StyleSheet.create({
   container: {
     flex: 1,
     alignItems: 'center',
+    backgroundColor: '#FFFFFF',
   },
 
   welcomeContainer: {
@@ -17,7 +18,7 @@ const Styles = StyleSheet.create({
   welcomeTitle: {
     fontFamily: FONTS.SEMIBOLD,
     fontSize: ms(28),
-    color: '#2260FF',
+    color: Colors.PRIMARY,
   },
 
   welcomeDescription: {
@@ -46,9 +47,12 @@ const Styles = StyleSheet.create({
 
   forgotPassword: {
     alignSelf: 'flex-end',
-
+    marginTop: 4,
+    color: Colors.PRIMARY,
     fontFamily: FONTS.MEDIUM,
-    color: '#2260FF',
+    fontSize: ms(14),
+    textDecorationLine: 'underline',
+    textDecorationColor: Colors.PRIMARY,
   },
 
   bottomContainer: {
@@ -77,7 +81,7 @@ const Styles = StyleSheet.create({
     color: '#000',
   },
   signupLink: {
-    color: '#2260FF',
+    color: Colors.PRIMARY,
     fontFamily: FONTS.MEDIUM,
   },
 });

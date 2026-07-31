@@ -6,49 +6,28 @@
  */
 
 import React from 'react';
-import {
-  StatusBar,
-  StyleSheet,
-  Text,
-  useColorScheme,
-  View,
-} from 'react-native';
-import { NewAppScreen } from '@react-native/new-app-screen';
-import {
-  SafeAreaProvider,
-  SafeAreaView,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
-
-import SetPassScreen from './src/screens/Auth/setpassword/SetPassScreen';
-import HomeScreen from './src/screens/Home/HomeScreen';
-import StackNavigator from './src/navigation/StackNavigator';
+import { StatusBar, useColorScheme } from 'react-native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { NavigationContainer } from '@react-navigation/native';
+import { Provider } from 'react-redux';
+
+import RootNavigator from './src/navigation/RootNavigator';
+import { store } from './src/redux/store';
+
 function App() {
   const isDarkMode = useColorScheme() === 'dark';
 
   return (
-    <SafeAreaProvider style={{ flex: 1 }}>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      {/* <SplashScreen /> */}
-      {/* <WelcomeScreen /> */}
-      {/* <LoginScreen /> */}
-      {/* <SignupScreen /> */}
-      {/* <SetPassScreen /> */}
-      {/* <HomeScreen /> */}
-      <NavigationContainer>
-        <StackNavigator />
-      </NavigationContainer>
-    </SafeAreaProvider>
+    <Provider store={store}>
+      <SafeAreaProvider style={{ flex: 1 }}>
+        <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
+
+        <NavigationContainer>
+          <RootNavigator />
+        </NavigationContainer>
+      </SafeAreaProvider>
+    </Provider>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-});
 
 export default App;

@@ -1,27 +1,49 @@
 import React from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
-import { ms, vs } from 'react-native-size-matters';
-
+import { ms, s, vs } from 'react-native-size-matters';
+import Search from '../../assets/icons/Search.svg';
+import Filter from '../../assets/svg/Filter.svg';
 import Vector from '../../assets/svg/Vector.svg';
+import Settings from '../../assets/icons/Settings.svg';
 import { FONTS } from '../../constants/Fonts';
+import SocialButton from './SocialButton';
 
-const Header = ({ title }) => {
+const Header = ({ title, color, varient, vectorColor }) => {
   const navigation = useNavigation();
 
   return (
     <View style={styles.container}>
-      <TouchableOpacity
-        style={styles.backButton}
-        onPress={() => navigation.goBack()}
-      >
-        <Vector />
+      <TouchableOpacity onPress={() => navigation.goBack()}>
+        <Vector color={vectorColor ? vectorColor : '#2260FF'} />
       </TouchableOpacity>
 
-      <Text style={styles.title}>{title}</Text>
-
-      {/* Keeps the title centered */}
-      <View style={styles.backButton} />
+      <Text style={[styles.title, color]}>{title}</Text>
+      {varient === 'doctor' && (
+        <View style={styles.btnContainer}>
+          <SocialButton
+            Icon={Search}
+            iconHeight={vs(12)}
+            iconWidth={s(12)}
+            buttonStyle={styles.buttonStyle}
+          />
+          <SocialButton
+            Icon={Filter}
+            iconHeight={vs(12)}
+            iconWidth={s(12)}
+            buttonStyle={styles.buttonStyle}
+          />
+        </View>
+      )}
+      {varient === 'Profile' && (
+        <SocialButton
+          Icon={Settings}
+          iconHeight={vs(18)}
+          iconWidth={s(18)}
+          buttonStyle={styles.buttonStyle}
+          onPress={() => navigation.navigate('Settings')}
+        />
+      )}
     </View>
   );
 };
@@ -32,14 +54,9 @@ const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: ms(24),
-    paddingVertical: vs(16),
-  },
-
-  backButton: {
-    width: ms(24),
     justifyContent: 'center',
-    alignItems: 'center',
+    paddingHorizontal: ms(24),
+    paddingVertical: vs(14),
   },
 
   title: {
@@ -48,5 +65,14 @@ const styles = StyleSheet.create({
     fontSize: ms(24),
     fontFamily: FONTS.SEMIBOLD,
     color: '#2260FF',
+  },
+  buttonStyle: {
+    height: vs(22),
+    width: s(22),
+    alignSelf: 'center',
+  },
+  btnContainer: {
+    flexDirection: 'row',
+    gap: ms(4),
   },
 });

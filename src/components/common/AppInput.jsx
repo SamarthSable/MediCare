@@ -17,12 +17,23 @@ const AppInput = ({
   keyboardType = 'default',
   secureTextEntry = false,
   rightIcon,
+  leftIcon,
   onRightIconPress,
+  inputStyle,
   ...props
 }) => {
   return (
-    <View style={styles.container}>
-      {/* Input Field */}
+    <View style={[styles.container, inputStyle]}>
+      {leftIcon && (
+        <TouchableOpacity
+          style={styles.iconContainer}
+          onPress={onRightIconPress}
+          activeOpacity={0.7}
+        >
+          {leftIcon}
+        </TouchableOpacity>
+      )}
+
       <TextInput
         style={styles.input}
         placeholder={placeholder}
@@ -34,7 +45,6 @@ const AppInput = ({
         {...props}
       />
 
-      {/* Right Icon (Eye, Search, etc.) */}
       {rightIcon && (
         <TouchableOpacity
           style={styles.iconContainer}
@@ -54,11 +64,11 @@ const styles = StyleSheet.create({
   container: {
     width: '100%',
     height: vs(36),
-    backgroundColor: '#ECF1FF',
+    backgroundColor: '#CAD6FF',
     borderRadius: ms(16),
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: ms(16),
+    paddingHorizontal: ms(8),
     marginBottom: vs(10),
   },
 
@@ -72,6 +82,5 @@ const styles = StyleSheet.create({
   iconContainer: {
     justifyContent: 'center',
     alignItems: 'center',
-    marginLeft: ms(10),
   },
 });

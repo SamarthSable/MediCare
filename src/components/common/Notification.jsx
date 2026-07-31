@@ -1,26 +1,49 @@
 import { View, Text, StyleSheet, Switch } from 'react-native';
 import React, { useState } from 'react';
+import { ms, scale, vs } from 'react-native-size-matters';
+import { FONTS } from '../../constants/Fonts';
 
 export default function Notification({ title }) {
   const [isEnabled, setIsEnabled] = useState(false);
-  const toggleSwitch = () => setIsEnabled(previousState => !previousState);
+
+  const toggleSwitch = () => {
+    setIsEnabled(previousState => !previousState);
+  };
 
   return (
-    <View style={styles.continer}>
-      <Text>{title}</Text>
+    <View style={styles.container}>
+      <Text style={styles.title}>{title}</Text>
+
       <Switch
-        trackColor={{ false: '#767577', true: '#81b0ff' }}
-        thumbColor={isEnabled ? '#2260FF' : '#f4f3f4'}
-        ios_backgroundColor="#3e3e3e"
+        trackColor={{ false: '#D9D9D9', true: '#8CB2FF' }}
+        thumbColor={isEnabled ? '#2260FF' : '#FFFFFF'}
         onValueChange={toggleSwitch}
         value={isEnabled}
+        style={styles.toggle}
       />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  continer: {
+  container: {
+    width: '90%',
+    flexDirection: 'row',
     justifyContent: 'space-between',
+    alignItems: 'center',
+
+    paddingHorizontal: ms(18),
+    paddingVertical: vs(6),
+
+    alignSelf: 'center',
+    marginVertical: vs(6),
+  },
+  title: {
+    fontSize: ms(20),
+    fontFamily: FONTS.REGULAR,
+    color: '#000',
+  },
+  toggle: {
+    transform: [{ scaleX: ms(1.5) }, { scaleY: ms(1.5) }],
   },
 });

@@ -4,13 +4,27 @@ import { useNavigation } from '@react-navigation/native';
 
 import SocialButton from './SocialButton';
 import LeftVector from '../../assets/svg/leftVector.svg';
-import { ms, s, vs } from 'react-native-size-matters';
+import { ms, vs } from 'react-native-size-matters';
 import { FONTS } from '../../constants/Fonts';
 
-export default function ProfileMenuItem({ Icon, title, newPage }) {
+export default function ProfileMenuItem({ Icon, title, newPage, onPress }) {
   const navigation = useNavigation();
+
+  const handlePress = () => {
+    if (onPress) {
+      onPress();
+    }
+    if (newPage) {
+      if (typeof newPage === 'string') {
+        navigation.navigate(newPage);
+      } else {
+        navigation.navigate(newPage.name, newPage.params);
+      }
+    }
+  };
+
   return (
-    <TouchableOpacity onPress={() => navigation.navigate(newPage)}>
+    <TouchableOpacity onPress={handlePress}>
       <View style={styles.container}>
         {/* Left Section */}
         <View style={styles.leftContainer}>

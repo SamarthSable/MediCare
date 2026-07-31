@@ -6,6 +6,7 @@ const Styles = StyleSheet.create({
   container: {
     flex: 1,
     alignItems: 'center',
+    backgroundColor: '#FFFFFF',
   },
 
   welcomeContainer: {
@@ -54,7 +55,7 @@ const Styles = StyleSheet.create({
   bottomContainer: {
     width: '100%',
     alignItems: 'center',
-    marginTop: vs(30),
+    marginTop: vs(20),
     paddingHorizontal: ms(24),
   },
 

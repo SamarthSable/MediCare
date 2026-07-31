@@ -2,8 +2,19 @@
 import React, { useState } from 'react';
 
 // React Native components
-import { View, Text, TouchableOpacity } from 'react-native';
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  Alert,
+  KeyboardAvoidingView,
+  ScrollView,
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+
+// Redux
+import { useDispatch, useSelector } from 'react-redux';
+import { loginThunk } from '../../../redux/thunks/authThunk';
 
 // Styles
 import Styles from './Styles';
@@ -24,16 +35,17 @@ import SocialButton from '../../../components/common/SocialButton';
 import { STRINGS } from '../../../constants/Strings';
 
 export default function LoginScreen({ navigation }) {
-  // Store login form values
+  const dispatch = useDispatch();
+
+  const { loading } = useSelector(state => state.auth);
+
   const [formData, setFormData] = useState({
     email: '',
     password: '',
   });
 
-  // Control password visibility
   const [showPassword, setShowPassword] = useState(false);
 
-  // Handle input changes
   const handleChange = (key, value) => {
     setFormData(prev => ({
       ...prev,
@@ -41,78 +53,110 @@ export default function LoginScreen({ navigation }) {
     }));
   };
 
-  // Handle login button
-  const handleLogin = () => {
-    console.log('Login Data:', formData);
+  const handleLogin = async () => {
+    if (!formData.email.trim() || !formData.password.trim()) {
+      Alert.alert('Validation', 'Please enter email and password.');
+      return;
+    }
 
-    navigation.navigate('Main');
+    const result = await dispatch(
+      loginThunk({
+        email: formData.email.trim(),
+        password: formData.password,
+      }),
+    );
+
+    if (loginThunk.fulfilled.match(result)) {
+    }
+
+    if (loginThunk.rejected.match(result)) {
+      Alert.alert('Login Failed', result.payload || 'Something went wrong');
+    }
   };
 
   return (
-    <SafeAreaView style={{ flex: 1 }}>
-      <View style={Styles.container}>
-        {/* Header */}
-        <Header title={STRINGS.LOG_IN} />
+    <SafeAreaView style={Styles.container}>
+      <KeyboardAvoidingView
+        style={{ flex: 1 }}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      >
+        <ScrollView
+          contentContainerStyle={{
+            flexGrow: 1,
+            paddingBottom: 20,
+          }}
+          keyboardShouldPersistTaps="handled"
+          showsVerticalScrollIndicator={false}
+        >
+          {/* Header */}
+          <Header title={STRINGS.LOG_IN} />
 
-        {/* Welcome Section */}
-        <View style={Styles.welcomeContainer}>
-          <Text style={Styles.welcomeTitle}>Welcome</Text>
+          {/* Welcome Section */}
+          <View style={Styles.welcomeContainer}>
+            <Text style={Styles.welcomeTitle}>Welcome</Text>
 
-          <Text style={Styles.welcomeDescription}>
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-            eiusmod tempor incididunt ut labore et dolore magna aliqua.
-          </Text>
-        </View>
-
-        {/* Login Form */}
-        <View style={Styles.formContainer}>
-          <Text style={Styles.inputLabel}>Email or Mobile Number</Text>
-
-          <AppInput
-            placeholder={STRINGS.EMAIL_PLACEHOLDER}
-            keyboardType="email-address"
-            value={formData.email}
-            onChangeText={text => handleChange('email', text)}
-          />
-
-          <Text style={Styles.inputLabel}>Password</Text>
-
-          <AppInput
-            placeholder={STRINGS.PASSWORD}
-            value={formData.password}
-            onChangeText={text => handleChange('password', text)}
-            secureTextEntry={!showPassword}
-            rightIcon={<Eye />}
-            onRightIconPress={() => setShowPassword(prev => !prev)}
-          />
-          <TouchableOpacity onPress={() => navigation.navigate('SetPass')}>
-            <Text style={Styles.forgotPassword}>Forget Password</Text>
-          </TouchableOpacity>
-        </View>
-
-        {/* Bottom Section */}
-        <View style={Styles.bottomContainer}>
-          <CustomButton text={STRINGS.LOG_IN} onPress={handleLogin} />
-
-          <Text style={Styles.orText}>or sign up with</Text>
-
-          <View style={Styles.socialContainer}>
-            <SocialButton Icon={Google} />
-            <SocialButton Icon={Facebook} />
-            <SocialButton Icon={Finger} />
+            <Text style={Styles.welcomeDescription}>
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+              eiusmod tempor incididunt ut labore et dolore magna aliqua.
+            </Text>
           </View>
 
-          <Text style={Styles.signupText}>
-            Don't have an account?{' '}
-            <Text
-              style={Styles.signupLink}
-              onPress={() => navigation.navigate('SignUp')}
-            >
-              Sign Up
+          {/* Login Form */}
+          <View style={Styles.formContainer}>
+            <Text style={Styles.inputLabel}>Email or Mobile Number</Text>
+
+            <AppInput
+              placeholder={STRINGS.EMAIL_PLACEHOLDER}
+              keyboardType="email-address"
+              autoCapitalize="none"
+              value={formData.email}
+              onChangeText={text => handleChange('email', text)}
+            />
+
+            <Text style={Styles.inputLabel}>Password</Text>
+
+            <AppInput
+              placeholder={STRINGS.PASSWORD}
+              value={formData.password}
+              onChangeText={text => handleChange('password', text)}
+              secureTextEntry={!showPassword}
+              rightIcon={<Eye />}
+              onRightIconPress={() => setShowPassword(prev => !prev)}
+            />
+
+            <TouchableOpacity onPress={() => navigation.navigate('SetPass')}>
+              <Text style={Styles.forgotPassword}>Forget Password</Text>
+            </TouchableOpacity>
+          </View>
+
+          {/* Bottom Section */}
+          <View style={Styles.bottomContainer}>
+            <CustomButton
+              text={loading ? 'Logging In...' : STRINGS.LOG_IN}
+              onPress={handleLogin}
+              disabled={loading}
+            />
+
+            <Text style={Styles.orText}>or sign up with</Text>
+
+            <View style={Styles.socialContainer}>
+              <SocialButton Icon={Google} />
+              <SocialButton Icon={Facebook} />
+              <SocialButton Icon={Finger} />
+            </View>
+
+            <Text style={Styles.signupText}>
+              Don't have an account?{' '}
+              <Text
+                style={Styles.signupLink}
+                onPress={() => navigation.navigate('SignUp')}
+              >
+                Sign Up
+              </Text>
             </Text>
-          </Text>
-        </View>
-      </View>
+          </View>
+        </ScrollView>
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 }

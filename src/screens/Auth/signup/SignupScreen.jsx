@@ -1,18 +1,32 @@
 // React imports
 import React, { useState } from 'react';
+
 // React Native components
-import { View, Text } from 'react-native';
+import {
+  View,
+  Text,
+  Alert,
+  KeyboardAvoidingView,
+  ScrollView,
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+
+// Redux
+import { useDispatch, useSelector } from 'react-redux';
+import { signupThunk } from '../../../redux/thunks/authThunk';
 
 // Styles
 import Styles from './Styles';
 
+// Components
 import Header from '../../../components/common/Header';
 import AppInput from '../../../components/common/AppInput';
 import CustomButton from '../../../components/common/CustomButton';
 import SocialButton from '../../../components/common/SocialButton';
 
+// Constants
 import { STRINGS } from '../../../constants/Strings';
+
 // SVG Icons
 import Eye from '../../../assets/svg/Eye.svg';
 import Google from '../../../assets/svg/Google.svg';
@@ -20,7 +34,10 @@ import Facebook from '../../../assets/svg/Facebook.svg';
 import Finger from '../../../assets/svg/Finger.svg';
 
 export default function SignupScreen({ navigation }) {
-  // Signup form data
+  const dispatch = useDispatch();
+
+  const { loading } = useSelector(state => state.auth);
+
   const [formData, setFormData] = useState({
     fullName: '',
     password: '',
@@ -29,10 +46,8 @@ export default function SignupScreen({ navigation }) {
     dob: '',
   });
 
-  // Password visibility
   const [showPassword, setShowPassword] = useState(false);
 
-  // Handle input changes
   const handleChange = (key, value) => {
     setFormData(prev => ({
       ...prev,
@@ -40,91 +55,137 @@ export default function SignupScreen({ navigation }) {
     }));
   };
 
-  // Signup button
-  const handleSignup = () => {
-    console.log(formData);
+  const handleSignup = async () => {
+    if (
+      !formData.fullName.trim() ||
+      !formData.email.trim() ||
+      !formData.password.trim() ||
+      !formData.mobile.trim() ||
+      !formData.dob.trim()
+    ) {
+      Alert.alert('Validation', 'Please fill all fields.');
+      return;
+    }
 
-    navigation.navigate('Main');
+    const result = await dispatch(
+      signupThunk({
+        name: formData.fullName,
+        email: formData.email.trim(),
+        password: formData.password,
+        mobile_number: Number(formData.mobile),
+        dob: formData.dob,
+        avatar:
+          'https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/male/512/57.jpg',
+      }),
+    );
+
+    if (signupThunk.fulfilled.match(result)) {
+      Alert.alert('Success', 'Account created successfully.');
+      // RootNavigator will automatically switch to App Stack
+    }
+
+    if (signupThunk.rejected.match(result)) {
+      Alert.alert('Signup Failed', result.payload || 'Something went wrong');
+    }
   };
 
   return (
-    <SafeAreaView style={{ flex: 1 }}>
-      <View>
-        <Header title={STRINGS.NEW_ACCOUNT} />
+    <SafeAreaView style={Styles.container}>
+      <KeyboardAvoidingView
+        style={{ flex: 1 }}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      >
+        <ScrollView
+          contentContainerStyle={{
+            flexGrow: 1,
+            paddingBottom: 20,
+          }}
+          keyboardShouldPersistTaps="handled"
+          showsVerticalScrollIndicator={false}
+        >
+          <View>
+            <Header title={STRINGS.NEW_ACCOUNT} />
 
-        <View style={Styles.formContainer}>
-          <Text style={Styles.inputLabel}>Full Name</Text>
+            <View style={Styles.formContainer}>
+              <Text style={Styles.inputLabel}>Full Name</Text>
 
-          <AppInput
-            placeholder="Enter your full name"
-            value={formData.fullName}
-            onChangeText={text => handleChange('fullName', text)}
-          />
+              <AppInput
+                placeholder="Enter your full name"
+                value={formData.fullName}
+                onChangeText={text => handleChange('fullName', text)}
+              />
 
-          <Text style={Styles.inputLabel}>Password</Text>
+              <Text style={Styles.inputLabel}>Password</Text>
 
-          <AppInput
-            placeholder={STRINGS.PASSWORD}
-            value={formData.password}
-            onChangeText={text => handleChange('password', text)}
-            secureTextEntry={!showPassword}
-            rightIcon={<Eye />}
-            onRightIconPress={() => setShowPassword(prev => !prev)}
-          />
+              <AppInput
+                placeholder={STRINGS.PASSWORD}
+                value={formData.password}
+                onChangeText={text => handleChange('password', text)}
+                secureTextEntry={!showPassword}
+                rightIcon={<Eye />}
+                onRightIconPress={() => setShowPassword(prev => !prev)}
+              />
 
-          <Text style={Styles.inputLabel}>Email</Text>
+              <Text style={Styles.inputLabel}>Email</Text>
 
-          <AppInput
-            placeholder={STRINGS.EMAIL_PLACEHOLDER}
-            keyboardType="email-address"
-            value={formData.email}
-            onChangeText={text => handleChange('email', text)}
-          />
+              <AppInput
+                placeholder={STRINGS.EMAIL_PLACEHOLDER}
+                keyboardType="email-address"
+                autoCapitalize="none"
+                value={formData.email}
+                onChangeText={text => handleChange('email', text)}
+              />
 
-          <Text style={Styles.inputLabel}>Mobile Number</Text>
+              <Text style={Styles.inputLabel}>Mobile Number</Text>
 
-          <AppInput
-            placeholder="Enter mobile number"
-            keyboardType="phone-pad"
-            value={formData.mobile}
-            onChangeText={text => handleChange('mobile', text)}
-          />
+              <AppInput
+                placeholder="Enter mobile number"
+                keyboardType="phone-pad"
+                value={formData.mobile}
+                onChangeText={text => handleChange('mobile', text)}
+              />
 
-          <Text style={Styles.inputLabel}>Date of Birth</Text>
+              <Text style={Styles.inputLabel}>Date of Birth</Text>
 
-          <AppInput
-            placeholder="DD/MM/YYYY"
-            value={formData.dob}
-            onChangeText={text => handleChange('dob', text)}
-          />
+              <AppInput
+                placeholder="DD/MM/YYYY"
+                value={formData.dob}
+                onChangeText={text => handleChange('dob', text)}
+              />
 
-          <Text style={{ marginVertical: 15 }}>
-            By continuing, you agree to the Terms of Use and Privacy Policy.
-          </Text>
-
-          <View style={Styles.bottomContainer}>
-            <CustomButton text={STRINGS.SIGN_UP} onPress={handleSignup} />
-
-            <Text style={Styles.orText}>or sign up with</Text>
-
-            <View style={Styles.socialContainer}>
-              <SocialButton Icon={Google} />
-              <SocialButton Icon={Facebook} />
-              <SocialButton Icon={Finger} />
-            </View>
-
-            <Text style={Styles.signupText}>
-              Already have an account?{' '}
-              <Text
-                style={Styles.loginLink}
-                onPress={() => navigation.navigate('Login')}
-              >
-                Log In
+              <Text style={{ marginVertical: 15 }}>
+                By continuing, you agree to the Terms of Use and Privacy Policy.
               </Text>
-            </Text>
+
+              <View style={Styles.bottomContainer}>
+                <CustomButton
+                  text={loading ? 'Creating Account...' : STRINGS.SIGN_UP}
+                  onPress={handleSignup}
+                  disabled={loading}
+                />
+
+                <Text style={Styles.orText}>or sign up with</Text>
+
+                <View style={Styles.socialContainer}>
+                  <SocialButton Icon={Google} />
+                  <SocialButton Icon={Facebook} />
+                  <SocialButton Icon={Finger} />
+                </View>
+
+                <Text style={Styles.signupText}>
+                  Already have an account?{' '}
+                  <Text
+                    style={Styles.loginLink}
+                    onPress={() => navigation.navigate('Login')}
+                  >
+                    Log In
+                  </Text>
+                </Text>
+              </View>
+            </View>
           </View>
-        </View>
-      </View>
+        </ScrollView>
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 }
