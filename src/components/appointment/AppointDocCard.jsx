@@ -107,6 +107,11 @@ export default function AppointDocCard({ doctor, varient }) {
           text="Add Review"
           buttonStyle={styles.reviewBtn}
           textStyle={styles.rvText}
+          onPress={() =>
+            navigation.navigate('Home', {
+              screen: 'Review',
+            })
+          }
         />
       )}
     </View>

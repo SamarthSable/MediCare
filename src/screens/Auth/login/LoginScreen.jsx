@@ -11,7 +11,7 @@ import {
   ScrollView,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-
+import { useNavigation } from '@react-navigation/native';
 // Redux
 import { useDispatch, useSelector } from 'react-redux';
 import { loginThunk } from '../../../redux/thunks/authThunk';
@@ -24,6 +24,7 @@ import Eye from '../../../assets/svg/Eye.svg';
 import Google from '../../../assets/svg/Google.svg';
 import Facebook from '../../../assets/svg/Facebook.svg';
 import Finger from '../../../assets/svg/Finger.svg';
+import Ionicons from 'react-native-vector-icons/Ionicons';
 
 // Common Components
 import Header from '../../../components/common/Header';
@@ -34,9 +35,9 @@ import SocialButton from '../../../components/common/SocialButton';
 // Constants
 import { STRINGS } from '../../../constants/Strings';
 
-export default function LoginScreen({ navigation }) {
+export default function LoginScreen() {
   const dispatch = useDispatch();
-
+  const navigation = useNavigation();
   const { loading } = useSelector(state => state.auth);
 
   const [formData, setFormData] = useState({
@@ -89,7 +90,7 @@ export default function LoginScreen({ navigation }) {
           showsVerticalScrollIndicator={false}
         >
           {/* Header */}
-          <Header title={STRINGS.LOG_IN} />
+          <Header title={STRINGS.Log_In} />
 
           {/* Welcome Section */}
           <View style={Styles.welcomeContainer}>
@@ -106,7 +107,7 @@ export default function LoginScreen({ navigation }) {
             <Text style={Styles.inputLabel}>Email or Mobile Number</Text>
 
             <AppInput
-              placeholder={STRINGS.EMAIL_PLACEHOLDER}
+              placeholder={STRINGS.Email_Placeholder}
               keyboardType="email-address"
               autoCapitalize="none"
               value={formData.email}
@@ -116,11 +117,17 @@ export default function LoginScreen({ navigation }) {
             <Text style={Styles.inputLabel}>Password</Text>
 
             <AppInput
-              placeholder={STRINGS.PASSWORD}
+              placeholder={STRINGS.Password}
               value={formData.password}
               onChangeText={text => handleChange('password', text)}
               secureTextEntry={!showPassword}
-              rightIcon={<Eye />}
+              rightIcon={
+                <Ionicons
+                  name={showPassword ? 'eye-outline' : 'eye-off-outline'}
+                  size={22}
+                  color="#2260FF"
+                />
+              }
               onRightIconPress={() => setShowPassword(prev => !prev)}
             />
 
@@ -132,7 +139,7 @@ export default function LoginScreen({ navigation }) {
           {/* Bottom Section */}
           <View style={Styles.bottomContainer}>
             <CustomButton
-              text={loading ? 'Logging In...' : STRINGS.LOG_IN}
+              text={loading ? 'Logging In...' : STRINGS.Log_In}
               onPress={handleLogin}
               disabled={loading}
             />

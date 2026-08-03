@@ -5,6 +5,9 @@ import {
   TouchableOpacity,
   TextInput,
   StyleSheet,
+  KeyboardAvoidingView,
+  ScrollView,
+  Alert,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { ms, s, vs } from 'react-native-size-matters';
@@ -26,58 +29,75 @@ export default function CancelAppointmentScreen() {
   const navigation = useNavigation();
   return (
     <SafeAreaView style={styles.container}>
-      <Header title="Cancel Appointment" />
+      <KeyboardAvoidingView
+        style={{ flex: 1 }}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      >
+        <ScrollView>
+          <Header title="Cancel Appointment" />
 
-      <Text style={styles.description}>
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
-        tempor incididunt ut labore et dolore magna aliqua.
-      </Text>
+          <Text style={styles.description}>
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+            eiusmod tempor incididunt ut labore et dolore magna aliqua.
+          </Text>
 
-      <View style={styles.optionsContainer}>
-        {reasons.map(item => {
-          const isSelected = selectedReason === item;
+          <View style={styles.optionsContainer}>
+            {reasons.map(item => {
+              const isSelected = selectedReason === item;
 
-          return (
-            <TouchableOpacity
-              key={item}
-              activeOpacity={0.8}
-              style={[
-                styles.optionContainer,
-                isSelected && styles.selectedContainer,
-              ]}
-              onPress={() => setSelectedReason(item)}
-            >
-              <View style={styles.radioOuter}>
-                {isSelected && <View style={styles.radioInner} />}
-              </View>
+              return (
+                <TouchableOpacity
+                  key={item}
+                  activeOpacity={0.8}
+                  style={[
+                    styles.optionContainer,
+                    isSelected && styles.selectedContainer,
+                  ]}
+                  onPress={() => setSelectedReason(item)}
+                >
+                  <View style={styles.radioOuter}>
+                    <View
+                      style={[
+                        styles.radioInner,
+                        isSelected && styles.radioInnerActive,
+                      ]}
+                    />
+                  </View>
 
-              <Text style={styles.optionText}>{item}</Text>
-            </TouchableOpacity>
-          );
-        })}
-      </View>
+                  <Text style={styles.optionText}>{item}</Text>
+                </TouchableOpacity>
+              );
+            })}
+          </View>
 
-      <Text style={styles.infoText}>
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
-        tempor incididunt ut labore et dolore magna aliqua.
-      </Text>
+          <Text style={styles.infoText}>
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+            eiusmod tempor incididunt ut labore et dolore magna aliqua.
+          </Text>
 
-      <TextInput
-        style={styles.input}
-        placeholder="Enter Your Reason Here..."
-        placeholderTextColor="#2260FF"
-        multiline
-        textAlignVertical="top"
-        value={reason}
-        onChangeText={setReason}
-      />
+          <TextInput
+            style={styles.input}
+            placeholder="Enter Your Reason Here..."
+            placeholderTextColor="#2260FF"
+            multiline
+            textAlignVertical="top"
+            value={reason}
+            onChangeText={setReason}
+          />
 
-      <View style={styles.buttonContainer}>
-        <CustomButton
-          text="Cancel Appointment"
-          onPress={() => navigation.navigate('Home')}
-        />
-      </View>
+          <View style={styles.buttonContainer}>
+            <CustomButton
+              text="Cancel Appointment"
+              onPress={() => {
+                Alert.alert('Appointment cancelled Successfully');
+                navigation.navigate('Appointment', {
+                  selectedIndex: 2,
+                });
+              }}
+            />
+          </View>
+        </ScrollView>
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 }
@@ -111,11 +131,10 @@ const styles = StyleSheet.create({
   selectedContainer: {
     backgroundColor: '#CAD6FF',
   },
-
   radioOuter: {
-    width: s(24),
-    height: s(24),
-    borderRadius: s(12),
+    width: 24,
+    height: 24,
+    borderRadius: 12,
     borderWidth: 2,
     borderColor: Colors.PRIMARY,
     justifyContent: 'center',
@@ -123,9 +142,13 @@ const styles = StyleSheet.create({
   },
 
   radioInner: {
-    width: s(12),
-    height: s(12),
-    borderRadius: s(6),
+    width: 12,
+    height: 12,
+    borderRadius: 6,
+    borderWidth: 1,
+    borderColor: Colors.PRIMARY,
+  },
+  radioInnerActive: {
     backgroundColor: Colors.PRIMARY,
   },
 
@@ -152,7 +175,7 @@ const styles = StyleSheet.create({
     padding: ms(16),
     fontSize: ms(15),
     color: '#1F1F1F',
-    fontFamily: FONTS.REGULAR,
+    fontFamily: FONTS.LIGHT,
   },
 
   buttonContainer: {

@@ -1,16 +1,9 @@
-import {
-  View,
-  Text,
-  Image,
-  FlatList,
-  ActivityIndicator,
-  TouchableOpacity,
-} from 'react-native';
+import { View, Text, Image, FlatList, TouchableOpacity } from 'react-native';
 import React, { useEffect, useState } from 'react';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 import { ms, s, vs } from 'react-native-size-matters';
-
+import { useNavigation } from '@react-navigation/native';
 import Styles from './Styles';
 import DoctorCard from '../../components/doctor/DoctorCard';
 import SocialButton from '../../components/common/SocialButton';
@@ -24,20 +17,11 @@ import Fav from '../../assets/icons/Fav.svg';
 import Search from '../../assets/icons/Search.svg';
 import Filter from '../../assets/icons/Filter.svg';
 
-import { fetchDoctors } from '../../redux/thunks/doctorThunk';
-
-export default function HomeScreen({ navigation }) {
-  const dispatch = useDispatch();
-
-  const { doctors, loading, error } = useSelector(state => state.doctors);
+export default function HomeScreen() {
+  const navigation = useNavigation();
+  const { doctors, error } = useSelector(state => state.doctors);
   const user = useSelector(state => state.auth.user);
   const [filteredDoctors, setFilteredDoctors] = useState([]);
-
-  useEffect(() => {
-    if (doctors.length === 0) {
-      dispatch(fetchDoctors());
-    }
-  }, [dispatch, doctors.length]);
 
   useEffect(() => {
     setFilteredDoctors(doctors);
@@ -55,22 +39,6 @@ export default function HomeScreen({ navigation }) {
 
     setFilteredDoctors(filtered);
   };
-
-  if (loading) {
-    return (
-      <SafeAreaView style={{ flex: 1 }}>
-        <View
-          style={{
-            flex: 1,
-            justifyContent: 'center',
-            alignItems: 'center',
-          }}
-        >
-          <ActivityIndicator size="large" color="#2260FF" />
-        </View>
-      </SafeAreaView>
-    );
-  }
 
   if (error) {
     return (

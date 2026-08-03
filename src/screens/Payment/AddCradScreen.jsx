@@ -60,7 +60,6 @@ export default function AddCardScreen() {
         placeholder="John Doe"
       />
 
-      {/* Card Number */}
       <Text style={styles.heading}>Card Number</Text>
 
       <TextInput
@@ -71,7 +70,6 @@ export default function AddCardScreen() {
         placeholder="000 000 000 00"
       />
 
-      {/* Bottom Row */}
       <View style={styles.row}>
         <View style={styles.half}>
           <Text style={styles.heading}>Expiry Date</Text>

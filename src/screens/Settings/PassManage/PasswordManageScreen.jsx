@@ -14,7 +14,7 @@ import CustomButton from '../../../components/common/CustomButton';
 import Styles from './Style';
 
 // SVG
-import Eye from '../../../assets/svg/Eye.svg';
+import Ionicons from 'react-native-vector-icons/Ionicons';
 
 // Constants
 import { STRINGS } from '../../../constants/Strings';
@@ -60,11 +60,17 @@ export default function PasswordManageScreen() {
         <Text style={Styles.inputLabel}>Current Password</Text>
 
         <AppInput
-          placeholder={STRINGS.PASSWORD}
+          placeholder={STRINGS.Password}
           value={formData.currentPassword}
           onChangeText={text => handleChange('currentPassword', text)}
           secureTextEntry={!showCurrentPassword}
-          rightIcon={<Eye />}
+          rightIcon={
+            <Ionicons
+              name={showCurrentPassword ? 'eye-outline' : 'eye-off-outline'}
+              size={22}
+              color="#2260FF"
+            />
+          }
           onRightIconPress={() => setShowCurrentPassword(prev => !prev)}
         />
         <TouchableOpacity onPress={() => navigation.navigate('SetPass')}>
@@ -74,22 +80,34 @@ export default function PasswordManageScreen() {
         <Text style={Styles.inputLabel}>New Password</Text>
 
         <AppInput
-          placeholder={STRINGS.PASSWORD}
+          placeholder={STRINGS.Password}
           value={formData.newPassword}
           onChangeText={text => handleChange('newPassword', text)}
           secureTextEntry={!showNewPassword}
-          rightIcon={<Eye />}
+          rightIcon={
+            <Ionicons
+              name={showNewPassword ? 'eye-outline' : 'eye-off-outline'}
+              size={22}
+              color="#2260FF"
+            />
+          }
           onRightIconPress={() => setShowNewPassword(prev => !prev)}
         />
 
         <Text style={Styles.inputLabel}>Confirm New Password</Text>
 
         <AppInput
-          placeholder={STRINGS.PASSWORD}
+          placeholder={STRINGS.Password}
           value={formData.confirmPassword}
           onChangeText={text => handleChange('confirmPassword', text)}
           secureTextEntry={!showConfirmPassword}
-          rightIcon={<Eye />}
+          rightIcon={
+            <Ionicons
+              name={showConfirmPassword ? 'eye-outline' : 'eye-off-outline'}
+              size={22}
+              color="#2260FF"
+            />
+          }
           onRightIconPress={() => setShowConfirmPassword(prev => !prev)}
         />
 

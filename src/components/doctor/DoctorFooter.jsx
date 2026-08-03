@@ -8,10 +8,12 @@ import QuestionMark from '../../assets/svg/QuestionMark.svg';
 import IVector from '../../assets/svg/IVector.svg';
 import { ms, s, vs } from 'react-native-size-matters';
 import { FONTS } from '../../constants/Fonts';
+import { toggleFavoriteThunk } from '../../redux/thunks/doctorThunk';
+import { useDispatch } from 'react-redux';
 
 export default function DoctorFooter({ doctor, setDoctorInfo }) {
   const navigation = useNavigation();
-
+  const dispatch = useDispatch();
   return (
     <View style={Styles.container}>
       <TouchableOpacity
@@ -48,6 +50,8 @@ export default function DoctorFooter({ doctor, setDoctorInfo }) {
           buttonStyle={Styles.buttonStyle}
           iconHeight={vs(14)}
           iconWidth={s(12)}
+          iconColor={doctor.isFav ? '#2260FF' : ''}
+          onPress={() => dispatch(toggleFavoriteThunk(doctor))}
         />
       </View>
     </View>

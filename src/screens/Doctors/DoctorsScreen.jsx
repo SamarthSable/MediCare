@@ -1,11 +1,5 @@
-import {
-  View,
-  Text,
-  TouchableOpacity,
-  FlatList,
-  ActivityIndicator,
-} from 'react-native';
-import React, { useCallback, useEffect, useState } from 'react';
+import { View, Text, TouchableOpacity, FlatList } from 'react-native';
+import React, { useCallback, useMemo, useState } from 'react';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useDispatch, useSelector } from 'react-redux';
 import { useFocusEffect } from '@react-navigation/native';
@@ -22,18 +16,37 @@ import DoctorCard from '../../components/doctor/DoctorCard';
 import DoctorInfo from '../../components/doctor/DoctorInfo';
 import FavServiceItem from '../../components/doctor/FavServiceItem';
 import { ms, s, vs } from 'react-native-size-matters';
-import { fetchDoctors } from '../../redux/thunks/doctorThunk';
+
 import { stopScheduling } from '../../redux/slices/appointmentSlice';
 
 export default function DoctorsScreen() {
   const dispatch = useDispatch();
 
-  const { doctors, loading, error } = useSelector(state => state.doctors);
+  const { doctors, error } = useSelector(state => state.doctors);
   const { isScheduling } = useSelector(state => state.appointment);
-  const [filteredDoctors, setFilteredDoctors] = useState([]);
+
   const [filter, setFilter] = useState('Doctor');
   const [activeTab, setActiveTab] = useState('doctors');
   const [doctorInfo, setDoctorInfo] = useState(null);
+  const filteredDoctors = useMemo(() => {
+    switch (filter) {
+      case 'Rating':
+        return [...doctors].sort((a, b) => b.ratings - a.ratings);
+
+      case 'Male':
+        return doctors.filter(d => d.gender === 'male');
+
+      case 'Female':
+        return doctors.filter(d => d.gender === 'female');
+
+      case 'Favorite':
+        return doctors.filter(d => d.isFav === true);
+
+      case 'Doctor':
+      default:
+        return [...doctors].sort((a, b) => a.name.localeCompare(b.name));
+    }
+  }, [doctors, filter]);
   const servicesData = [
     ...new Map(
       filteredDoctors.map(item => [
@@ -54,49 +67,12 @@ export default function DoctorsScreen() {
       };
     }, [dispatch]),
   );
-  useEffect(() => {
-    dispatch(fetchDoctors());
-  }, [dispatch]);
-
-  useEffect(() => {
-    setFilteredDoctors(doctors);
-  }, [doctors]);
 
   function handelFilter(name) {
     setFilter(name);
 
-    if (name === 'Doctor') {
-      setFilteredDoctors(
-        [...doctors].sort((a, b) => a.name.localeCompare(b.name)),
-      );
-    } else if (name === 'Rating') {
-      setFilteredDoctors([...doctors].sort((a, b) => b.ratings - a.ratings));
-    } else if (name === 'Male') {
-      setFilteredDoctors(doctors.filter(d => d.gender === 'male'));
-    } else if (name === 'Female') {
-      setFilteredDoctors(doctors.filter(d => d.gender === 'female'));
-    } else if (name === 'Favorite') {
-      // Add favorite filter later
-      setFilteredDoctors(doctors);
-    }
     setDoctorInfo(null);
     setActiveTab('doctors');
-  }
-
-  if (loading) {
-    return (
-      <SafeAreaView style={Styles.mainContainer}>
-        <View
-          style={{
-            flex: 1,
-            justifyContent: 'center',
-            alignItems: 'center',
-          }}
-        >
-          <ActivityIndicator size="large" color="#2260FF" />
-        </View>
-      </SafeAreaView>
-    );
   }
 
   if (error) {

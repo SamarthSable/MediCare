@@ -6,17 +6,22 @@ import AuthStack from './AuthStack/AuthStack';
 import StackNavigator from './MainStack/StackNavigator';
 
 import { restoreSessionThunk } from '../redux/thunks/authThunk';
+import { fetchDoctors } from '../redux/thunks/doctorThunk';
 
 export default function RootNavigator() {
   const dispatch = useDispatch();
 
-  const { loading, isAuthenticated } = useSelector(state => state.auth);
+  const { isAuthenticated, loading: authLoading } = useSelector(
+    state => state.auth,
+  );
 
+  const { loading: doctorLoading } = useSelector(state => state.doctors);
   useEffect(() => {
     dispatch(restoreSessionThunk());
-  }, []);
+    dispatch(fetchDoctors());
+  }, [dispatch]);
 
-  if (loading) {
+  if (authLoading || doctorLoading) {
     return <SplashScreen />;
   }
 

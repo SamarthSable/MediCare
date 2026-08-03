@@ -1,4 +1,4 @@
-import { View, Text, Image, StyleSheet } from 'react-native';
+import { View, Text, Image, StyleSheet, TouchableOpacity } from 'react-native';
 import React from 'react';
 import { ms, s, vs } from 'react-native-size-matters';
 
@@ -10,7 +10,10 @@ import ProfessionalHeader from '../doctor/ProfessionalHeader';
 import FavoriteFooter from '../doctor/FavoriteFooter';
 import DoctorFooter from '../doctor/DoctorFooter';
 import { FONTS } from '../../constants/Fonts';
+import { toggleFavoriteThunk } from '../../redux/thunks/doctorThunk';
+import { useDispatch } from 'react-redux';
 export default function DoctorCard({ doctor, varient, setDoctorInfo }) {
+  const dispatch = useDispatch();
   return (
     <View style={styles.container}>
       <Image source={{ uri: doctor.avatar }} style={styles.image} />
@@ -32,7 +35,11 @@ export default function DoctorCard({ doctor, varient, setDoctorInfo }) {
             <Text style={styles.dept}>{doctor.department}</Text>
           </View>
           {varient === 'Favorite' && (
-            <Heart color="#2260FF" fill="#2260FF" height={18} width={18} />
+            <TouchableOpacity
+              onPress={() => dispatch(toggleFavoriteThunk(doctor))}
+            >
+              <Heart color="#2260FF" fill="#2260FF" height={18} width={18} />
+            </TouchableOpacity>
           )}
         </View>
         {varient === 'Home' && (
@@ -55,9 +62,15 @@ export default function DoctorCard({ doctor, varient, setDoctorInfo }) {
                 <QuestionMark />
               </View>
 
-              <View style={styles.iconCircle}>
-                <Heart color="#2260FF" />
-              </View>
+              <TouchableOpacity
+                style={styles.iconCircle}
+                onPress={() => dispatch(toggleFavoriteThunk(doctor))}
+              >
+                <Heart
+                  color="#2260FF"
+                  fill={doctor.isFav ? '#2260FF' : '#FFFFFF'}
+                />
+              </TouchableOpacity>
             </View>
           </View>
         )}

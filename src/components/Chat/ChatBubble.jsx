@@ -21,7 +21,6 @@ export default function ChatBubble({ item }) {
       >
         <Text style={styles.message}>{item.message}</Text>
 
-        {/* Bubble Tail */}
         <View
           style={[styles.tail, isDoctor ? styles.rightTail : styles.leftTail]}
         />
@@ -89,8 +88,6 @@ const styles = StyleSheet.create({
     marginRight: ms(4),
   },
 
-  /* Bubble Tail */
-
   tail: {
     position: 'absolute',
     bottom: 0,
@@ -101,7 +98,8 @@ const styles = StyleSheet.create({
   leftTail: {
     left: -s(6),
     borderTopWidth: s(10),
-    borderRightWidth: s(10),
+    borderRightWidth: s(20),
+    borderTopStartRadius: s(10),
     borderTopColor: '#EEF3FF',
     borderRightColor: 'transparent',
   },
@@ -109,7 +107,8 @@ const styles = StyleSheet.create({
   rightTail: {
     right: -s(6),
     borderTopWidth: s(10),
-    borderLeftWidth: s(10),
+    borderLeftWidth: s(20),
+    borderTopEndRadius: s(10),
     borderTopColor: '#CAD6FF',
     borderLeftColor: 'transparent',
   },

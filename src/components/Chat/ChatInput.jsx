@@ -13,20 +13,20 @@ export default function ChatInput({ value, onChangeText, onSend }) {
       <TouchableOpacity style={styles.iconButton}>
         <Attachment width={20} height={20} color="#2260FF" />
       </TouchableOpacity>
+      <View style={styles.inputContianer}>
+        <TextInput
+          style={styles.input}
+          placeholder="Write here..."
+          placeholderTextColor="#809CFF"
+          value={value}
+          onChangeText={onChangeText}
+          multiline
+        />
 
-      <TextInput
-        style={styles.input}
-        placeholder="Type here..."
-        placeholderTextColor="#809CFF"
-        value={value}
-        onChangeText={onChangeText}
-        multiline
-      />
-
-      <TouchableOpacity style={styles.iconButton}>
-        <Mic width={20} height={20} color="#2260FF" />
-      </TouchableOpacity>
-
+        <TouchableOpacity style={styles.iconButton}>
+          <Mic width={13} height={21} color="#2260FF" />
+        </TouchableOpacity>
+      </View>
       <TouchableOpacity
         style={styles.sendButton}
         activeOpacity={0.8}
@@ -58,8 +58,8 @@ const styles = StyleSheet.create({
   },
 
   iconButton: {
-    width: s(42),
-    height: s(42),
+    width: s(36),
+    height: s(37),
 
     borderRadius: s(21),
 
@@ -72,27 +72,35 @@ const styles = StyleSheet.create({
   input: {
     flex: 1,
 
-    marginHorizontal: ms(12),
-
     minHeight: vs(46),
     maxHeight: vs(110),
-
-    backgroundColor: '#EEF3FF',
-
-    borderRadius: ms(24),
-
-    paddingHorizontal: ms(18),
-    paddingVertical: vs(10),
 
     color: '#333',
 
     fontFamily: FONTS.REGULAR,
     fontSize: ms(15),
-  },
 
+    // paddingVertical: vs(10),
+    paddingHorizontal: ms(8),
+
+    backgroundColor: 'transparent',
+    textAlignVertical: 'center',
+  },
+  inputContianer: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    height: vs(37),
+    marginHorizontal: ms(12),
+
+    backgroundColor: '#EEF3FF',
+    borderRadius: ms(24),
+
+    paddingLeft: ms(12),
+  },
   sendButton: {
-    width: s(46),
-    height: s(46),
+    width: s(36),
+    height: s(37),
 
     borderRadius: s(23),
 

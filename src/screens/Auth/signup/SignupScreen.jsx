@@ -10,7 +10,7 @@ import {
   ScrollView,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-
+import { useNavigation } from '@react-navigation/native';
 // Redux
 import { useDispatch, useSelector } from 'react-redux';
 import { signupThunk } from '../../../redux/thunks/authThunk';
@@ -32,10 +32,11 @@ import Eye from '../../../assets/svg/Eye.svg';
 import Google from '../../../assets/svg/Google.svg';
 import Facebook from '../../../assets/svg/Facebook.svg';
 import Finger from '../../../assets/svg/Finger.svg';
+import Ionicons from 'react-native-vector-icons/Ionicons';
 
-export default function SignupScreen({ navigation }) {
+export default function SignupScreen() {
   const dispatch = useDispatch();
-
+  const navigation = useNavigation();
   const { loading } = useSelector(state => state.auth);
 
   const [formData, setFormData] = useState({
@@ -104,7 +105,7 @@ export default function SignupScreen({ navigation }) {
           showsVerticalScrollIndicator={false}
         >
           <View>
-            <Header title={STRINGS.NEW_ACCOUNT} />
+            <Header title={STRINGS.New_Account} />
 
             <View style={Styles.formContainer}>
               <Text style={Styles.inputLabel}>Full Name</Text>
@@ -118,18 +119,24 @@ export default function SignupScreen({ navigation }) {
               <Text style={Styles.inputLabel}>Password</Text>
 
               <AppInput
-                placeholder={STRINGS.PASSWORD}
+                placeholder={STRINGS.Password}
                 value={formData.password}
                 onChangeText={text => handleChange('password', text)}
                 secureTextEntry={!showPassword}
-                rightIcon={<Eye />}
+                rightIcon={
+                  <Ionicons
+                    name={showPassword ? 'eye-outline' : 'eye-off-outline'}
+                    size={22}
+                    color="#2260FF"
+                  />
+                }
                 onRightIconPress={() => setShowPassword(prev => !prev)}
               />
 
               <Text style={Styles.inputLabel}>Email</Text>
 
               <AppInput
-                placeholder={STRINGS.EMAIL_PLACEHOLDER}
+                placeholder={STRINGS.Email_Placeholder}
                 keyboardType="email-address"
                 autoCapitalize="none"
                 value={formData.email}
@@ -159,7 +166,7 @@ export default function SignupScreen({ navigation }) {
 
               <View style={Styles.bottomContainer}>
                 <CustomButton
-                  text={loading ? 'Creating Account...' : STRINGS.SIGN_UP}
+                  text={loading ? 'Creating Account...' : STRINGS.Sign_Up}
                   onPress={handleSignup}
                   disabled={loading}
                 />

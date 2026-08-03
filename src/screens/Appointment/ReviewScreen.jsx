@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Text, TextInput, StyleSheet, Image } from 'react-native';
+import { View, Text, TextInput, StyleSheet, Image, Alert } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { ms, s, vs } from 'react-native-size-matters';
 
@@ -50,7 +50,10 @@ export default function ReviewScreen() {
       <View style={styles.buttonContainer}>
         <CustomButton
           text="Add Review"
-          onPress={() => navigation.navigate('Home')}
+          onPress={() => {
+            Alert.alert('Review Added Successfully');
+            navigation.navigate('Home');
+          }}
         />
       </View>
     </SafeAreaView>

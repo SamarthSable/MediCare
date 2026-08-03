@@ -12,7 +12,16 @@ export default function NofiticationScreen() {
       message:
         'Your appointment with Dr. Olivia Turner is scheduled for tomorrow at 10:00 AM.',
       type: 'appointment',
-      createdAt: '2026-07-29T11:44:00+05:30', // 2 M ago
+      createdAt: '2026-08-03T11:44:00+05:30',
+      isRead: true,
+    },
+    {
+      id: 'n1',
+      title: 'Scheduled Appointment',
+      message:
+        'Your appointment with Dr. Olivia Turner is scheduled for tomorrow at 10:00 AM.',
+      type: 'appointment',
+      createdAt: '2026-07-29T11:44:00+05:30',
       isRead: false,
     },
     {
@@ -21,7 +30,7 @@ export default function NofiticationScreen() {
       message:
         'Your appointment with Dr. Emma Wilson has been rescheduled to 3:00 PM.',
       type: 'appointment',
-      createdAt: '2026-07-29T11:16:00+05:30', // 30 M ago
+      createdAt: '2026-07-29T11:16:00+05:30',
       isRead: false,
     },
     {
@@ -30,7 +39,7 @@ export default function NofiticationScreen() {
       message:
         'Dr. Michael Brown has added new medical notes after your consultation.',
       type: 'notes',
-      createdAt: '2026-07-29T09:46:00+05:30', // 2 H ago
+      createdAt: '2026-07-29T09:46:00+05:30',
       isRead: true,
     },
     {
@@ -39,7 +48,7 @@ export default function NofiticationScreen() {
       message:
         'Your prescription is now available. You can view or download it.',
       type: 'prescription',
-      createdAt: '2026-07-28T16:20:00+05:30', // Yesterday
+      createdAt: '2026-07-28T16:20:00+05:30',
       isRead: false,
     },
     {
@@ -48,7 +57,7 @@ export default function NofiticationScreen() {
       message:
         'Your payment for the appointment with Dr. Olivia Turner was successful.',
       type: 'payment',
-      createdAt: '2026-07-28T08:30:00+05:30', // Yesterday
+      createdAt: '2026-07-28T08:30:00+05:30',
       isRead: true,
     },
     {
@@ -56,7 +65,7 @@ export default function NofiticationScreen() {
       title: 'Appointment Reminder',
       message: 'Reminder: Your appointment starts in 30 minutes.',
       type: 'reminder',
-      createdAt: '2026-07-27T15:30:00+05:30', // 2 D ago
+      createdAt: '2026-07-27T15:30:00+05:30',
       isRead: false,
     },
     {
@@ -64,7 +73,7 @@ export default function NofiticationScreen() {
       title: 'Medical History Updated',
       message: 'Your medical history has been updated successfully.',
       type: 'history',
-      createdAt: '2026-07-26T11:20:00+05:30', // 3 D ago
+      createdAt: '2026-07-26T11:20:00+05:30',
       isRead: true,
     },
     {
@@ -73,7 +82,7 @@ export default function NofiticationScreen() {
       message:
         'Dr. Sophia Clark sent you a follow-up message regarding your treatment.',
       type: 'message',
-      createdAt: '2026-07-25T18:40:00+05:30', // 4 D ago
+      createdAt: '2026-07-25T18:40:00+05:30',
       isRead: false,
     },
   ];

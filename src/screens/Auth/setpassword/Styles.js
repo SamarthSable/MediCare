@@ -7,7 +7,9 @@ const Styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
   },
-
+  description: {
+    paddingHorizontal: ms(20),
+  },
   welcomeContainer: {
     width: '100%',
     paddingHorizontal: ms(24),

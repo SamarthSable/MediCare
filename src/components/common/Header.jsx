@@ -8,7 +8,8 @@ import Vector from '../../assets/svg/Vector.svg';
 import Settings from '../../assets/icons/Settings.svg';
 import { FONTS } from '../../constants/Fonts';
 import SocialButton from './SocialButton';
-
+import Call from '../../assets/svg/Call.svg';
+import VideoCall from '../../assets/svg/VideoCall.svg';
 const Header = ({ title, color, varient, vectorColor }) => {
   const navigation = useNavigation();
 
@@ -43,6 +44,22 @@ const Header = ({ title, color, varient, vectorColor }) => {
           buttonStyle={styles.buttonStyle}
           onPress={() => navigation.navigate('Settings')}
         />
+      )}
+      {varient === 'Chat' && (
+        <View style={styles.btnContainer}>
+          <SocialButton
+            Icon={Call}
+            iconHeight={vs(12)}
+            iconWidth={s(12)}
+            buttonStyle={styles.buttonStyle}
+          />
+          <SocialButton
+            Icon={VideoCall}
+            iconHeight={vs(12)}
+            iconWidth={s(12)}
+            buttonStyle={styles.buttonStyle}
+          />
+        </View>
       )}
     </View>
   );

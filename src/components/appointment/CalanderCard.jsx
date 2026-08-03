@@ -18,7 +18,7 @@ export default function CalanderCard({ doctor }) {
           <Text style={styles.arrow}>‹</Text>
         </TouchableOpacity>
 
-        <Text style={styles.monthText}>MONTH</Text>
+        <Text style={styles.monthText}>August</Text>
 
         <TouchableOpacity>
           <Text style={styles.arrow}>›</Text>

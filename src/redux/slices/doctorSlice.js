@@ -1,5 +1,5 @@
 import { createSlice } from '@reduxjs/toolkit';
-import { fetchDoctors } from '../thunks/doctorThunk';
+import { fetchDoctors, toggleFavoriteThunk } from '../thunks/doctorThunk';
 
 const initialState = {
   doctors: [],
@@ -10,9 +10,7 @@ const initialState = {
 const doctorSlice = createSlice({
   name: 'doctors',
   initialState,
-  reducers: {
-    
-  },
+  reducers: {},
 
   extraReducers: builder => {
     builder
@@ -33,6 +31,15 @@ const doctorSlice = createSlice({
       .addCase(fetchDoctors.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
+      })
+      .addCase(toggleFavoriteThunk.fulfilled, (state, action) => {
+        const index = state.doctors.findIndex(
+          doctor => doctor.id === action.payload.id,
+        );
+
+        if (index !== -1) {
+          state.doctors[index] = action.payload;
+        }
       });
   },
 });

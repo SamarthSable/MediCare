@@ -6,6 +6,7 @@ import {
   TouchableOpacity,
   StyleSheet,
   TextInput,
+  KeyboardAvoidingView,
 } from 'react-native';
 import dayjs from 'dayjs';
 import { ms, s, vs } from 'react-native-size-matters';
@@ -52,191 +53,201 @@ export default function ScheduleScreen() {
   const [problem, setProblem] = useState('');
   return (
     <SafeAreaView style={styles.container}>
-      <ScrollView
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={styles.content}
+      <KeyboardAvoidingView
+        style={{ flex: 1 }}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       >
-        <AppointmentHeader />
-        <View style={styles.calendarContainer}>
-          <Text style={styles.monthText}>
-            {dayjs(selectedDate).format('MMMM YYYY')}
-          </Text>
+        <ScrollView
+          showsVerticalScrollIndicator={false}
+          contentContainerStyle={styles.content}
+        >
+          <AppointmentHeader />
+          <View style={styles.calendarContainer}>
+            <Text style={styles.monthText}>
+              {dayjs(selectedDate).format('MMMM YYYY')}
+            </Text>
 
-          <View style={styles.dateRow}>
-            {dates.map(item => {
-              const active = item.format('YYYY-MM-DD') === selectedDate;
+            <View style={styles.dateRow}>
+              {dates.map(item => {
+                const active = item.format('YYYY-MM-DD') === selectedDate;
+
+                return (
+                  <TouchableOpacity
+                    key={item.format()}
+                    onPress={() => setSelectedDate(item.format('YYYY-MM-DD'))}
+                    style={[styles.dateCard, active && styles.activeDateCard]}
+                  >
+                    <Text
+                      style={[styles.dayNumber, active && styles.activeText]}
+                    >
+                      {item.format('DD')}
+                    </Text>
+                    <Text style={[styles.dayName, active && styles.activeText]}>
+                      {item.format('ddd').toUpperCase()}
+                    </Text>
+                  </TouchableOpacity>
+                );
+              })}
+            </View>
+          </View>
+          {/* Available Time */}
+
+          <Text style={styles.sectionTitle}>Available Time</Text>
+
+          <View style={styles.timeContainer}>
+            {timeSlots.map(item => {
+              const active = selectedTime === item;
 
               return (
                 <TouchableOpacity
-                  key={item.format()}
-                  onPress={() => setSelectedDate(item.format('YYYY-MM-DD'))}
-                  style={[styles.dateCard, active && styles.activeDateCard]}
+                  key={item}
+                  activeOpacity={0.8}
+                  style={[styles.timeChip, active && styles.activeTimeChip]}
+                  onPress={() => setSelectedTime(item)}
                 >
-                  <Text style={[styles.dayNumber, active && styles.activeText]}>
-                    {item.format('DD')}
-                  </Text>
-                  <Text style={[styles.dayName, active && styles.activeText]}>
-                    {item.format('ddd').toUpperCase()}
+                  <Text
+                    style={[styles.timeText, active && styles.activeTimeText]}
+                  >
+                    {item}
                   </Text>
                 </TouchableOpacity>
               );
             })}
           </View>
-        </View>
-        {/* Available Time */}
 
-        <Text style={styles.sectionTitle}>Available Time</Text>
+          {/* Divider */}
 
-        <View style={styles.timeContainer}>
-          {timeSlots.map(item => {
-            const active = selectedTime === item;
+          <View style={styles.divider} />
 
-            return (
-              <TouchableOpacity
-                key={item}
-                activeOpacity={0.8}
-                style={[styles.timeChip, active && styles.activeTimeChip]}
-                onPress={() => setSelectedTime(item)}
-              >
-                <Text
-                  style={[styles.timeText, active && styles.activeTimeText]}
-                >
-                  {item}
-                </Text>
-              </TouchableOpacity>
-            );
-          })}
-        </View>
+          {/* Patient Details */}
 
-        {/* Divider */}
+          <Text style={styles.sectionTitle}>Patient Details</Text>
 
-        <View style={styles.divider} />
+          {/* Patient Type */}
 
-        {/* Patient Details */}
+          <View style={styles.patientTypeContainer}>
+            {['Yourself', 'Another Person'].map(item => {
+              const active = patientType === item;
 
-        <Text style={styles.sectionTitle}>Patient Details</Text>
-
-        {/* Patient Type */}
-
-        <View style={styles.patientTypeContainer}>
-          {['Yourself', 'Another Person'].map(item => {
-            const active = patientType === item;
-
-            return (
-              <TouchableOpacity
-                key={item}
-                activeOpacity={0.8}
-                onPress={() => setPatientType(item)}
-                style={[
-                  styles.patientTypeBtn,
-                  active && styles.activePatientBtn,
-                ]}
-              >
-                <Text
+              return (
+                <TouchableOpacity
+                  key={item}
+                  activeOpacity={0.8}
+                  onPress={() => setPatientType(item)}
                   style={[
-                    styles.patientTypeText,
-                    active && styles.activePatientText,
+                    styles.patientTypeBtn,
+                    active && styles.activePatientBtn,
                   ]}
                 >
-                  {item}
-                </Text>
-              </TouchableOpacity>
-            );
-          })}
-        </View>
+                  <Text
+                    style={[
+                      styles.patientTypeText,
+                      active && styles.activePatientText,
+                    ]}
+                  >
+                    {item}
+                  </Text>
+                </TouchableOpacity>
+              );
+            })}
+          </View>
 
-        {/* Full Name */}
+          {/* Full Name */}
 
-        <Text style={styles.label}>Full Name</Text>
+          <Text style={styles.label}>Full Name</Text>
 
-        <TextInput
-          value={fullName}
-          onChangeText={setFullName}
-          placeholder="Enter Full Name"
-          placeholderTextColor="#809CFF"
-          style={styles.input}
-        />
+          <TextInput
+            value={fullName}
+            onChangeText={setFullName}
+            placeholder="Enter Full Name"
+            placeholderTextColor="#809CFF"
+            style={styles.input}
+          />
 
-        {/* Age */}
+          {/* Age */}
 
-        <Text style={styles.label}>Age</Text>
+          <Text style={styles.label}>Age</Text>
 
-        <TextInput
-          value={age}
-          onChangeText={setAge}
-          keyboardType="number-pad"
-          placeholder="Age"
-          placeholderTextColor="#809CFF"
-          style={styles.input}
-        />
+          <TextInput
+            value={age}
+            onChangeText={setAge}
+            keyboardType="number-pad"
+            placeholder="Age"
+            placeholderTextColor="#809CFF"
+            style={styles.input}
+          />
 
-        {/* Divider */}
+          {/* Divider */}
 
-        <View style={styles.divider} />
+          <View style={styles.divider} />
 
-        {/* Gender */}
+          {/* Gender */}
 
-        <Text style={styles.label}>Gender</Text>
+          <Text style={styles.label}>Gender</Text>
 
-        <View style={styles.genderContainer}>
-          {['Male', 'Female', 'Other'].map(item => {
-            const active = gender === item;
+          <View style={styles.genderContainer}>
+            {['Male', 'Female', 'Other'].map(item => {
+              const active = gender === item;
 
-            return (
-              <TouchableOpacity
-                key={item}
-                activeOpacity={0.8}
-                style={[styles.genderBtn, active && styles.activeGenderBtn]}
-                onPress={() => setGender(item)}
-              >
-                <Text
-                  style={[styles.genderText, active && styles.activeGenderText]}
+              return (
+                <TouchableOpacity
+                  key={item}
+                  activeOpacity={0.8}
+                  style={[styles.genderBtn, active && styles.activeGenderBtn]}
+                  onPress={() => setGender(item)}
                 >
-                  {item}
-                </Text>
-              </TouchableOpacity>
-            );
-          })}
-        </View>
+                  <Text
+                    style={[
+                      styles.genderText,
+                      active && styles.activeGenderText,
+                    ]}
+                  >
+                    {item}
+                  </Text>
+                </TouchableOpacity>
+              );
+            })}
+          </View>
 
-        <View style={styles.divider} />
+          <View style={styles.divider} />
 
-        {/* Problem */}
+          {/* Problem */}
 
-        <Text style={styles.label}>Describe your problem</Text>
+          <Text style={styles.label}>Describe your problem</Text>
 
-        <TextInput
-          multiline
-          value={problem}
-          onChangeText={setProblem}
-          placeholder="Enter Your Problem Here..."
-          placeholderTextColor="#8EA8FF"
-          textAlignVertical="top"
-          style={styles.problemInput}
-        />
+          <TextInput
+            multiline
+            value={problem}
+            onChangeText={setProblem}
+            placeholder="Enter Your Problem Here..."
+            placeholderTextColor="#8EA8FF"
+            textAlignVertical="top"
+            style={styles.problemInput}
+          />
 
-        {/* Book Button */}
+          {/* Book Button */}
 
-        <TouchableOpacity
-          activeOpacity={0.8}
-          style={styles.bookBtn}
-          onPress={() =>
-            navigation.navigate('AppointmentDetail', {
-              day: dayjs(selectedDate).format('MMM D, YYYY'),
-              doctor,
-              patientType,
-              fullName,
-              age,
-              gender,
-              problem,
-              selectedDate,
-              selectedTime,
-            })
-          }
-        >
-          <Text style={styles.bookBtnText}>Book Appointment</Text>
-        </TouchableOpacity>
-      </ScrollView>
+          <TouchableOpacity
+            activeOpacity={0.8}
+            style={styles.bookBtn}
+            onPress={() =>
+              navigation.navigate('AppointmentDetail', {
+                day: dayjs(selectedDate).format('MMM D, YYYY'),
+                doctor,
+                patientType,
+                fullName,
+                age,
+                gender,
+                problem,
+                selectedDate,
+                selectedTime,
+              })
+            }
+          >
+            <Text style={styles.bookBtnText}>Book Appointment</Text>
+          </TouchableOpacity>
+        </ScrollView>
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 }

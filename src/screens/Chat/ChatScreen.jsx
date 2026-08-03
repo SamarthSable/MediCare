@@ -112,7 +112,14 @@ export default function ChatScreen() {
 
   return (
     <SafeAreaView style={styles.container}>
-      <Header title="Dr. Olivia Turner" />
+      <View style={styles.headerContainer}>
+        <Header
+          title="Dr. Olivia Turner"
+          vectorColor={'#FFFF'}
+          color={{ color: '#ffff' }}
+          varient={'Chat'}
+        />
+      </View>
 
       <KeyboardAvoidingView
         style={styles.keyboard}
@@ -147,6 +154,13 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#FFFFFF',
     paddingBottom: ms(60),
+  },
+  headerContainer: {
+    backgroundColor: '#0578fc',
+    width: '100%',
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingHorizontal: ms(20),
   },
 
   keyboard: {

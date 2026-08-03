@@ -21,12 +21,12 @@ export default function WelcomeScreen({ navigation }) {
 
       <View style={Styles.buttonContainer}>
         <CustomButton
-          text={STRINGS.LOG_IN}
+          text={STRINGS.Log_In}
           onPress={() => navigation.navigate('Login')}
         />
 
         <CustomButton
-          text={STRINGS.SIGN_UP}
+          text={STRINGS.Sign_Up}
           buttonStyle={Styles.secondaryButton}
           textStyle={Styles.secondaryText}
           onPress={() => navigation.navigate('SignUp')}

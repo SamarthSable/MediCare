@@ -84,7 +84,7 @@ export default function EditProfileScreen() {
         <Text style={Styles.inputLabel}>Email</Text>
 
         <AppInput
-          placeholder={STRINGS.EMAIL_PLACEHOLDER}
+          placeholder={STRINGS.Email_Placeholder}
           keyboardType="email-address"
           value={formData.email}
           onChangeText={text => handleChange('email', text)}
