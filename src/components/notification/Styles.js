@@ -1,5 +1,6 @@
 import { StyleSheet } from 'react-native';
 import { FONTS } from '../../constants/Fonts';
+import { Colors, FontSizes } from '../../constants/GloablStyle';
 
 const Styles = StyleSheet.create({
   container: {
@@ -10,14 +11,14 @@ const Styles = StyleSheet.create({
     paddingHorizontal: 30,
   },
   readContainer: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: Colors.Background,
   },
 
   unreadContainer: {
-    backgroundColor: '#CAD6FF',
+    backgroundColor: Colors.Primary_Light,
   },
   buttonStyle: {
-    backgroundColor: '#2260FF',
+    backgroundColor: Colors.Primary,
   },
   contentContainer: {
     paddingRight: 12,
@@ -26,7 +27,7 @@ const Styles = StyleSheet.create({
 
   title: {
     fontFamily: FONTS.MEDIUM,
-    fontSize: 20,
+    fontSize: FontSizes.Body,
   },
   description: {
     fontFamily: FONTS.EXTRALIGHT,

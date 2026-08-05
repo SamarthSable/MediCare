@@ -5,18 +5,19 @@ import Professional from '../../assets/svg/Professional.svg';
 import { ms, s, vs } from 'react-native-size-matters';
 import { FONTS } from '../../constants/Fonts';
 import Star from '../../assets/svg/Star.svg';
+import { Colors, FontSizes } from '../../constants/GloablStyle';
 export default function ProfessionalHeader({ doctor, varient }) {
   return (
     <View style={Styles.container}>
       <View style={Styles.leftContent}>
         <View style={Styles.iconCircle}>
-          <Professional width={16} height={16} color="#fff" />
+          <Professional width={16} height={16} color={Colors.White} />
         </View>
         <Text style={Styles.heading}>Professional Doctor</Text>
       </View>
       {varient == 'Rating' && (
         <View style={Styles.badge}>
-          <Star color="#2260FF" />
+          <Star color={Colors.Primary} />
           <Text style={Styles.badgeText}>{doctor.ratings.toFixed(1)}</Text>
         </View>
       )}
@@ -32,14 +33,14 @@ const Styles = StyleSheet.create({
     marginBottom: ms(4),
   },
   heading: {
-    color: '#2260FF',
+    color: Colors.Primary,
   },
   leftContent: {
     flexDirection: 'row',
     alignItems: 'center',
   },
   buttonStyle: {
-    backgroundColor: '#2260FF',
+    backgroundColor: Colors.Primary,
     height: vs(17.45),
     width: s(18),
     marginHorizontal: ms(4),
@@ -48,22 +49,22 @@ const Styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: s(4),
-    backgroundColor: '#fff',
+    backgroundColor: Colors.Background,
     paddingHorizontal: ms(4),
     paddingVertical: vs(2),
     borderRadius: ms(20),
   },
 
   badgeText: {
-    fontSize: ms(12),
+    fontSize: FontSizes.Tiny,
     fontFamily: FONTS.LIGHT,
-    color: '#2260FF',
+    color: Colors.Primary,
   },
   iconCircle: {
     width: ms(21),
     height: ms(21),
     borderRadius: ms(14),
-    backgroundColor: '#2260FF',
+    backgroundColor: Colors.Primary,
     justifyContent: 'center',
     alignItems: 'center',
     marginHorizontal: ms(4),

@@ -1,11 +1,11 @@
 import { ms, s, vs } from 'react-native-size-matters';
 import { FONTS } from '../../constants/Fonts';
+import { Colors, FontSizes } from '../../constants/GloablStyle';
 
 const { StyleSheet } = require('react-native');
-const { defaultLocale } = require('yup');
 
 const Styles = StyleSheet.create({
-  mainContainer: { flex: 1, backgroundColor: '#FFFFFF' },
+  mainContainer: { flex: 1, backgroundColor: Colors.Background },
   container: {
     flex: 1,
     paddingHorizontal: s(10),
@@ -20,7 +20,7 @@ const Styles = StyleSheet.create({
   },
 
   SortByName: {
-    backgroundColor: '#CAD6FF',
+    backgroundColor: Colors.Primary_Light,
     width: s(50),
     height: vs(21),
     justifyContent: 'center',
@@ -28,7 +28,7 @@ const Styles = StyleSheet.create({
     borderRadius: ms(20),
   },
   sortText: {
-    color: '#fff',
+    color: Colors.White,
     lineHeight: vs(16),
     textAlignVertical: 'center',
   },
@@ -52,21 +52,21 @@ const Styles = StyleSheet.create({
     paddingVertical: vs(8),
     alignItems: 'center',
     borderRadius: ms(30),
-    backgroundColor: '#CAD6FF',
+    backgroundColor: Colors.Primary_Light,
   },
 
   activeTab: {
-    backgroundColor: '#2260FF',
+    backgroundColor: Colors.Primary,
   },
 
   tabText: {
-    fontSize: ms(20),
-    color: '#2260FF',
+    fontSize: FontSizes.Body,
+    color: Colors.Primary,
     fontFamily: FONTS.MEDIUM,
   },
 
   activeText: {
-    color: '#fff',
+    color: Colors.White,
   },
   categoryContainer: {
     justifyContent: 'center',
@@ -79,32 +79,37 @@ const Styles = StyleSheet.create({
 
   categoryTab: {
     paddingHorizontal: ms(16),
-    paddingVertical: vs(6), // Smaller height
+    paddingVertical: vs(6),
     borderRadius: ms(20),
-    backgroundColor: '#CAD6FF',
+    backgroundColor: Colors.Primary_Light,
     alignItems: 'center',
     justifyContent: 'center',
   },
 
   activeCategoryTab: {
-    backgroundColor: '#2260FF',
+    backgroundColor: Colors.Primary,
   },
 
   categoryText: {
-    fontSize: ms(13), // Slightly smaller text
-    color: '#2260FF',
+    fontSize: FontSizes.Tiny,
+    color: Colors.Primary,
     fontFamily: FONTS.MEDIUM,
   },
 
   activeCategoryText: {
-    color: '#fff',
+    color: Colors.White,
   },
   activeFilterButton: {
-    backgroundColor: '#2260FF',
+    backgroundColor: Colors.Primary,
   },
 
   activeFilterText: {
-    color: '#fff',
+    color: Colors.White,
+  },
+  emptyList: {
+    flexGrow: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
 });
 

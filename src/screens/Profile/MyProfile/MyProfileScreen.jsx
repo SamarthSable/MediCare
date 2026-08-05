@@ -17,6 +17,7 @@ import Payment from '../../../assets/icons/Payment.svg';
 import PrivacyPolicy from '../../../assets/icons/PrivacyPolicy.svg';
 import Help from '../../../assets/icons/Help.svg';
 import Fav from '../../../assets/icons/Fav.svg';
+import { Colors } from '../../../constants/GloablStyle';
 
 export default function MyProfileScreen() {
   const dispatch = useDispatch();
@@ -115,7 +116,7 @@ export default function MyProfileScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: Colors.Background,
     alignItems: 'center',
   },
 });

@@ -12,6 +12,7 @@ import DoctorFooter from '../doctor/DoctorFooter';
 import { FONTS } from '../../constants/Fonts';
 import { toggleFavoriteThunk } from '../../redux/thunks/doctorThunk';
 import { useDispatch } from 'react-redux';
+import { Colors, FontSizes } from '../../constants/GloablStyle';
 export default function DoctorCard({ doctor, varient, setDoctorInfo }) {
   const dispatch = useDispatch();
   return (
@@ -26,7 +27,7 @@ export default function DoctorCard({ doctor, varient, setDoctorInfo }) {
           style={[
             styles.info,
             ['Doctor', 'Male', 'Female'].includes(varient) && {
-              backgroundColor: '#CAD6FF',
+              backgroundColor: Colors.Primary_Light,
             },
           ]}
         >
@@ -38,7 +39,12 @@ export default function DoctorCard({ doctor, varient, setDoctorInfo }) {
             <TouchableOpacity
               onPress={() => dispatch(toggleFavoriteThunk(doctor))}
             >
-              <Heart color="#2260FF" fill="#2260FF" height={18} width={18} />
+              <Heart
+                color={Colors.Primary}
+                fill={Colors.Primary}
+                height={18}
+                width={18}
+              />
             </TouchableOpacity>
           )}
         </View>
@@ -46,14 +52,14 @@ export default function DoctorCard({ doctor, varient, setDoctorInfo }) {
           <View style={styles.bottomRow}>
             <View style={styles.ratingRow}>
               <View style={styles.badge}>
-                <Star color="#2260FF" />
+                <Star color={Colors.Primary} />
                 <Text style={styles.badgeText}>
                   {doctor.ratings.toFixed(1)}
                 </Text>
               </View>
 
               <View style={styles.badge}>
-                <Chat color="#2260FF" />
+                <Chat color={Colors.Primary} />
                 <Text style={styles.badgeText}>{doctor.comments}</Text>
               </View>
             </View>
@@ -67,8 +73,8 @@ export default function DoctorCard({ doctor, varient, setDoctorInfo }) {
                 onPress={() => dispatch(toggleFavoriteThunk(doctor))}
               >
                 <Heart
-                  color="#2260FF"
-                  fill={doctor.isFav ? '#2260FF' : '#FFFFFF'}
+                  color={Colors.Primary}
+                  fill={doctor.isFav ? Colors.Primary : Colors.White}
                 />
               </TouchableOpacity>
             </View>
@@ -88,7 +94,7 @@ export default function DoctorCard({ doctor, varient, setDoctorInfo }) {
 const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
-    backgroundColor: '#CAD6FF',
+    backgroundColor: Colors.Primary_Light,
     padding: ms(10),
     borderRadius: ms(17),
     width: '85%',
@@ -110,7 +116,7 @@ const styles = StyleSheet.create({
   },
 
   info: {
-    backgroundColor: '#fff',
+    backgroundColor: Colors.Background,
     padding: ms(8),
     borderRadius: ms(17),
     flexDirection: 'row',
@@ -119,15 +125,15 @@ const styles = StyleSheet.create({
   },
 
   name: {
-    color: '#2260FF',
+    color: Colors.Primary,
     fontFamily: FONTS.MEDIUM,
-    fontSize: ms(14),
+    fontSize: FontSizes.Small,
   },
 
   dept: {
     fontFamily: FONTS.LIGHT,
-    fontSize: ms(12),
-    color: '#666',
+    fontSize: FontSizes.Tiny,
+    color: Colors.Text_Primary,
     marginTop: 0,
   },
 
@@ -145,16 +151,16 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: s(4),
-    backgroundColor: '#fff',
+    backgroundColor: Colors.Background,
     paddingHorizontal: ms(4),
     paddingVertical: vs(2),
     borderRadius: ms(20),
   },
 
   badgeText: {
-    fontSize: ms(12),
+    fontSize: FontSizes.Tiny,
     fontFamily: FONTS.LIGHT,
-    color: '#000',
+    color: Colors.Text_Primary,
   },
 
   iconRow: {
@@ -166,7 +172,7 @@ const styles = StyleSheet.create({
     width: ms(20),
     height: ms(20),
     borderRadius: ms(15),
-    backgroundColor: '#fff',
+    backgroundColor: Colors.Background,
     justifyContent: 'center',
     alignItems: 'center',
   },

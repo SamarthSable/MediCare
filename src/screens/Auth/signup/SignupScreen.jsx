@@ -28,11 +28,12 @@ import SocialButton from '../../../components/common/SocialButton';
 import { STRINGS } from '../../../constants/Strings';
 
 // SVG Icons
-import Eye from '../../../assets/svg/Eye.svg';
+
 import Google from '../../../assets/svg/Google.svg';
 import Facebook from '../../../assets/svg/Facebook.svg';
 import Finger from '../../../assets/svg/Finger.svg';
 import Ionicons from 'react-native-vector-icons/Ionicons';
+import { Colors } from '../../../constants/GloablStyle';
 
 export default function SignupScreen() {
   const dispatch = useDispatch();
@@ -82,7 +83,6 @@ export default function SignupScreen() {
 
     if (signupThunk.fulfilled.match(result)) {
       Alert.alert('Success', 'Account created successfully.');
-      // RootNavigator will automatically switch to App Stack
     }
 
     if (signupThunk.rejected.match(result)) {
@@ -127,7 +127,7 @@ export default function SignupScreen() {
                   <Ionicons
                     name={showPassword ? 'eye-outline' : 'eye-off-outline'}
                     size={22}
-                    color="#2260FF"
+                    color={Colors.Primary}
                   />
                 }
                 onRightIconPress={() => setShowPassword(prev => !prev)}
@@ -159,11 +159,13 @@ export default function SignupScreen() {
                 value={formData.dob}
                 onChangeText={text => handleChange('dob', text)}
               />
-
-              <Text style={{ marginVertical: 15 }}>
-                By continuing, you agree to the Terms of Use and Privacy Policy.
-              </Text>
-
+              <View style={Styles.policyContainer}>
+                <Text>By continuing, you agree to </Text>
+                <Text>
+                  <Text style={Styles.loginLink}>Terms of Use</Text> and{' '}
+                  <Text style={Styles.loginLink}>Privacy Policy</Text>
+                </Text>
+              </View>
               <View style={Styles.bottomContainer}>
                 <CustomButton
                   text={loading ? 'Creating Account...' : STRINGS.Sign_Up}

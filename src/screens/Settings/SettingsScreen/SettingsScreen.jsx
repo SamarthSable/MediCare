@@ -10,6 +10,7 @@ import { deleteAccountThunk } from '../../../redux/thunks/authThunk';
 
 import PasswordManager from '../../../assets/icons/PasswordManager.svg';
 import { useDispatch, useSelector } from 'react-redux';
+import { Colors } from '../../../constants/GloablStyle';
 export default function SettingsScreen() {
   const [showLogoutModal, setShowLogoutModal] = useState(false);
   const user = useSelector(state => state.auth.user);
@@ -57,6 +58,6 @@ export default function SettingsScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: Colors.Background,
   },
 });

@@ -20,7 +20,6 @@ import { loginThunk } from '../../../redux/thunks/authThunk';
 import Styles from './Styles';
 
 // SVG Icons
-import Eye from '../../../assets/svg/Eye.svg';
 import Google from '../../../assets/svg/Google.svg';
 import Facebook from '../../../assets/svg/Facebook.svg';
 import Finger from '../../../assets/svg/Finger.svg';
@@ -34,6 +33,7 @@ import SocialButton from '../../../components/common/SocialButton';
 
 // Constants
 import { STRINGS } from '../../../constants/Strings';
+import { Colors } from '../../../constants/GloablStyle';
 
 export default function LoginScreen() {
   const dispatch = useDispatch();
@@ -125,7 +125,7 @@ export default function LoginScreen() {
                 <Ionicons
                   name={showPassword ? 'eye-outline' : 'eye-off-outline'}
                   size={22}
-                  color="#2260FF"
+                  color={Colors.Primary}
                 />
               }
               onRightIconPress={() => setShowPassword(prev => !prev)}

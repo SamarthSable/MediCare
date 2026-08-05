@@ -4,6 +4,7 @@ import Logo from '../../assets/svg/logo.svg';
 import { STRINGS } from '../../constants/Strings';
 import { FONTS } from '../../constants/Fonts';
 import { s, vs, ms } from 'react-native-size-matters';
+import { Colors, FontSizes } from '../../constants/GloablStyle';
 const SplashScreen = ({ navigation }) => {
   useEffect(() => {
     const timer = setTimeout(() => {}, 2000);
@@ -25,7 +26,7 @@ export default SplashScreen;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#2260FF',
+    backgroundColor: Colors.Primary,
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -34,8 +35,8 @@ const styles = StyleSheet.create({
   },
   SplashTitle: {
     fontFamily: FONTS.THIN,
-    color: '#fff',
-    fontSize: ms(48),
+    color: Colors.White,
+    fontSize: FontSizes.Heading_Large,
     // width: s(142),
     // height: vs(42),
     lineHeight: ms(40),
@@ -46,7 +47,7 @@ const styles = StyleSheet.create({
   SplashSubTitle: {
     fontFamily: FONTS.SEMIBOLD,
     color: '#fff',
-    fontSize: ms(12),
+    fontSize: FontSizes.Tiny,
     marginTop: ms(12),
     width: s(142),
     textAlign: 'center',

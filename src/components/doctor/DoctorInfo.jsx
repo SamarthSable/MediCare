@@ -6,6 +6,7 @@ import { View, Text, ScrollView, StyleSheet } from 'react-native';
 import DoctorInfoCard from '../doctor/DoctorInfoCard';
 import { useSelector } from 'react-redux';
 import CalanderCard from '../appointment/CalanderCard';
+import { Colors, FontSizes } from '../../constants/GloablStyle';
 export default function DoctorInfo({ doctor, onBack }) {
   const { isScheduling } = useSelector(state => state.appointment);
   return (
@@ -62,16 +63,16 @@ const Styles = StyleSheet.create({
   },
 
   sectionTitle: {
-    color: '#2260FF',
+    color: Colors.Primary,
     fontFamily: FONTS.MEDIUM,
-    fontSize: ms(14),
+    fontSize: FontSizes.Small,
     marginBottom: vs(2),
   },
 
   sectionText: {
-    color: '#444',
+    color: Colors.Text_Primary,
     fontFamily: FONTS.LIGHT,
-    fontSize: ms(12),
+    fontSize: FontSizes.Tiny,
     lineHeight: ms(12),
   },
 });

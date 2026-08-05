@@ -1,10 +1,11 @@
 import { StyleSheet } from 'react-native';
 import { ms, vs } from 'react-native-size-matters';
+import { Colors, FontSizes } from '../../constants/GloablStyle';
 
 const styles = StyleSheet.create({
   wrapper: {
     width: '100%',
-    backgroundColor: '#CAD6FF',
+    backgroundColor: Colors.Primary_Light,
     paddingHorizontal: ms(25),
     paddingVertical: ms(6),
   },
@@ -12,7 +13,7 @@ const styles = StyleSheet.create({
   dateBox: {
     width: ms(45),
     height: vs(60),
-    backgroundColor: '#fff',
+    backgroundColor: Colors.Background,
     borderRadius: ms(20),
     justifyContent: 'center',
     alignItems: 'center',
@@ -20,27 +21,27 @@ const styles = StyleSheet.create({
   },
 
   activeDateBox: {
-    backgroundColor: '#2962FF',
+    backgroundColor: Colors.Primary,
   },
 
   day: {
-    fontSize: ms(22),
-    fontWeight: '700',
-    color: '#000',
+    fontSize: FontSizes.Heading_Medium,
+    fontWeight: '500',
+    color: Colors.Text_Primary,
   },
 
   week: {
-    fontSize: ms(12),
-    marginTop: vs(5),
-    color: '#555',
+    fontSize: FontSizes.Tiny,
+    marginTop: vs(2),
+    color: Colors.Text_Primary,
   },
 
   activeText: {
-    color: '#fff',
+    color: Colors.White,
   },
 
   container: {
-    backgroundColor: '#fff',
+    backgroundColor: Colors.Background,
     marginTop: vs(15),
     borderRadius: ms(22),
     padding: ms(10),
@@ -48,7 +49,7 @@ const styles = StyleSheet.create({
 
   header: {
     textAlign: 'center',
-    color: '#2962FF',
+    color: Colors.Primary,
     fontWeight: '600',
     marginBottom: vs(10),
   },
@@ -62,8 +63,8 @@ const styles = StyleSheet.create({
   },
 
   time: {
-    color: '#2962FF',
-    fontSize: ms(12),
+    color: Colors.Primary,
+    fontSize: FontSizes.Tiny,
     marginVertical: vs(5),
   },
 
@@ -74,14 +75,14 @@ const styles = StyleSheet.create({
 
   line: {
     borderTopWidth: 1,
-    borderColor: '#2962FF',
+    borderColor: Colors.Primary,
     borderStyle: 'dashed',
     marginTop: vs(10),
   },
 
   bottomLine: {
     borderTopWidth: 1,
-    borderColor: '#2962FF',
+    borderColor: Colors.Primary,
     borderStyle: 'dashed',
     marginTop: vs(80),
   },
@@ -91,7 +92,7 @@ const styles = StyleSheet.create({
     top: vs(20),
     left: 0,
     right: 0,
-    backgroundColor: '#C9D6FF',
+    backgroundColor: Colors.Primary_Light,
     borderRadius: ms(16),
     padding: ms(12),
   },
@@ -103,7 +104,7 @@ const styles = StyleSheet.create({
   },
 
   name: {
-    color: '#2962FF',
+    color: Colors.Primary,
     fontWeight: '700',
     fontSize: ms(14),
     flex: 1,
@@ -115,14 +116,14 @@ const styles = StyleSheet.create({
 
   icon: {
     marginLeft: ms(10),
-    color: '#2962FF',
+    color: Colors.Primary,
     fontWeight: 'bold',
     fontSize: ms(14),
   },
 
   desc: {
     marginTop: vs(3),
-    color: '#444',
+    color: Colors.Text_Primary,
     fontSize: ms(11),
   },
 });

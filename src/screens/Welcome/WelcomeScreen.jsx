@@ -3,7 +3,7 @@ import React from 'react';
 import Styles from './Styles';
 import WelLogo from '../../assets/svg/WelLogo';
 import { STRINGS } from '../../constants/Strings';
-import { ms, vs } from 'react-native-size-matters';
+import { ms } from 'react-native-size-matters';
 import CustomButton from '../../components/common/CustomButton';
 export default function WelcomeScreen({ navigation }) {
   return (

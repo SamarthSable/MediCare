@@ -11,6 +11,7 @@ import { FONTS } from '../../constants/Fonts';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { startScheduling } from '../../redux/slices/appointmentSlice';
+import { Colors, FontSizes } from '../../constants/GloablStyle';
 export default function DoctorInfoCard({ doctor }) {
   const { isScheduling } = useSelector(state => state.appointment);
   const dispatch = useDispatch();
@@ -22,8 +23,13 @@ export default function DoctorInfoCard({ doctor }) {
         <View style={Styles.rightContainer}>
           {/* Experience */}
           <View style={Styles.experienceCard}>
-            <View style={[Styles.iconCircle, { backgroundColor: '#CAD6FF' }]}>
-              <Professional width={16} height={16} color="#2260FF" />
+            <View
+              style={[
+                Styles.iconCircle,
+                { backgroundColor: Colors.Primary_Light },
+              ]}
+            >
+              <Professional width={16} height={16} color={Colors.Primary} />
             </View>
             <View>
               <Text style={Styles.expNumber}>{doctor.experience} years</Text>
@@ -51,17 +57,17 @@ export default function DoctorInfoCard({ doctor }) {
       {/* Rating */}
       <View style={Styles.infoRow}>
         <View style={Styles.badge}>
-          <Star color="#2260FF" fill="#2260ff" />
+          <Star color={Colors.Primary} fill={Colors.Primary} />
           <Text style={Styles.badgeText}>{doctor.ratings.toFixed(1)}</Text>
         </View>
 
         <View style={Styles.badge}>
-          <Chat color="#2260FF" />
+          <Chat color={Colors.Primary} />
           <Text style={Styles.badgeText}>{doctor.comments}</Text>
         </View>
 
         <View style={[Styles.badge, Styles.timeBadge]}>
-          <Appointment color="#2260FF" />
+          <Appointment color={Colors.Primary} />
 
           <Text style={Styles.badgeText}>{doctor.availabilitytime}</Text>
         </View>
@@ -73,7 +79,7 @@ export default function DoctorInfoCard({ doctor }) {
             style={Styles.scheduleBtn}
             onPress={() => dispatch(startScheduling())}
           >
-            <Appointment color="#fff" width={16} height={16} />
+            <Appointment color={Colors.White} width={16} height={16} />
             <Text style={Styles.scheduleText}>Schedule</Text>
           </TouchableOpacity>
 
@@ -87,11 +93,11 @@ export default function DoctorInfoCard({ doctor }) {
             </TouchableOpacity>
 
             <TouchableOpacity style={Styles.iconCircle}>
-              <Star color="#2260FF" />
+              <Star color={Colors.Primary} />
             </TouchableOpacity>
 
             <TouchableOpacity style={Styles.iconCircle}>
-              <Heart color="#2260FF" />
+              <Heart color={Colors.Primary} />
             </TouchableOpacity>
           </View>
         </View>
@@ -102,7 +108,7 @@ export default function DoctorInfoCard({ doctor }) {
 
 const Styles = StyleSheet.create({
   card: {
-    backgroundColor: '#CAD6FF',
+    backgroundColor: Colors.Primary_Light,
     borderRadius: ms(22),
     padding: ms(15),
     marginTop: vs(10),
@@ -126,7 +132,7 @@ const Styles = StyleSheet.create({
   },
 
   experienceCard: {
-    backgroundColor: '#2260FF',
+    backgroundColor: Colors.Primary,
     borderRadius: ms(20),
     flexDirection: 'row',
     alignItems: 'center',
@@ -136,41 +142,41 @@ const Styles = StyleSheet.create({
   },
 
   expNumber: {
-    color: '#fff',
+    color: Colors.White,
     fontFamily: FONTS.SEMIBOLD,
-    fontSize: ms(13),
+    fontSize: FontSizes.Tiny,
   },
 
   expText: {
-    color: '#fff',
+    color: Colors.White,
     fontFamily: FONTS.REGULAR,
-    fontSize: ms(10),
+    fontSize: FontSizes.Tiny,
   },
 
   focusCard: {
-    backgroundColor: '#2260FF',
+    backgroundColor: Colors.Primary,
     borderRadius: ms(20),
     marginTop: vs(2),
     padding: ms(12),
   },
 
   focusTitle: {
-    color: '#fff',
+    color: Colors.White,
     fontFamily: FONTS.SEMIBOLD,
-    fontSize: ms(13),
+    fontSize: FontSizes.Tiny,
     marginBottom: vs(4),
   },
 
   focusText: {
-    color: '#fff',
+    color: Colors.White,
     fontFamily: FONTS.LIGHT,
-    fontSize: ms(12),
+    fontSize: FontSizes.Tiny,
 
     lineHeight: ms(12),
   },
 
   nameCard: {
-    backgroundColor: '#fff',
+    backgroundColor: Colors.White,
     borderRadius: ms(18),
     alignItems: 'center',
     paddingVertical: vs(2),
@@ -178,15 +184,15 @@ const Styles = StyleSheet.create({
   },
 
   name: {
-    color: '#2260FF',
+    color: Colors.Primary,
     fontFamily: FONTS.MEDIUM,
-    fontSize: ms(15),
+    fontSize: FontSizes.Small,
   },
 
   department: {
-    color: '#666',
+    color: Colors.Text_Primary,
     fontFamily: FONTS.LIGHT,
-    fontSize: ms(13),
+    fontSize: FontSizes.Small,
   },
 
   infoRow: {
@@ -198,7 +204,7 @@ const Styles = StyleSheet.create({
   },
 
   badge: {
-    backgroundColor: '#fff',
+    backgroundColor: Colors.White,
     borderRadius: ms(20),
     flexDirection: 'row',
     alignItems: 'center',
@@ -208,9 +214,9 @@ const Styles = StyleSheet.create({
   },
 
   badgeText: {
-    color: '#2260FF',
+    color: Colors.Primary,
     fontFamily: FONTS.MEDIUM,
-    fontSize: ms(11),
+    fontSize: FontSizes.Tiny,
   },
 
   timeBadge: {
@@ -226,7 +232,7 @@ const Styles = StyleSheet.create({
   },
 
   scheduleBtn: {
-    backgroundColor: '#2260FF',
+    backgroundColor: Colors.Primary,
     borderRadius: ms(20),
     paddingHorizontal: ms(18),
     paddingVertical: vs(4),
@@ -236,9 +242,9 @@ const Styles = StyleSheet.create({
   },
 
   scheduleText: {
-    color: '#fff',
+    color: Colors.White,
     fontFamily: FONTS.LIGHT,
-    fontSize: ms(12),
+    fontSize: FontSizes.Tiny,
   },
 
   iconRow: {
@@ -250,14 +256,14 @@ const Styles = StyleSheet.create({
     width: ms(21),
     height: ms(21),
     borderRadius: ms(14),
-    backgroundColor: '#fff',
+    backgroundColor: Colors.Background,
     justifyContent: 'center',
     alignItems: 'center',
   },
 
   iconText: {
-    color: '#2260FF',
-    fontSize: ms(14),
+    color: Colors.Primary,
+    fontSize: FontSizes.Small,
     fontFamily: FONTS.BOLD,
   },
 });

@@ -11,6 +11,7 @@ import CustomButton from '../../../components/common/CustomButton';
 import { STRINGS } from '../../../constants/Strings';
 
 import Ionicons from 'react-native-vector-icons/Ionicons';
+import { Colors } from '../../../constants/GloablStyle';
 
 export default function SetPassScreen() {
   const navigation = useNavigation();
@@ -66,7 +67,7 @@ export default function SetPassScreen() {
               <Ionicons
                 name={showPassword ? 'eye-outline' : 'eye-off-outline'}
                 size={22}
-                color="#2260FF"
+                color={Colors.Primary}
               />
             }
             onRightIconPress={() => setShowPassword(prev => !prev)}
@@ -83,7 +84,7 @@ export default function SetPassScreen() {
               <Ionicons
                 name={showConfirmPassword ? 'eye-outline' : 'eye-off-outline'}
                 size={22}
-                color="#2260FF"
+                color={Colors.Primary}
               />
             }
             onRightIconPress={() => setShowConfirmPassword(prev => !prev)}

@@ -3,6 +3,7 @@ import React from 'react';
 import Notification from '../../../components/common/Notification';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Header from '../../../components/common/Header';
+import { Colors } from '../../../constants/GloablStyle';
 export default function NotificationScreen() {
   return (
     <SafeAreaView style={Styles.container}>
@@ -24,6 +25,6 @@ const Styles = StyleSheet.create({
   container: {
     flex: 1,
 
-    backgroundColor: '#FFFFFF',
+    backgroundColor: Colors.Background,
   },
 });

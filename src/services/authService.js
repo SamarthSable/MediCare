@@ -86,8 +86,7 @@ export const restoreSession = async () => {
       user: JSON.parse(user),
     };
   } catch (error) {
-    console.log('Restore Session Error:', error);
-    return null;
+    throw new Error('Restore Session Error:', error);
   }
 };
 
@@ -130,7 +129,6 @@ export const updateProfile = async (userId, userData) => {
 
   const updatedUser = await response.json();
 
-  // Update locally stored user
   await AsyncStorage.setItem('user', JSON.stringify(updatedUser));
 
   return updatedUser;

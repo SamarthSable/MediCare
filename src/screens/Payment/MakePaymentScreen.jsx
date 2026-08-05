@@ -10,6 +10,7 @@ import Chat from '../../assets/svg/Chat.svg';
 import Professional from '../../assets/svg/Professional.svg';
 import { FONTS } from '../../constants/Fonts';
 import { useNavigation } from '@react-navigation/native';
+import { Colors } from '../../constants/GloablStyle';
 export default function MakePaymentScreen() {
   const navigation = useNavigation();
   return (
@@ -132,7 +133,7 @@ const styles = StyleSheet.create({
   },
 
   topContainer: {
-    backgroundColor: '#2260FF',
+    backgroundColor: Colors.Primary,
     paddingHorizontal: 24,
     paddingBottom: 35,
   },
@@ -176,7 +177,7 @@ const styles = StyleSheet.create({
 
   doctorName: {
     fontSize: 16,
-    color: '#2260FF',
+    color: Colors.Primary,
     fontFamily: FONTS.MEDIUM,
   },
 
@@ -204,7 +205,7 @@ const styles = StyleSheet.create({
 
   badgeText: {
     marginLeft: 6,
-    color: '#2260FF',
+    color: Colors.Primary,
     fontFamily: FONTS.LIGHT,
     fontSize: 12,
   },
@@ -213,14 +214,14 @@ const styles = StyleSheet.create({
     width: 28,
     height: 28,
     borderRadius: 21,
-    backgroundColor: '#2260FF',
+    backgroundColor: Colors.Primary,
     justifyContent: 'center',
     alignItems: 'center',
   },
 
   divider: {
     height: 1,
-    backgroundColor: '#2260FF',
+    backgroundColor: Colors.Primary,
     opacity: 0.4,
     marginVertical: 24,
   },
@@ -242,7 +243,7 @@ const styles = StyleSheet.create({
   },
 
   rightText: {
-    color: '#000',
+    color: Colors.Text_Primary,
     fontSize: 13,
     fontFamily: FONTS.MEDIUM,
   },
@@ -257,7 +258,7 @@ const styles = StyleSheet.create({
   },
 
   change: {
-    color: '#2260FF',
+    color: Colors.Primary,
     fontSize: 16,
     fontFamily: FONTS.MEDIUM,
     marginLeft: 16,

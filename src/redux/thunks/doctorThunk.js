@@ -1,49 +1,24 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
+import { getDoctors, toggleFavorite } from '../../services/docService';
 
 export const fetchDoctors = createAsyncThunk(
   'doctors/fetchDoctors',
-  async (_, thunkAPI) => {
+  async (_, { rejectWithValue }) => {
     try {
-      const response = await fetch(
-        'https://6a6193a2da10c59c18099bc0.mockapi.io/api/medicare/doctors',
-      );
-
-      if (!response.ok) {
-        throw new Error('Failed to fetch doctors');
-      }
-
-      const data = await response.json();
-
-      return data;
+      return await getDoctors();
     } catch (error) {
-      return thunkAPI.rejectWithValue(error.message);
+      return rejectWithValue(error.message);
     }
   },
 );
+
 export const toggleFavoriteThunk = createAsyncThunk(
   'doctors/toggleFavorite',
-  async (doctor, thunkAPI) => {
+  async (doctor, { rejectWithValue }) => {
     try {
-      const response = await fetch(
-        `https://6a6193a2da10c59c18099bc0.mockapi.io/api/medicare/doctors/${doctor.id}`,
-        {
-          method: 'PATCH',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            isFav: !doctor.isFav,
-          }),
-        },
-      );
-
-      if (!response.ok) {
-        throw new Error('Failed to update favorite');
-      }
-
-      return await response.json();
+      return await toggleFavorite(doctor);
     } catch (error) {
-      return thunkAPI.rejectWithValue(error.message);
+      return rejectWithValue(error.message);
     }
   },
 );

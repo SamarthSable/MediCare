@@ -2,6 +2,7 @@ import { View, Text, StyleSheet, Switch } from 'react-native';
 import React, { useState } from 'react';
 import { ms, scale, vs } from 'react-native-size-matters';
 import { FONTS } from '../../constants/Fonts';
+import { Colors } from '../../constants/GloablStyle';
 
 export default function Notification({ title }) {
   const [isEnabled, setIsEnabled] = useState(false);
@@ -15,8 +16,8 @@ export default function Notification({ title }) {
       <Text style={styles.title}>{title}</Text>
 
       <Switch
-        trackColor={{ false: '#D9D9D9', true: '#8CB2FF' }}
-        thumbColor={isEnabled ? '#2260FF' : '#FFFFFF'}
+        trackColor={{ false: Colors.toggel, true: Colors.Text_Secondary }}
+        thumbColor={isEnabled ? Colors.Primary : Colors.White}
         onValueChange={toggleSwitch}
         value={isEnabled}
         style={styles.toggle}
@@ -41,7 +42,7 @@ const styles = StyleSheet.create({
   title: {
     fontSize: ms(20),
     fontFamily: FONTS.REGULAR,
-    color: '#000',
+    color: Colors.Text_Primary,
   },
   toggle: {
     transform: [{ scaleX: ms(1.5) }, { scaleY: ms(1.5) }],

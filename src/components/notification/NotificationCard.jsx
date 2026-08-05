@@ -3,6 +3,7 @@ import React from 'react';
 import SocialButton from '../common/SocialButton';
 import Appointment from '../../assets/icons/Appointment.svg';
 import Styles from './Styles';
+import { Colors } from '../../constants/GloablStyle';
 export default function NotificationCard({ notification }) {
   const getTimeAgo = createdAt => {
     const now = new Date();
@@ -27,7 +28,7 @@ export default function NotificationCard({ notification }) {
     >
       <SocialButton
         Icon={Appointment}
-        iconColor="#CAD6FF"
+        iconColor={Colors.Primary_Light}
         buttonStyle={Styles.buttonStyle}
         iconWidth={'40%'}
       />

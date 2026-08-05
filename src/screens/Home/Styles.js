@@ -1,13 +1,14 @@
 import { StyleSheet } from 'react-native';
 import { ms, vs } from 'react-native-size-matters';
 import { FONTS } from '../../constants/Fonts';
+import { Colors } from '../../constants/GloablStyle';
 
 const Styles = StyleSheet.create({
   container: {
     flex: 1,
     alignItems: 'center',
     gap: 5,
-    backgroundColor: '#FFFF',
+    backgroundColor: Colors.Background,
   },
   topContiner: {
     flexDirection: 'row',
@@ -38,7 +39,7 @@ const Styles = StyleSheet.create({
   },
   text: {
     fontFamily: FONTS.LIGHT,
-    color: '#2260FF',
+    color: Colors.Primary,
   },
   input: {
     height: vs(30),

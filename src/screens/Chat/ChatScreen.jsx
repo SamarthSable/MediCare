@@ -16,6 +16,7 @@ import ChatBubble from '../../components/Chat/ChatBubble';
 import VoiceMessage from '../../components/Chat/VoiceMessage';
 import TypingIndicator from '../../components/Chat/TypingIndicator';
 import ChatInput from '../../components/Chat/ChatInput';
+import { Colors } from '../../constants/GloablStyle';
 
 export default function ChatScreen() {
   const flatListRef = useRef(null);
@@ -115,15 +116,14 @@ export default function ChatScreen() {
       <View style={styles.headerContainer}>
         <Header
           title="Dr. Olivia Turner"
-          vectorColor={'#FFFF'}
-          color={{ color: '#ffff' }}
+          vectorColor={Colors.White}
+          color={{ color: Colors.White }}
           varient={'Chat'}
         />
       </View>
-
       <KeyboardAvoidingView
         style={styles.keyboard}
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       >
         <FlatList
           ref={flatListRef}
@@ -152,11 +152,11 @@ export default function ChatScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: Colors.Background,
     paddingBottom: ms(60),
   },
   headerContainer: {
-    backgroundColor: '#0578fc',
+    backgroundColor: Colors.Primary,
     width: '100%',
     justifyContent: 'center',
     alignItems: 'center',

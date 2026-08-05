@@ -2,6 +2,7 @@ import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { ms, s, vs } from 'react-native-size-matters';
 import { FONTS } from '../../constants/Fonts';
+import { Colors, FontSizes } from '../../constants/GloablStyle';
 
 export default function ChatBubble({ item }) {
   const isDoctor = item.sender === 'doctor';
@@ -67,16 +68,16 @@ const styles = StyleSheet.create({
   },
 
   message: {
-    color: '#444',
+    color: Colors.Text_Primary,
     fontFamily: FONTS.REGULAR,
-    fontSize: ms(14),
+    fontSize: FontSizes.Small,
     lineHeight: ms(20),
   },
 
   time: {
     marginTop: vs(5),
-    fontSize: ms(13),
-    color: '#7F98FF',
+    fontSize: FontSizes.Tiny,
+    color: Colors.Text_Secondary,
     fontFamily: FONTS.REGULAR,
   },
 
@@ -100,7 +101,7 @@ const styles = StyleSheet.create({
     borderTopWidth: s(10),
     borderRightWidth: s(20),
     borderTopStartRadius: s(10),
-    borderTopColor: '#EEF3FF',
+    borderTopColor: Colors.Input_Background,
     borderRightColor: 'transparent',
   },
 
@@ -109,7 +110,7 @@ const styles = StyleSheet.create({
     borderTopWidth: s(10),
     borderLeftWidth: s(20),
     borderTopEndRadius: s(10),
-    borderTopColor: '#CAD6FF',
+    borderTopColor: Colors.Primary_Light,
     borderLeftColor: 'transparent',
   },
 });

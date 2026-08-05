@@ -1,33 +1,19 @@
 import { StyleSheet } from 'react-native';
 import { ms, vs, s } from 'react-native-size-matters';
 import { FONTS } from '../../../constants/Fonts';
+import { Colors, FontSizes } from '../../../constants/GloablStyle';
 
 const Styles = StyleSheet.create({
   container: {
     flex: 1,
     alignItems: 'center',
-    backgroundColor: '#FFFFFF',
+    backgroundColor: Colors.Background,
   },
 
   welcomeContainer: {
     width: '100%',
     paddingHorizontal: ms(24),
     // marginTop: vs(30),
-  },
-
-  welcomeTitle: {
-    fontFamily: FONTS.SEMIBOLD,
-    fontSize: ms(28),
-    color: '#2260FF',
-  },
-
-  welcomeDescription: {
-    marginTop: vs(8),
-    fontFamily: FONTS.REGULAR,
-    fontSize: ms(14),
-    color: '#666',
-    lineHeight: ms(22),
-    // width: s(300),
   },
 
   formContainer: {
@@ -40,16 +26,9 @@ const Styles = StyleSheet.create({
     alignSelf: 'flex-start',
     marginBottom: vs(4),
     fontFamily: FONTS.MEDIUM,
-    color: '#000',
+    color: Colors.Text_Primary,
     // fontWeight: 'bold',
-    fontSize: s(18),
-  },
-
-  forgotPassword: {
-    alignSelf: 'flex-end',
-
-    fontFamily: FONTS.MEDIUM,
-    color: '#2260FF',
+    fontSize: FontSizes.Body,
   },
 
   bottomContainer: {
@@ -62,7 +41,7 @@ const Styles = StyleSheet.create({
   orText: {
     marginVertical: vs(5),
     fontFamily: FONTS.REGULAR,
-    color: '#666',
+    color: Colors.Text_Primary,
   },
 
   socialContainer: {
@@ -75,11 +54,14 @@ const Styles = StyleSheet.create({
   signupText: {
     marginTop: vs(20),
     fontFamily: FONTS.REGULAR,
-    color: '#000',
+    color: Colors.Text_Primary,
   },
   loginLink: {
-    color: '#2260FF',
+    color: Colors.Primary,
     fontFamily: FONTS.MEDIUM,
+  },
+  policyContainer: {
+    alignItems: 'center',
   },
 });
 

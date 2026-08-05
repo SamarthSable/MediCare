@@ -18,6 +18,7 @@ import FavServiceItem from '../../components/doctor/FavServiceItem';
 import { ms, s, vs } from 'react-native-size-matters';
 
 import { stopScheduling } from '../../redux/slices/appointmentSlice';
+import { Colors } from '../../constants/GloablStyle';
 
 export default function DoctorsScreen() {
   const dispatch = useDispatch();
@@ -119,7 +120,7 @@ export default function DoctorsScreen() {
               <Text
                 style={[
                   Styles.sortText,
-                  filter !== 'Doctor' && { color: '#2260FF' },
+                  filter !== 'Doctor' && { color: Colors.Primary },
                   filter === 'Doctor' && Styles.activeFilterText,
                 ]}
               >
@@ -135,7 +136,7 @@ export default function DoctorsScreen() {
               ]}
               iconHeight={vs(14)}
               iconWidth={s(14)}
-              iconColor={filter === 'Rating' ? '#fff' : '#2260FF'}
+              iconColor={filter === 'Rating' ? Colors.White : Colors.Primary}
               onPress={() => handelFilter('Rating')}
             />
 
@@ -147,7 +148,7 @@ export default function DoctorsScreen() {
               ]}
               iconHeight={vs(14)}
               iconWidth={s(14)}
-              iconColor={filter === 'Favorite' ? '#fff' : '#2260FF'}
+              iconColor={filter === 'Favorite' ? Colors.White : Colors.Primary}
               onPress={() => handelFilter('Favorite')}
             />
 
@@ -159,7 +160,7 @@ export default function DoctorsScreen() {
               ]}
               iconHeight={vs(14)}
               iconWidth={s(14)}
-              iconColor={filter === 'Female' ? '#fff' : '#2260FF'}
+              iconColor={filter === 'Female' ? Colors.White : Colors.Primary}
               onPress={() => handelFilter('Female')}
             />
 
@@ -171,7 +172,7 @@ export default function DoctorsScreen() {
               ]}
               iconHeight={vs(14)}
               iconWidth={s(14)}
-              iconColor={filter === 'Male' ? '#fff' : '#2260FF'}
+              iconColor={filter === 'Male' ? Colors.White : Colors.Primary}
               onPress={() => handelFilter('Male')}
             />
           </View>
@@ -230,7 +231,17 @@ export default function DoctorsScreen() {
             }}
             contentContainerStyle={{
               paddingBottom: ms(50),
+              ...(doctors.length === 0 && {
+                flexGrow: 1,
+                justifyContent: 'center',
+                alignItems: 'center',
+              }),
             }}
+            ListEmptyComponent={
+              <View style={Styles.emptyList}>
+                <Text>Add Favorite Doctors</Text>
+              </View>
+            }
           />
         )}
       </View>

@@ -2,6 +2,7 @@ import React from 'react';
 import { Modal, View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { ms, vs } from 'react-native-size-matters';
 import { FONTS } from '../../../constants/Fonts';
+import { Colors, FontSizes } from '../../../constants/GloablStyle';
 
 export default function LogoutModal({ visible, onCancel, onLogout }) {
   return (
@@ -35,30 +36,30 @@ export default function LogoutModal({ visible, onCancel, onLogout }) {
 const styles = StyleSheet.create({
   overlay: {
     flex: 1,
-    backgroundColor: '#2260FF59',
+    backgroundColor: Colors.modalBackground,
     justifyContent: 'flex-end',
   },
 
   container: {
-    backgroundColor: '#fff',
+    backgroundColor: Colors.Background,
     borderTopLeftRadius: ms(28),
     borderTopRightRadius: ms(28),
     padding: ms(24),
   },
 
   title: {
-    fontSize: ms(24),
+    fontSize: FontSizes.Heading_Medium,
     fontFamily: FONTS.MEDIUM,
     textAlign: 'center',
-    color: '#2260FF',
+    color: Colors.Primary,
   },
 
   subtitle: {
     marginTop: vs(12),
     textAlign: 'center',
-    color: '#444',
+    color: Colors.Text_Primary,
     fontFamily: FONTS.REGULAR,
-    fontSize: 16,
+    fontSize: FontSizes.medium,
   },
 
   buttonRow: {
@@ -69,7 +70,7 @@ const styles = StyleSheet.create({
 
   cancelButton: {
     width: '47%',
-    backgroundColor: '#EAF0FF',
+    backgroundColor: Colors.Background,
     borderRadius: ms(30),
     paddingVertical: vs(13),
     alignItems: 'center',
@@ -77,21 +78,21 @@ const styles = StyleSheet.create({
 
   logoutButton: {
     width: '47%',
-    backgroundColor: '#2260FF',
+    backgroundColor: Colors.Primary,
     borderRadius: ms(30),
     paddingVertical: vs(13),
     alignItems: 'center',
   },
 
   cancelText: {
-    color: '#2260FF',
+    color: Colors.Primary,
     fontFamily: FONTS.MEDIUM,
-    fontSize: ms(20),
+    fontSize: FontSizes.Body,
   },
 
   logoutText: {
-    color: '#fff',
+    color: Colors.White,
     fontFamily: FONTS.MEDIUM,
-    fontSize: ms(20),
+    fontSize: FontSizes.Body,
   },
 });

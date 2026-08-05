@@ -6,6 +6,7 @@ import SocialButton from './SocialButton';
 import LeftVector from '../../assets/svg/leftVector.svg';
 import { ms, vs } from 'react-native-size-matters';
 import { FONTS } from '../../constants/Fonts';
+import { Colors, FontSizes } from '../../constants/GloablStyle';
 
 export default function ProfileMenuItem({ Icon, title, newPage, onPress }) {
   const navigation = useNavigation();
@@ -46,7 +47,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
 
-    backgroundColor: '#FFFFFF',
+    backgroundColor: Colors.Background,
     borderRadius: ms(18),
 
     paddingHorizontal: ms(16),
@@ -62,8 +63,8 @@ const styles = StyleSheet.create({
 
   title: {
     marginLeft: ms(12),
-    fontSize: ms(16),
+    fontSize: FontSizes.medium,
     fontFamily: FONTS.MEDIUM,
-    color: '#000',
+    color: Colors.Text_Primary,
   },
 });

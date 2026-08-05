@@ -10,6 +10,7 @@ import Profile from '../../../assets/icons/Profile.svg';
 import Appointment from '../../../assets/icons/Appointment.svg';
 import DoctorStack from './commonstack/DoctorStack';
 import ChatScreen from '../../../screens/Chat/ChatScreen';
+import { Colors } from '../../../constants/GloablStyle';
 const Tab = createBottomTabNavigator();
 
 export default function BottomTabNavigator() {
@@ -25,10 +26,10 @@ export default function BottomTabNavigator() {
           marginHorizontal: 40,
           paddingTop: 5,
           borderRadius: 35,
-          backgroundColor: '#2260FF',
+          backgroundColor: Colors.Primary,
         },
-        tabBarActiveTintColor: '#00278C',
-        tabBarInactiveTintColor: '#FFFFFF',
+        tabBarActiveTintColor: Colors.activeTab,
+        tabBarInactiveTintColor: Colors.White,
       }}
     >
       <Tab.Screen
@@ -36,7 +37,7 @@ export default function BottomTabNavigator() {
         component={DoctorStack}
         options={{
           tabBarIcon: ({ focused }) => (
-            <Home color={focused ? '#00278C' : '#FFFFFF'} />
+            <Home color={focused ? Colors.activeTab : Colors.White} />
           ),
         }}
       />
@@ -46,7 +47,7 @@ export default function BottomTabNavigator() {
         component={ChatScreen}
         options={{
           tabBarIcon: ({ focused }) => (
-            <Chat color={focused ? '#00278C' : '#FFFFFF'} />
+            <Chat color={focused ? Colors.activeTab : Colors.White} />
           ),
         }}
       />
@@ -56,7 +57,7 @@ export default function BottomTabNavigator() {
         component={MyProfielScreen}
         options={{
           tabBarIcon: ({ focused }) => (
-            <Profile color={focused ? '#00278C' : '#FFFFFF'} />
+            <Profile color={focused ? Colors.activeTab : Colors.White} />
           ),
         }}
       />
@@ -65,7 +66,7 @@ export default function BottomTabNavigator() {
         component={AppointMentScreen}
         options={{
           tabBarIcon: ({ focused }) => (
-            <Appointment color={focused ? '#00278C' : '#FFFFFF'} />
+            <Appointment color={focused ? Colors.activeTab : Colors.White} />
           ),
         }}
       />

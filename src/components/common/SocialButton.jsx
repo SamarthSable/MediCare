@@ -1,6 +1,7 @@
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import React from 'react';
 import { s, vs } from 'react-native-size-matters';
+import { Colors } from '../../constants/GloablStyle';
 
 const SocialButton = ({
   Icon,
@@ -16,9 +17,9 @@ const SocialButton = ({
         <Icon
           width={iconWidth}
           height={iconHeight}
-          stroke={iconColor || '#2260FF'}
+          stroke={iconColor || Colors.Primary}
           fill={iconColor || 'none'}
-          color={iconColor || '#2260FF'}
+          color={iconColor || Colors.Primary}
         />
       </TouchableOpacity>
     </View>
@@ -32,7 +33,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
   },
   btn: {
-    backgroundColor: '#CAD6FF',
+    backgroundColor: Colors.Primary_Light,
     borderRadius: '100%',
     width: s(40),
     height: vs(35),

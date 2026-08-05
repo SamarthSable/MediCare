@@ -9,6 +9,7 @@ import { useSelector } from 'react-redux';
 
 import AppointDocCard from '../../components/appointment/AppointDocCard';
 import { useNavigation, useRoute } from '@react-navigation/native';
+import { Colors, FontSizes } from '../../constants/GloablStyle';
 export default function AppointMentScreen() {
   const route = useRoute();
   const navigation = useNavigation();
@@ -64,7 +65,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     paddingHorizontal: 30,
-    backgroundColor: '#fff',
+    backgroundColor: Colors.Background,
   },
 
   tabsContainer: {
@@ -73,7 +74,7 @@ const styles = StyleSheet.create({
   },
 
   tab: {
-    backgroundColor: '#D7E3FF',
+    backgroundColor: Colors.Primary_Light,
     borderWidth: 0,
     borderRadius: ms(30),
     marginHorizontal: ms(5),
@@ -81,18 +82,18 @@ const styles = StyleSheet.create({
   },
 
   activeTab: {
-    backgroundColor: '#2260FF',
+    backgroundColor: Colors.Primary,
   },
 
   tabText: {
-    color: '#2260FF',
-    fontSize: ms(15),
+    color: Colors.Primary,
+    fontSize: FontSizes.medium,
     fontFamily: FONTS.MEDIUM,
   },
 
   activeTabText: {
-    color: '#fff',
-    fontSize: ms(15),
+    color: Colors.White,
+    fontSize: FontSizes.medium,
     fontFamily: FONTS.SEMIBOLD,
   },
 
@@ -100,11 +101,5 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-  },
-
-  text: {
-    fontSize: ms(18),
-    fontFamily: FONTS.MEDIUM,
-    color: '#2260FF',
   },
 });

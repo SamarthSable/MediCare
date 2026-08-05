@@ -10,12 +10,14 @@ import Search from '../../assets/icons/Search.svg';
 
 import styles from './Styles';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { ms } from 'react-native-size-matters';
+
 import Facebook from '../../assets/svg/Facebook.svg';
 import Instagram from '../../assets/svg/Instagram.svg';
 import Whatsapp from '../../assets/svg/Whatsapp.svg';
 import Website from '../../assets/svg/Website.svg';
 import CustomerSupport from '../../assets/svg/CustomerSupport.svg';
+import { ms } from 'react-native-size-matters';
+import { Colors } from '../../constants/GloablStyle';
 const faqData = [
   {
     id: '1',
@@ -93,8 +95,8 @@ export default function HelpCenterScreen() {
       <View style={styles.container}>
         <Header
           title="Help Center"
-          vectorColor={'#FFFF'}
-          color={{ color: '#ffff' }}
+          vectorColor={Colors.White}
+          color={{ color: Colors.White }}
         />
         <Text style={styles.subtitle}>How Can We Help You?</Text>
         <AppInput
@@ -102,7 +104,7 @@ export default function HelpCenterScreen() {
           value={search}
           onChangeText={setSearch}
           leftIcon={<Search />}
-          inputStyle={{ backgroundColor: '#ffff' }}
+          inputStyle={{ backgroundColor: Colors.White }}
         />
       </View>
       <View style={styles.tabContainer}>
@@ -133,7 +135,7 @@ export default function HelpCenterScreen() {
       </View>
 
       {activeTab === 'faq' ? (
-        <View style={{ flex: 1 }}>
+        <View style={{ flex: 1, paddingHorizontal: ms(15) }}>
           <View style={styles.categoryContainer}>
             <TouchableOpacity
               style={[

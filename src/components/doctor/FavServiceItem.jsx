@@ -5,6 +5,7 @@ import { ms, s, vs } from 'react-native-size-matters';
 import Heart from '../../assets/svg/Heart.svg';
 import DownVector from '../../assets/icons/DownVector.svg';
 import { FONTS } from '../../constants/Fonts';
+import { Colors, FontSizes } from '../../constants/GloablStyle';
 
 export default function FavServiceItem({ item }) {
   const [expanded, setExpanded] = useState(false);
@@ -17,13 +18,13 @@ export default function FavServiceItem({ item }) {
         onPress={() => setExpanded(!expanded)}
       >
         <View style={styles.left}>
-          <Heart color="#fff" height={ms(18)} width={ms(18)} />
+          <Heart color={Colors.White} height={ms(18)} width={ms(18)} />
 
           <Text style={styles.title}>{item.department}</Text>
         </View>
 
         <View style={styles.arrowCircle}>
-          <DownVector width={ms(14)} height={ms(14)} color="#2260FF" />
+          <DownVector width={ms(14)} height={ms(14)} color={Colors.Primary} />
         </View>
       </TouchableOpacity>
 
@@ -48,7 +49,7 @@ const styles = StyleSheet.create({
   },
 
   header: {
-    backgroundColor: '#2260FF',
+    backgroundColor: Colors.Primary,
     borderRadius: ms(30),
     height: vs(42),
 
@@ -66,8 +67,8 @@ const styles = StyleSheet.create({
   },
 
   title: {
-    color: '#fff',
-    fontSize: ms(15),
+    color: Colors.White,
+    fontSize: FontSizes.medium,
     fontFamily: FONTS.SEMIBOLD,
   },
 
@@ -75,14 +76,14 @@ const styles = StyleSheet.create({
     width: ms(28),
     height: ms(28),
     borderRadius: ms(20),
-    backgroundColor: '#fff',
+    backgroundColor: Colors.Background,
 
     justifyContent: 'center',
     alignItems: 'center',
   },
 
   description: {
-    backgroundColor: '#CAD6FF',
+    backgroundColor: Colors.Primary_Light,
     borderRadius: ms(20),
 
     marginTop: vs(12),
@@ -92,8 +93,8 @@ const styles = StyleSheet.create({
 
   descriptionText: {
     textAlign: 'center',
-    color: '#555',
-    fontSize: ms(13),
+    color: Colors.Text_Primary,
+    fontSize: FontSizes.Small,
     lineHeight: ms(20),
     fontFamily: FONTS.REGULAR,
   },
@@ -101,7 +102,7 @@ const styles = StyleSheet.create({
   doctorButton: {
     marginTop: vs(12),
 
-    backgroundColor: '#CAD6FF',
+    backgroundColor: Colors.Primary_Light,
     borderRadius: ms(20),
 
     height: vs(38),
@@ -111,8 +112,8 @@ const styles = StyleSheet.create({
   },
 
   doctorText: {
-    color: '#2260FF',
-    fontSize: ms(16),
+    color: Colors.Primary,
+    fontSize: FontSizes.medium,
     fontFamily: FONTS.SEMIBOLD,
   },
 });

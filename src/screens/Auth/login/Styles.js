@@ -1,12 +1,12 @@
 import { StyleSheet } from 'react-native';
 import { ms, vs, s } from 'react-native-size-matters';
 import { FONTS } from '../../../constants/Fonts';
-import Colors from '../../../constants/GloablStyle';
+import { Colors, FontSizes } from '../../../constants/GloablStyle';
 const Styles = StyleSheet.create({
   container: {
     flex: 1,
     alignItems: 'center',
-    backgroundColor: '#FFFFFF',
+    backgroundColor: Colors.Background,
   },
 
   welcomeContainer: {
@@ -18,14 +18,14 @@ const Styles = StyleSheet.create({
   welcomeTitle: {
     fontFamily: FONTS.SEMIBOLD,
     fontSize: ms(28),
-    color: Colors.PRIMARY,
+    color: Colors.Primary,
   },
 
   welcomeDescription: {
     marginTop: vs(8),
     fontFamily: FONTS.REGULAR,
-    fontSize: ms(14),
-    color: '#666',
+    fontSize: FontSizes.Small,
+    color: Colors.Text_Primary,
     lineHeight: ms(22),
     // width: s(300),
   },
@@ -40,7 +40,7 @@ const Styles = StyleSheet.create({
     alignSelf: 'flex-start',
     marginBottom: vs(8),
     fontFamily: FONTS.MEDIUM,
-    color: '#000',
+    color: Colors.Text_Primary,
     fontWeight: 'bold',
     fontSize: s(20),
   },
@@ -48,11 +48,11 @@ const Styles = StyleSheet.create({
   forgotPassword: {
     alignSelf: 'flex-end',
     marginTop: 4,
-    color: Colors.PRIMARY,
+    color: Colors.Primary,
     fontFamily: FONTS.MEDIUM,
-    fontSize: ms(14),
+    fontSize: FontSizes.Small,
     textDecorationLine: 'underline',
-    textDecorationColor: Colors.PRIMARY,
+    textDecorationColor: Colors.Primary,
   },
 
   bottomContainer: {
@@ -65,7 +65,7 @@ const Styles = StyleSheet.create({
   orText: {
     marginVertical: vs(5),
     fontFamily: FONTS.REGULAR,
-    color: '#666',
+    color: Colors.Text_Primary,
   },
 
   socialContainer: {
@@ -78,10 +78,10 @@ const Styles = StyleSheet.create({
   signupText: {
     marginTop: vs(20),
     fontFamily: FONTS.REGULAR,
-    color: '#000',
+    color: Colors.Text_Primary,
   },
   signupLink: {
-    color: Colors.PRIMARY,
+    color: Colors.Primary,
     fontFamily: FONTS.MEDIUM,
   },
 });

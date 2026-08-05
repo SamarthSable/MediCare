@@ -1,5 +1,14 @@
 import React, { useState } from 'react';
-import { View, Text, TextInput, StyleSheet, Image, Alert } from 'react-native';
+import {
+  View,
+  Text,
+  TextInput,
+  StyleSheet,
+  Image,
+  Alert,
+  KeyboardAvoidingView,
+  ScrollView,
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { ms, s, vs } from 'react-native-size-matters';
 
@@ -14,48 +23,55 @@ const reasons = [
   'Others',
 ];
 import { useNavigation } from '@react-navigation/native';
+import { Colors, FontSizes } from '../../constants/GloablStyle';
 export default function ReviewScreen() {
   const [selectedReason, setSelectedReason] = useState('Weather Conditions');
   const [reason, setReason] = useState('');
   const navigation = useNavigation();
   return (
     <SafeAreaView style={styles.container}>
-      <Header title="Review" />
+      <KeyboardAvoidingView
+        style={{ flex: 1 }}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      >
+        <Header title="Review" />
+        <ScrollView>
+          <Text style={styles.description}>
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+            eiusmod tempor incididunt ut labore et dolore magna aliqua.
+          </Text>
+          <View style={styles.imageContainer}>
+            <Image
+              source={{
+                uri: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcShifs3O6cLl4caT3Xvpp2PGX7R1sopzxSv3TR6Z8E44w&s=10',
+              }}
+              style={styles.image}
+            />
+            <Text style={styles.name}>Dr. Olivia Turner, M.D.</Text>
+            <Text style={styles.dept}>Dermato-Endocrinology</Text>
+            <View></View>
+          </View>
+          <TextInput
+            style={styles.input}
+            placeholder="Enter Your Comment Here..."
+            placeholderTextColor={Colors.Primary}
+            multiline
+            textAlignVertical="top"
+            value={reason}
+            onChangeText={setReason}
+          />
 
-      <Text style={styles.description}>
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
-        tempor incididunt ut labore et dolore magna aliqua.
-      </Text>
-      <View style={styles.imageContainer}>
-        <Image
-          source={{
-            uri: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcShifs3O6cLl4caT3Xvpp2PGX7R1sopzxSv3TR6Z8E44w&s=10',
-          }}
-          style={styles.image}
-        />
-        <Text style={styles.name}>Dr. Olivia Turner, M.D.</Text>
-        <Text style={styles.dept}>Dermato-Endocrinology</Text>
-        <View></View>
-      </View>
-      <TextInput
-        style={styles.input}
-        placeholder="Enter Your Comment Here..."
-        placeholderTextColor="#2260FF"
-        multiline
-        textAlignVertical="top"
-        value={reason}
-        onChangeText={setReason}
-      />
-
-      <View style={styles.buttonContainer}>
-        <CustomButton
-          text="Add Review"
-          onPress={() => {
-            Alert.alert('Review Added Successfully');
-            navigation.navigate('Home');
-          }}
-        />
-      </View>
+          <View style={styles.buttonContainer}>
+            <CustomButton
+              text="Add Review"
+              onPress={() => {
+                Alert.alert('Review Added Successfully');
+                navigation.navigate('Home');
+              }}
+            />
+          </View>
+        </ScrollView>
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 }
@@ -63,7 +79,7 @@ export default function ReviewScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: Colors.Background,
     paddingHorizontal: ms(24),
   },
   imageContainer: {
@@ -76,28 +92,28 @@ const styles = StyleSheet.create({
   },
 
   description: {
-    fontSize: ms(15),
+    fontSize: FontSizes.Small,
     lineHeight: ms(22),
-    color: '#2F2F2F',
+    color: Colors.Text_Primary,
     fontFamily: FONTS.REGULAR,
   },
   name: {
     fontFamily: FONTS.MEDIUM,
-    color: '#2260FF',
-    fontSize: ms(24),
+    color: Colors.Primary,
+    fontSize: FontSizes.Heading_Medium,
   },
   dept: {
     fontFamily: FONTS.LIGHT,
-    fontSize: ms(15),
+    fontSize: FontSizes.medium,
   },
   input: {
     marginTop: vs(18),
     minHeight: vs(166),
-    backgroundColor: '#ECF1FF',
+    backgroundColor: Colors.Input_Background,
     borderRadius: ms(18),
     padding: ms(16),
-    fontSize: ms(15),
-    color: '#1F1F1F',
+    fontSize: FontSizes.medium,
+    color: Colors.Primary,
     fontFamily: FONTS.REGULAR,
   },
 

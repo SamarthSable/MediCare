@@ -1,24 +1,26 @@
 import { StyleSheet } from 'react-native';
 import { ms, vs } from 'react-native-size-matters';
 import { FONTS } from '../../constants/Fonts';
+import { Colors, FontSizes, fontWeights } from '../../constants/GloablStyle';
 
 const styles = StyleSheet.create({
   mainContainer: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: Colors.Background,
   },
   container: {
-    backgroundColor: '#0578fc',
+    backgroundColor: Colors.Primary,
     width: '100%',
     justifyContent: 'center',
     alignItems: 'center',
-    paddingHorizontal: ms(20),
+    paddingHorizontal: ms(30),
   },
 
   subtitle: {
-    fontSize: ms(24),
-    fontFamily: FONTS.SEMIBOLD,
-    color: '#f7f8f9',
+    fontSize: FontSizes.medium,
+    fontFamily: FONTS.REGULAR,
+    fontWeight: fontWeights.medium,
+    color: Colors.Primary_Light,
 
     marginBottom: vs(20),
   },
@@ -29,6 +31,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     borderRadius: ms(30),
     padding: ms(5),
+    paddingHorizontal: ms(25),
     marginVertical: vs(10),
     gap: 5,
   },
@@ -42,17 +45,17 @@ const styles = StyleSheet.create({
   },
 
   activeTab: {
-    backgroundColor: '#2260FF',
+    backgroundColor: Colors.Primary,
   },
 
   tabText: {
-    fontSize: ms(20),
-    color: '#2260FF',
+    fontSize: FontSizes.Body,
+    color: Colors.Primary,
     fontFamily: FONTS.MEDIUM,
   },
 
   activeText: {
-    color: '#fff',
+    color: Colors.White,
   },
   categoryContainer: {
     justifyContent: 'center',
@@ -73,17 +76,17 @@ const styles = StyleSheet.create({
   },
 
   activeCategoryTab: {
-    backgroundColor: '#2260FF',
+    backgroundColor: Colors.Primary,
   },
 
   categoryText: {
-    fontSize: ms(13), // Slightly smaller text
-    color: '#2260FF',
+    fontSize: FontSizes.Small,
+    color: Colors.Primary,
     fontFamily: FONTS.MEDIUM,
   },
 
   activeCategoryText: {
-    color: '#fff',
+    color: Colors.White,
   },
   /* ---------- FAQ ---------- */
 
@@ -100,21 +103,21 @@ const styles = StyleSheet.create({
     paddingHorizontal: ms(10),
     justifyContent: 'space-between',
     alignItems: 'center',
-    backgroundColor: '#ECF1FF',
+    backgroundColor: Colors.Input_Background,
     borderRadius: ms(15),
   },
 
   question: {
     flex: 1,
-    color: '#000',
+    color: Colors.Text_Primary,
     fontFamily: FONTS.EXTRALIGHT,
-    fontSize: ms(15),
+    fontSize: FontSizes.Small,
   },
 
   answer: {
     marginTop: vs(12),
-    fontSize: ms(13),
-    color: '#707070',
+    fontSize: FontSizes.Tiny,
+    color: Colors.Text_Primary,
     lineHeight: ms(22),
     fontFamily: FONTS.REGULAR,
     paddingHorizontal: ms(10),
@@ -143,7 +146,7 @@ const styles = StyleSheet.create({
     height: ms(48),
     borderRadius: ms(24),
 
-    backgroundColor: '#EAF1FF',
+    backgroundColor: Colors.Primary_Light,
 
     justifyContent: 'center',
     alignItems: 'center',
@@ -151,19 +154,10 @@ const styles = StyleSheet.create({
     marginRight: ms(15),
   },
 
-  icon: {
-    fontSize: ms(22),
-  },
-
   contactTitle: {
-    color: '#000',
+    color: Colors.Text_Primary,
     fontFamily: FONTS.MEDIUM,
-    fontSize: ms(22),
-  },
-
-  arrow: {
-    color: '#2260FF',
-    fontSize: ms(24),
+    fontSize: FontSizes.Body,
   },
 });
 

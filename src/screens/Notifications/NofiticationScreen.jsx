@@ -4,6 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import Header from '../../components/common/Header';
 import NotificationCard from '../../components/notification/NotificationCard';
 import { FONTS } from '../../constants/Fonts';
+import { Colors, FontSizes } from '../../constants/GloablStyle';
 export default function NofiticationScreen() {
   const Data = [
     {
@@ -12,7 +13,7 @@ export default function NofiticationScreen() {
       message:
         'Your appointment with Dr. Olivia Turner is scheduled for tomorrow at 10:00 AM.',
       type: 'appointment',
-      createdAt: '2026-08-03T11:44:00+05:30',
+      createdAt: '2026-08-04T11:44:00+05:30',
       isRead: true,
     },
     {
@@ -152,23 +153,23 @@ export default function NofiticationScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    // paddingHorizontal: 30,
-    backgroundColor: '#FFFF',
+
+    backgroundColor: Colors.Background,
   },
 
   sectionTitleContainer: {
     alignSelf: 'flex-start',
     paddingHorizontal: 15,
     paddingVertical: 8,
-    backgroundColor: '#CAD6FF',
+    backgroundColor: Colors.Primary_Light,
     borderRadius: 30,
     marginVertical: 12,
   },
 
   sectionTitle: {
     fontFamily: FONTS.REGULAR,
-    fontSize: 20,
-    color: '#2260ff',
+    fontSize: FontSizes.Body,
+    color: Colors.Primary,
   },
   sectionHeader: {
     flexDirection: 'row',
@@ -180,7 +181,7 @@ const styles = StyleSheet.create({
 
   markAll: {
     fontFamily: FONTS.SEMIBOLD,
-    fontSize: 14,
-    color: '#2260FF',
+    fontSize: FontSizes.Small,
+    color: Colors.Primary,
   },
 });

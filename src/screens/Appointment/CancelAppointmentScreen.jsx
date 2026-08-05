@@ -15,7 +15,7 @@ import { useNavigation } from '@react-navigation/native';
 import Header from '../../components/common/Header';
 import CustomButton from '../../components/common/CustomButton';
 import { FONTS } from '../../constants/Fonts';
-import Colors from '../../constants/GloablStyle';
+import { Colors, FontSizes } from '../../constants/GloablStyle';
 const reasons = [
   'Rescheduling',
   'Weather Conditions',
@@ -33,9 +33,8 @@ export default function CancelAppointmentScreen() {
         style={{ flex: 1 }}
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       >
+        <Header title="Cancel Appointment" />
         <ScrollView>
-          <Header title="Cancel Appointment" />
-
           <Text style={styles.description}>
             Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
             eiusmod tempor incididunt ut labore et dolore magna aliqua.
@@ -78,7 +77,7 @@ export default function CancelAppointmentScreen() {
           <TextInput
             style={styles.input}
             placeholder="Enter Your Reason Here..."
-            placeholderTextColor="#2260FF"
+            placeholderTextColor={Colors.Primary}
             multiline
             textAlignVertical="top"
             value={reason}
@@ -105,14 +104,14 @@ export default function CancelAppointmentScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: Colors.Background,
     paddingHorizontal: ms(24),
   },
 
   description: {
-    fontSize: ms(15),
+    fontSize: FontSizes.Small,
     lineHeight: ms(22),
-    color: '#2F2F2F',
+    color: Colors.Text_Primary,
     fontFamily: FONTS.REGULAR,
   },
 
@@ -129,14 +128,14 @@ const styles = StyleSheet.create({
   },
 
   selectedContainer: {
-    backgroundColor: '#CAD6FF',
+    backgroundColor: Colors.Primary_Light,
   },
   radioOuter: {
     width: 24,
     height: 24,
     borderRadius: 12,
     borderWidth: 2,
-    borderColor: Colors.PRIMARY,
+    borderColor: Colors.Primary,
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -146,22 +145,22 @@ const styles = StyleSheet.create({
     height: 12,
     borderRadius: 6,
     borderWidth: 1,
-    borderColor: Colors.PRIMARY,
+    borderColor: Colors.Primary,
   },
   radioInnerActive: {
-    backgroundColor: Colors.PRIMARY,
+    backgroundColor: Colors.Primary,
   },
 
   optionText: {
     marginLeft: ms(12),
-    fontSize: ms(16),
-    color: '#0000',
+    fontSize: FontSizes.medium,
+    color: Colors.Text_Primary,
     fontFamily: FONTS.LIGHT,
   },
 
   infoText: {
-    color: '#809CFF',
-    fontSize: ms(14),
+    color: Colors.Text_Secondary,
+    fontSize: FontSizes.Small,
     lineHeight: ms(16),
     fontFamily: FONTS.REGULAR,
     paddingTop: ms(8),
@@ -170,11 +169,11 @@ const styles = StyleSheet.create({
   input: {
     marginTop: vs(18),
     minHeight: vs(166),
-    backgroundColor: '#ECF1FF',
+    backgroundColor: Colors.Input_Background,
     borderRadius: ms(18),
     padding: ms(16),
-    fontSize: ms(15),
-    color: '#1F1F1F',
+    fontSize: FontSizes.Small,
+    color: Colors.Text_Secondary,
     fontFamily: FONTS.LIGHT,
   },
 

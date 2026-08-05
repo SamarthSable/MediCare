@@ -7,11 +7,14 @@ import { useRoute } from '@react-navigation/native';
 import { ms, vs } from 'react-native-size-matters';
 import { FONTS } from '../../constants/Fonts';
 import dayjs from 'dayjs';
-import Colors from '../../constants/GloablStyle';
+import { Colors, FontSizes } from '../../constants/GloablStyle';
+import { useSelector } from 'react-redux';
 export default function AppointmentDetailScreen() {
   const route = useRoute();
+  const { appointment, doctor } = route.params;
+
   const {
-    doctor,
+    id,
     patientType,
     fullName,
     age,
@@ -20,7 +23,8 @@ export default function AppointmentDetailScreen() {
     selectedDate,
     selectedTime,
     day,
-  } = route.params;
+    isCancelled,
+  } = appointment;
   return (
     <SafeAreaView style={{ flex: 1 }}>
       <Header title={'Your Appointment'} />
@@ -103,7 +107,7 @@ const styles = StyleSheet.create({
   },
   divider: {
     height: 1,
-    backgroundColor: Colors.PRIMARY,
+    backgroundColor: Colors.Primary,
     marginVertical: vs(4),
   },
   appointmentContainer: {
@@ -114,22 +118,22 @@ const styles = StyleSheet.create({
   },
 
   dateBadge: {
-    backgroundColor: Colors.PRIMARY,
-    borderRadius: 25,
+    backgroundColor: Colors.Primary,
+    borderRadius: ms(25),
     paddingHorizontal: 20,
     paddingVertical: 8,
   },
 
   dateBadgeText: {
-    color: '#fff',
-    fontSize: 14,
+    color: Colors.White,
+    fontSize: FontSizes.Small,
     fontFamily: FONTS.MEDIUM,
   },
 
   timeText: {
-    color: Colors.PRIMARY,
+    color: Colors.Primary,
     marginTop: 8,
-    fontSize: 15,
+    fontSize: FontSizes.medium,
     fontFamily: FONTS.MEDIUM,
   },
 
@@ -140,15 +144,15 @@ const styles = StyleSheet.create({
   circle: {
     width: 42,
     height: 42,
-    borderRadius: 21,
-    backgroundColor: Colors.PRIMARY,
+    borderRadius: ms(21),
+    backgroundColor: Colors.Primary,
     justifyContent: 'center',
     alignItems: 'center',
     marginLeft: 12,
   },
 
   iconText: {
-    color: '#fff',
+    color: Colors.White,
     fontSize: 22,
     fontWeight: 'bold',
   },
@@ -166,14 +170,14 @@ const styles = StyleSheet.create({
   },
 
   label: {
-    color: '#0000',
-    fontSize: 12,
+    color: Colors.Black,
+    fontSize: FontSizes.Tiny,
     fontFamily: FONTS.LIGHT,
   },
 
   value: {
     color: '#000',
-    fontSize: 12,
+    fontSize: FontSizes.Tiny,
     fontFamily: FONTS.MEDIUM,
   },
 
@@ -182,15 +186,15 @@ const styles = StyleSheet.create({
   },
 
   problemTitle: {
-    color: '#333',
-    fontSize: 18,
+    color: Colors.Text_Primary,
+    fontSize: FontSizes.Body,
     fontFamily: FONTS.SEMIBOLD,
     marginBottom: vs(12),
   },
 
   problemText: {
-    color: '#444',
-    fontSize: 16,
+    color: Colors.Text_Primary,
+    fontSize: FontSizes.medium,
     lineHeight: 24,
     fontFamily: FONTS.REGULAR,
   },

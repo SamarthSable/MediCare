@@ -4,6 +4,7 @@ import { Calendar } from 'react-native-calendars';
 import { ms, vs } from 'react-native-size-matters';
 import { FONTS } from '../../constants/Fonts';
 import { useNavigation } from '@react-navigation/native';
+import { Colors, FontSizes } from '../../constants/GloablStyle';
 export default function CalanderCard({ doctor }) {
   const today = new Date().toISOString().split('T')[0];
   const navigation = useNavigation();
@@ -56,20 +57,20 @@ export default function CalanderCard({ doctor }) {
           markedDates={{
             [selectedDate]: {
               selected: true,
-              selectedColor: '#2260FF',
+              selectedColor: Colors.Primary,
             },
           }}
           theme={{
-            calendarBackground: '#fff',
+            calendarBackground: Colors.White,
 
-            todayTextColor: '#2260FF',
-            selectedDayBackgroundColor: '#2260FF',
-            selectedDayTextColor: '#fff',
+            todayTextColor: Colors.Primary,
+            selectedDayBackgroundColor: Colors.Primary,
+            selectedDayTextColor: Colors.White,
 
-            textDayFontSize: ms(13),
+            textDayFontSize: FontSizes.Small,
             textDayFontFamily: FONTS.MEDIUM,
 
-            textDisabledColor: '#E0E0E0',
+            textDisabledColor: Colors.White,
 
             'stylesheet.calendar.main': {
               week: {
@@ -89,7 +90,7 @@ export default function CalanderCard({ doctor }) {
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: '#D7E4FF',
+    backgroundColor: Colors.Primary_Light,
     borderRadius: ms(28),
     padding: ms(15),
     marginTop: 10,
@@ -103,15 +104,16 @@ const styles = StyleSheet.create({
   },
 
   arrow: {
-    color: '#2260FF',
-    fontSize: ms(24),
+    color: Colors.Primary,
+    fontSize: FontSizes.Heading_Medium,
     fontFamily: FONTS.BOLD,
   },
 
   monthText: {
-    color: '#2260FF',
-    fontSize: ms(18),
-    fontFamily: FONTS.BOLD,
+    color: Colors.Primary,
+    fontSize: FontSizes.Small,
+    fontFamily: FONTS.MEDIUM,
+    fontWeight: 500,
   },
 
   weekContainer: {
@@ -124,19 +126,19 @@ const styles = StyleSheet.create({
     width: ms(34),
     height: ms(34),
     borderRadius: ms(17),
-    backgroundColor: '#2260FF',
+    backgroundColor: Colors.Primary,
     justifyContent: 'center',
     alignItems: 'center',
   },
 
   dayChipText: {
-    color: '#fff',
-    fontSize: ms(9),
-    fontFamily: FONTS.SEMIBOLD,
+    color: Colors.White,
+    fontSize: FontSizes.Tiny,
+    fontFamily: FONTS.LIGHT,
   },
 
   calendarCard: {
-    backgroundColor: '#fff',
+    backgroundColor: Colors.White,
     borderRadius: ms(25),
     overflow: 'hidden',
     paddingVertical: vs(8),

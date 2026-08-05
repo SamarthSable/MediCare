@@ -4,6 +4,7 @@ import { ms, s, vs } from 'react-native-size-matters';
 import { FONTS } from '../../constants/Fonts';
 
 import Play from '../../assets/icons/Play.svg';
+import { Colors, FontSizes } from '../../constants/GloablStyle';
 
 export default function VoiceMessage({ item }) {
   return (
@@ -12,7 +13,7 @@ export default function VoiceMessage({ item }) {
         <Image source={{ uri: item.avatar }} style={styles.avatar} />
 
         <TouchableOpacity style={styles.playButton}>
-          <Play width={18} height={18} color="#2260FF" />
+          <Play width={18} height={18} color={Colors.Primary} />
         </TouchableOpacity>
 
         <View style={styles.progressContainer}>
@@ -54,7 +55,7 @@ const styles = StyleSheet.create({
   voiceCard: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#EEF3FF',
+    backgroundColor: Colors.Input_Background,
     borderRadius: ms(30),
     paddingHorizontal: ms(12),
     paddingVertical: ms(10),
@@ -77,14 +78,14 @@ const styles = StyleSheet.create({
 
   progressTrack: {
     height: 3,
-    backgroundColor: '#BFCBFF',
+    backgroundColor: Colors.Text_Secondary,
     borderRadius: 3,
     justifyContent: 'center',
   },
 
   progressFill: {
     height: 3,
-    backgroundColor: '#2260FF',
+    backgroundColor: Colors.Primary,
     borderRadius: 3,
   },
 
@@ -93,22 +94,22 @@ const styles = StyleSheet.create({
     width: 10,
     height: 10,
     borderRadius: 5,
-    backgroundColor: '#2260FF',
+    backgroundColor: Colors.Primary,
     marginLeft: -5,
   },
 
   duration: {
     marginTop: vs(6),
     alignSelf: 'flex-end',
-    color: '#7F98FF',
+    color: Colors.Text_Secondary,
     fontFamily: FONTS.REGULAR,
-    fontSize: ms(12),
+    fontSize: FontSizes.Tiny,
   },
 
   time: {
     marginTop: vs(4),
-    color: '#7F98FF',
-    fontSize: ms(13),
+    color: Colors.Text_Secondary,
+    fontSize: FontSizes.Tiny,
     fontFamily: FONTS.REGULAR,
   },
 });

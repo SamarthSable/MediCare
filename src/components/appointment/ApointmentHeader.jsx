@@ -13,6 +13,7 @@ import VideoCall from '../../assets/svg/VideoCall.svg';
 import Call from '../../assets/svg/Call.svg';
 import Heart from '../../assets/svg/Heart.svg';
 import QuestionMark from '../../assets/svg/QuestionMark.svg';
+import { Colors, FontSizes } from '../../constants/GloablStyle';
 const AppointmentHeader = ({ varient }) => {
   const navigation = useNavigation();
 
@@ -20,10 +21,10 @@ const AppointmentHeader = ({ varient }) => {
     <View style={styles.container}>
       <View style={styles.leftContainer}>
         <TouchableOpacity onPress={() => navigation.goBack()}>
-          <Vector color={'#2260FF'} />
+          <Vector color={Colors.Primary} />
         </TouchableOpacity>
         <TouchableOpacity style={styles.scheduleBtn}>
-          <Appointment color="#fff" width={16} height={16} />
+          <Appointment color={Colors.White} width={16} height={16} />
           <Text style={styles.scheduleText}>Schedule</Text>
         </TouchableOpacity>
         <SocialButton
@@ -57,7 +58,7 @@ const AppointmentHeader = ({ varient }) => {
           Icon={Heart}
           iconHeight={vs(12)}
           iconWidth={s(12)}
-          iconColor={'#2260FF'}
+          iconColor={Colors.Primary}
           buttonStyle={styles.leftbuttonStyle}
         />
       </View>
@@ -83,28 +84,28 @@ const styles = StyleSheet.create({
   title: {
     flex: 1,
     textAlign: 'center',
-    fontSize: ms(24),
+    fontSize: FontSizes.Heading_Medium,
     fontFamily: FONTS.SEMIBOLD,
-    color: '#2260FF',
+    color: Colors.Primary,
   },
   buttonStyle: {
     height: vs(20),
     width: s(22),
     alignSelf: 'center',
-    backgroundColor: '#2260FF',
+    backgroundColor: Colors.Primary,
   },
   leftbuttonStyle: {
     height: vs(22),
     width: s(22),
     alignSelf: 'center',
-    // backgroundColor: '#2260FF',
+    // backgroundColor: Colors.Primary,
   },
   btnContainer: {
     flexDirection: 'row',
     gap: ms(4),
   },
   scheduleBtn: {
-    backgroundColor: '#2260FF',
+    backgroundColor: Colors.Primary,
     borderRadius: ms(20),
     paddingHorizontal: ms(18),
     paddingVertical: vs(4),
@@ -115,8 +116,8 @@ const styles = StyleSheet.create({
   },
 
   scheduleText: {
-    color: '#fff',
+    color: Colors.White,
     fontFamily: FONTS.LIGHT,
-    fontSize: ms(12),
+    fontSize: FontSizes.Tiny,
   },
 });

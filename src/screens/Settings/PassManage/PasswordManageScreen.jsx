@@ -18,6 +18,7 @@ import Ionicons from 'react-native-vector-icons/Ionicons';
 
 // Constants
 import { STRINGS } from '../../../constants/Strings';
+import { Colors } from '../../../constants/GloablStyle';
 
 export default function PasswordManageScreen() {
   const navigation = useNavigation();
@@ -43,9 +44,7 @@ export default function PasswordManageScreen() {
 
   // Update password
   const handleCreatePassword = () => {
-    console.log(formData);
-
-    // TODO: Validation + API call
+    // console.log(formData);
 
     navigation.navigate('Login');
   };
@@ -68,7 +67,7 @@ export default function PasswordManageScreen() {
             <Ionicons
               name={showCurrentPassword ? 'eye-outline' : 'eye-off-outline'}
               size={22}
-              color="#2260FF"
+              color={Colors.Primary}
             />
           }
           onRightIconPress={() => setShowCurrentPassword(prev => !prev)}
@@ -88,7 +87,7 @@ export default function PasswordManageScreen() {
             <Ionicons
               name={showNewPassword ? 'eye-outline' : 'eye-off-outline'}
               size={22}
-              color="#2260FF"
+              color={Colors.Primary}
             />
           }
           onRightIconPress={() => setShowNewPassword(prev => !prev)}
@@ -105,7 +104,7 @@ export default function PasswordManageScreen() {
             <Ionicons
               name={showConfirmPassword ? 'eye-outline' : 'eye-off-outline'}
               size={22}
-              color="#2260FF"
+              color={Colors.Primary}
             />
           }
           onRightIconPress={() => setShowConfirmPassword(prev => !prev)}

@@ -15,7 +15,9 @@ import { useNavigation, useRoute } from '@react-navigation/native';
 import AppointmentHeader from '../../components/appointment/ApointmentHeader';
 import { FONTS } from '../../constants/Fonts';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import Colors from '../../constants/GloablStyle';
+import { Colors, FontSizes } from '../../constants/GloablStyle';
+import { useDispatch, useSelector } from 'react-redux';
+import { createAppointmentThunk } from '../../redux/thunks/appointmentThunk';
 export default function ScheduleScreen() {
   const route = useRoute();
   const navigation = useNavigation();
@@ -51,6 +53,39 @@ export default function ScheduleScreen() {
   const [age, setAge] = useState(null);
   const [gender, setGender] = useState('Female');
   const [problem, setProblem] = useState('');
+  const { user } = useSelector(state => state.auth);
+  const dispatch = useDispatch();
+  const handleAppointment = async () => {
+    const appointment = {
+      id: Date.now().toString(),
+      doctor: doctor.id,
+      patientType,
+      fullName,
+      age,
+      gender,
+      problem,
+      day: dayjs(selectedDate).format('MMM D, YYYY'),
+      selectedDate,
+      selectedTime,
+      isCancelled: false,
+    };
+
+    try {
+      await dispatch(
+        createAppointmentThunk({
+          userId: user.id,
+          appointment,
+        }),
+      ).unwrap();
+
+      navigation.navigate('AppointmentDetail', {
+        appointment,
+        doctor,
+      });
+    } catch (error) {
+      console.log(error);
+    }
+  };
   return (
     <SafeAreaView style={styles.container}>
       <KeyboardAvoidingView
@@ -160,7 +195,7 @@ export default function ScheduleScreen() {
             value={fullName}
             onChangeText={setFullName}
             placeholder="Enter Full Name"
-            placeholderTextColor="#809CFF"
+            placeholderTextColor={Colors.Text_Secondary}
             style={styles.input}
           />
 
@@ -173,7 +208,7 @@ export default function ScheduleScreen() {
             onChangeText={setAge}
             keyboardType="number-pad"
             placeholder="Age"
-            placeholderTextColor="#809CFF"
+            placeholderTextColor={Colors.Text_Secondary}
             style={styles.input}
           />
 
@@ -220,7 +255,7 @@ export default function ScheduleScreen() {
             value={problem}
             onChangeText={setProblem}
             placeholder="Enter Your Problem Here..."
-            placeholderTextColor="#8EA8FF"
+            placeholderTextColor={Colors.Text_Primary}
             textAlignVertical="top"
             style={styles.problemInput}
           />
@@ -230,19 +265,7 @@ export default function ScheduleScreen() {
           <TouchableOpacity
             activeOpacity={0.8}
             style={styles.bookBtn}
-            onPress={() =>
-              navigation.navigate('AppointmentDetail', {
-                day: dayjs(selectedDate).format('MMM D, YYYY'),
-                doctor,
-                patientType,
-                fullName,
-                age,
-                gender,
-                problem,
-                selectedDate,
-                selectedTime,
-              })
-            }
+            onPress={() => handleAppointment()}
           >
             <Text style={styles.bookBtnText}>Book Appointment</Text>
           </TouchableOpacity>
@@ -255,10 +278,10 @@ export default function ScheduleScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: Colors.Background,
   },
   calendarContainer: {
-    backgroundColor: '#CAD6FF',
+    backgroundColor: Colors.Primary_Light,
 
     marginHorizontal: -ms(24),
     paddingHorizontal: ms(24),
@@ -269,8 +292,8 @@ const styles = StyleSheet.create({
 
   monthText: {
     textAlign: 'left',
-    color: Colors.PRIMARY,
-    fontSize: ms(14),
+    color: Colors.Primary,
+    fontSize: FontSizes.Small,
     fontFamily: FONTS.MEDIUM,
   },
 
@@ -281,7 +304,7 @@ const styles = StyleSheet.create({
   },
 
   dateCard: {
-    backgroundColor: '#FFFF',
+    backgroundColor: Colors.Background,
     width: ms(46),
     height: ms(72),
     borderRadius: ms(22),
@@ -290,24 +313,24 @@ const styles = StyleSheet.create({
   },
 
   activeDateCard: {
-    backgroundColor: Colors.PRIMARY,
+    backgroundColor: Colors.Primary,
   },
 
   dayName: {
-    color: Colors.PRIMARY,
-    fontSize: ms(13),
+    color: Colors.Primary,
+    fontSize: FontSizes.Tiny,
     fontFamily: FONTS.REGULAR,
   },
 
   dayNumber: {
-    color: Colors.PRIMARY,
-    fontSize: ms(20),
+    color: Colors.Primary,
+    fontSize: FontSizes.Body,
     fontFamily: FONTS.SEMIBOLD,
     marginTop: vs(4),
   },
 
   activeText: {
-    color: '#FFFFFF',
+    color: Colors.White,
   },
 
   content: {
@@ -318,9 +341,9 @@ const styles = StyleSheet.create({
   sectionTitle: {
     marginBottom: vs(4),
 
-    color: Colors.PRIMARY,
+    color: Colors.Primary,
 
-    fontSize: ms(14),
+    fontSize: FontSizes.Small,
 
     fontFamily: FONTS.MEDIUM,
   },
@@ -337,7 +360,7 @@ const styles = StyleSheet.create({
 
     borderRadius: ms(18),
 
-    backgroundColor: '#EEF3FF',
+    backgroundColor: Colors.Background,
 
     justifyContent: 'center',
     alignItems: 'center',
@@ -346,24 +369,24 @@ const styles = StyleSheet.create({
   },
 
   activeTimeChip: {
-    backgroundColor: Colors.PRIMARY,
+    backgroundColor: Colors.Primary,
   },
 
   timeText: {
-    color: '#7F9BFF',
+    color: Colors.Text_Secondary,
 
-    fontSize: ms(12),
+    fontSize: FontSizes.Tiny,
 
     fontFamily: FONTS.LIGHT,
   },
 
   activeTimeText: {
-    color: '#FFFFFF',
+    color: Colors.White,
     fontFamily: FONTS.LIGHT,
   },
   divider: {
     height: 1,
-    backgroundColor: Colors.PRIMARY,
+    backgroundColor: Colors.Primary,
     marginVertical: vs(4),
   },
 
@@ -374,7 +397,7 @@ const styles = StyleSheet.create({
 
   patientTypeBtn: {
     borderWidth: 1,
-    borderColor: Colors.PRIMARY,
+    borderColor: Colors.Primary,
 
     borderRadius: ms(20),
 
@@ -382,27 +405,27 @@ const styles = StyleSheet.create({
 
     marginRight: ms(10),
 
-    backgroundColor: '#FFFFFF',
+    backgroundColor: Colors.White,
   },
 
   activePatientBtn: {
-    backgroundColor: Colors.PRIMARY,
+    backgroundColor: Colors.Primary,
   },
 
   patientTypeText: {
-    color: '#809CFF',
-    fontSize: ms(14),
+    color: Colors.Text_Secondary,
+    fontSize: FontSizes.Small,
     fontFamily: FONTS.LIGHT,
     textAlign: 'center',
   },
 
   activePatientText: {
-    color: '#FFFFFF',
+    color: Colors.White,
   },
 
   label: {
-    color: '#0000',
-    fontSize: ms(12),
+    color: Colors.Text_Primary,
+    fontSize: FontSizes.Tiny,
     fontFamily: FONTS.LIGHT,
     marginBottom: vs(4),
   },
@@ -411,15 +434,15 @@ const styles = StyleSheet.create({
     width: '100%',
     height: vs(35),
 
-    backgroundColor: '#EEF3FF',
+    backgroundColor: Colors.Input_Background,
 
     borderRadius: ms(16),
 
     paddingHorizontal: ms(16),
 
-    color: Colors.PRIMARY,
+    color: Colors.Primary,
 
-    fontSize: ms(16),
+    fontSize: FontSizes.medium,
 
     fontFamily: FONTS.MEDIUM,
 
@@ -436,40 +459,40 @@ const styles = StyleSheet.create({
     height: vs(18),
 
     borderWidth: 1,
-    borderColor: Colors.PRIMARY,
+    borderColor: Colors.Primary,
 
     borderRadius: ms(18),
 
     justifyContent: 'center',
     alignItems: 'center',
 
-    backgroundColor: '#FFFFFF',
+    backgroundColor: Colors.White,
   },
 
   activeGenderBtn: {
-    backgroundColor: Colors.PRIMARY,
+    backgroundColor: Colors.Primary,
   },
 
   genderText: {
-    color: '#809CFF',
-    fontSize: ms(14),
+    color: Colors.Text_Secondary,
+    fontSize: FontSizes.Small,
     fontFamily: FONTS.LIGHT,
   },
 
   activeGenderText: {
-    color: '#FFFFFF',
+    color: Colors.White,
   },
 
   problemInput: {
     width: '100%',
     height: vs(107),
     borderWidth: 1,
-    borderColor: '#CAD6FF',
+    borderColor: Colors.Primary_Light,
     borderRadius: ms(22),
     paddingHorizontal: ms(18),
     paddingVertical: vs(14),
-    color: Colors.PRIMARY,
-    fontSize: ms(15),
+    color: Colors.Primary,
+    fontSize: FontSizes.Tiny,
     fontFamily: FONTS.REGULAR,
     marginBottom: vs(8),
   },
@@ -478,7 +501,7 @@ const styles = StyleSheet.create({
     width: '100%',
     height: vs(30),
 
-    backgroundColor: Colors.PRIMARY,
+    backgroundColor: Colors.Primary,
 
     borderRadius: ms(28),
 
@@ -489,9 +512,9 @@ const styles = StyleSheet.create({
   },
 
   bookBtnText: {
-    color: '#FFFFFF',
+    color: Colors.White,
 
-    fontSize: ms(18),
+    fontSize: FontSizes.Body,
 
     fontFamily: FONTS.SEMIBOLD,
   },

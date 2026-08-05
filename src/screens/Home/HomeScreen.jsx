@@ -61,17 +61,18 @@ export default function HomeScreen() {
       {/* Top Header */}
       <View style={Styles.topContiner}>
         <View style={Styles.topLeft}>
-          <Image
-            source={
-              user?.avatar
-                ? {
-                    uri: user.avatar,
-                  }
-                : require('../../assets/images/Doctor1.png')
-            }
-            style={Styles.avatar}
-          />
-
+          <TouchableOpacity onPress={() => navigation.navigate('Profile')}>
+            <Image
+              source={
+                user?.avatar
+                  ? {
+                      uri: user.avatar,
+                    }
+                  : require('../../assets/images/Doctor1.png')
+              }
+              style={Styles.avatar}
+            />
+          </TouchableOpacity>
           <View>
             <Text style={Styles.text}>Hi, Welcome Back</Text>
             <Text>{user?.name || 'Guest'}</Text>

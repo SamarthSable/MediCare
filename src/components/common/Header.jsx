@@ -10,13 +10,14 @@ import { FONTS } from '../../constants/Fonts';
 import SocialButton from './SocialButton';
 import Call from '../../assets/svg/Call.svg';
 import VideoCall from '../../assets/svg/VideoCall.svg';
+import { Colors, FontSizes } from '../../constants/GloablStyle';
 const Header = ({ title, color, varient, vectorColor }) => {
   const navigation = useNavigation();
 
   return (
     <View style={styles.container}>
       <TouchableOpacity onPress={() => navigation.goBack()}>
-        <Vector color={vectorColor ? vectorColor : '#2260FF'} />
+        <Vector color={vectorColor ? vectorColor : Colors.Primary} />
       </TouchableOpacity>
 
       <Text style={[styles.title, color]}>{title}</Text>
@@ -79,9 +80,9 @@ const styles = StyleSheet.create({
   title: {
     flex: 1,
     textAlign: 'center',
-    fontSize: ms(24),
+    fontSize: FontSizes.Heading_Medium,
     fontFamily: FONTS.SEMIBOLD,
-    color: '#2260FF',
+    color: Colors.Primary,
   },
   buttonStyle: {
     height: vs(22),
