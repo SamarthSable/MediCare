@@ -41,7 +41,7 @@ const styles = StyleSheet.create({
     paddingVertical: vs(8),
     alignItems: 'center',
     borderRadius: ms(30),
-    backgroundColor: '#CAD6FF',
+    backgroundColor: Colors.Primary_Light,
   },
 
   activeTab: {
@@ -68,9 +68,9 @@ const styles = StyleSheet.create({
 
   categoryTab: {
     paddingHorizontal: ms(16),
-    paddingVertical: vs(6), // Smaller height
+    paddingVertical: vs(6),
     borderRadius: ms(20),
-    backgroundColor: '#CAD6FF',
+    backgroundColor: Colors.Primary_Light,
     alignItems: 'center',
     justifyContent: 'center',
   },

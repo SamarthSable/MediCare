@@ -1,6 +1,7 @@
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import React from 'react';
 import { ms, vs } from 'react-native-size-matters';
+import { Colors, FontSizes } from '../../constants/GloablStyle';
 
 export default function FavoriteFooter() {
   return (
@@ -15,7 +16,7 @@ export default function FavoriteFooter() {
 const Styles = StyleSheet.create({
   container: {
     width: '100%',
-    backgroundColor: '#2260FF',
+    backgroundColor: Colors.Primary,
     alignItems: 'center',
     borderRadius: ms(15),
     marginTop: vs(4),
@@ -25,7 +26,7 @@ const Styles = StyleSheet.create({
     paddingVertical: vs(2),
   },
   heading: {
-    color: '#fff',
-    fontSize: ms(12),
+    color: Colors.White,
+    fontSize: FontSizes.Tiny,
   },
 });

@@ -13,7 +13,7 @@ export default function NofiticationScreen() {
       message:
         'Your appointment with Dr. Olivia Turner is scheduled for tomorrow at 10:00 AM.',
       type: 'appointment',
-      createdAt: '2026-08-04T11:44:00+05:30',
+      createdAt: '2026-08-06T11:44:00+05:30',
       isRead: true,
     },
     {
@@ -22,7 +22,7 @@ export default function NofiticationScreen() {
       message:
         'Your appointment with Dr. Olivia Turner is scheduled for tomorrow at 10:00 AM.',
       type: 'appointment',
-      createdAt: '2026-07-29T11:44:00+05:30',
+      createdAt: '2026-08-05T11:44:00+05:30',
       isRead: false,
     },
     {

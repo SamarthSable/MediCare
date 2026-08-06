@@ -45,13 +45,13 @@ const styles = StyleSheet.create({
     marginTop: vs(15),
     borderRadius: ms(22),
     padding: ms(10),
+    paddingBottom: ms(20),
   },
 
   header: {
     textAlign: 'center',
     color: Colors.Primary,
     fontWeight: '600',
-    marginBottom: vs(10),
   },
 
   timeline: {
@@ -65,7 +65,7 @@ const styles = StyleSheet.create({
   time: {
     color: Colors.Primary,
     fontSize: FontSizes.Tiny,
-    marginVertical: vs(5),
+    marginVertical: vs(2),
   },
 
   scheduleArea: {

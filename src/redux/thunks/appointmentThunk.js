@@ -9,10 +9,9 @@ import {
 // Create Appointment
 export const createAppointmentThunk = createAsyncThunk(
   'appointment/createAppointment',
-  async ({ userId, appointment }, { rejectWithValue }) => {
+  async (appointment, { rejectWithValue }) => {
     try {
-      const response = await createAppointment(userId, appointment);
-      return response;
+      return await createAppointment(appointment);
     } catch (error) {
       return rejectWithValue(error.message);
     }
@@ -22,10 +21,9 @@ export const createAppointmentThunk = createAsyncThunk(
 // Get Appointments
 export const getAppointmentsThunk = createAsyncThunk(
   'appointment/getAppointments',
-  async (userId, { rejectWithValue }) => {
+  async (_, { rejectWithValue }) => {
     try {
-      const response = await getAppointments(userId);
-      return response;
+      return await getAppointments();
     } catch (error) {
       return rejectWithValue(error.message);
     }
@@ -35,23 +33,21 @@ export const getAppointmentsThunk = createAsyncThunk(
 // Cancel Appointment
 export const cancelAppointmentThunk = createAsyncThunk(
   'appointment/cancelAppointment',
-  async ({ userId, appointmentId }, { rejectWithValue }) => {
+  async ({ appointmentId, appointment }, { rejectWithValue }) => {
     try {
-      const response = await cancelAppointment(userId, appointmentId);
-      return response;
+      return await cancelAppointment(appointmentId, appointment);
     } catch (error) {
       return rejectWithValue(error.message);
     }
   },
 );
 
-// Delete Appointment (Optional)
+// Delete Appointment
 export const deleteAppointmentThunk = createAsyncThunk(
   'appointment/deleteAppointment',
-  async ({ userId, appointmentId }, { rejectWithValue }) => {
+  async (appointmentId, { rejectWithValue }) => {
     try {
-      const response = await deleteAppointment(userId, appointmentId);
-      return response;
+      return await deleteAppointment(appointmentId);
     } catch (error) {
       return rejectWithValue(error.message);
     }

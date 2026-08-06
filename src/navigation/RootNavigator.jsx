@@ -7,6 +7,7 @@ import StackNavigator from './MainStack/StackNavigator';
 
 import { restoreSessionThunk } from '../redux/thunks/authThunk';
 import { fetchDoctors } from '../redux/thunks/doctorThunk';
+import { getAppointmentsThunk } from '../redux/thunks/appointmentThunk';
 
 export default function RootNavigator() {
   const dispatch = useDispatch();
@@ -19,8 +20,8 @@ export default function RootNavigator() {
   useEffect(() => {
     dispatch(restoreSessionThunk());
     dispatch(fetchDoctors());
+    dispatch(getAppointmentsThunk());
   }, [dispatch]);
-
   if (authLoading || doctorLoading) {
     return <SplashScreen />;
   }

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   ScrollView,
   View,
@@ -24,7 +24,18 @@ export default function ScheduleScreen() {
   const [selectedDate, setSelectedDate] = useState(route.params.selectedDate);
   const doctor = route.params.doctor;
   const dates = [];
-
+  const { appointments } = useSelector(state => state.appointment);
+  // Slots For Crrent Doctor
+  const bookedSlots = useMemo(() => {
+    return appointments
+      .filter(
+        item =>
+          item.doctorId === doctor.id &&
+          item.selectedDate === selectedDate &&
+          !item.isCancelled,
+      )
+      .map(item => item.selectedTime);
+  }, [appointments, doctor.id, selectedDate]);
   for (let i = -2; i <= 3; i++) {
     dates.push(dayjs(selectedDate).add(i, 'day'));
   }
@@ -57,11 +68,11 @@ export default function ScheduleScreen() {
   const dispatch = useDispatch();
   const handleAppointment = async () => {
     const appointment = {
-      id: Date.now().toString(),
-      doctor: doctor.id,
+      userId: user.id,
+      doctorId: doctor.id,
       patientType,
       fullName,
-      age,
+      age: Number(age),
       gender,
       problem,
       day: dayjs(selectedDate).format('MMM D, YYYY'),
@@ -71,12 +82,7 @@ export default function ScheduleScreen() {
     };
 
     try {
-      await dispatch(
-        createAppointmentThunk({
-          userId: user.id,
-          appointment,
-        }),
-      ).unwrap();
+      await dispatch(createAppointmentThunk(appointment)).unwrap();
 
       navigation.navigate('AppointmentDetail', {
         appointment,
@@ -132,16 +138,26 @@ export default function ScheduleScreen() {
           <View style={styles.timeContainer}>
             {timeSlots.map(item => {
               const active = selectedTime === item;
+              const booked = bookedSlots.includes(item);
 
               return (
                 <TouchableOpacity
                   key={item}
                   activeOpacity={0.8}
-                  style={[styles.timeChip, active && styles.activeTimeChip]}
+                  disabled={booked}
+                  style={[
+                    styles.timeChip,
+                    active && styles.activeTimeChip,
+                    booked && styles.bookedTimeChip,
+                  ]}
                   onPress={() => setSelectedTime(item)}
                 >
                   <Text
-                    style={[styles.timeText, active && styles.activeTimeText]}
+                    style={[
+                      styles.timeText,
+                      active && styles.activeTimeText,
+                      booked && styles.bookedTimeText,
+                    ]}
                   >
                     {item}
                   </Text>
@@ -517,5 +533,14 @@ const styles = StyleSheet.create({
     fontSize: FontSizes.Body,
 
     fontFamily: FONTS.SEMIBOLD,
+  },
+  bookedTimeChip: {
+    backgroundColor: '#E5E5E5',
+    borderWidth: 1,
+    borderColor: '#BDBDBD',
+  },
+
+  bookedTimeText: {
+    color: '#9E9E9E',
   },
 });

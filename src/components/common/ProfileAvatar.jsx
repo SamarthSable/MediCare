@@ -3,6 +3,7 @@ import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 import Edit from '../../assets/icons/Edit.svg';
 import { useSelector } from 'react-redux';
+import { Colors } from '../../constants/GloablStyle';
 export default function ProfileAvatar() {
   const user = useSelector(state => state.auth.user);
   return (
@@ -39,7 +40,7 @@ const styles = StyleSheet.create({
     width: 28,
     height: 28,
     borderRadius: 14,
-    backgroundColor: '#2260FF',
+    backgroundColor: Colors.Primary,
     justifyContent: 'center',
     alignItems: 'center',
   },

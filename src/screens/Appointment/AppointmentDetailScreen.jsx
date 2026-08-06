@@ -1,9 +1,9 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import React from 'react';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Header from '../../components/common/Header';
 import DoctorCard from '../../components/doctor/DoctorCard';
-import { useRoute } from '@react-navigation/native';
+import { useNavigation, useRoute } from '@react-navigation/native';
 import { ms, vs } from 'react-native-size-matters';
 import { FONTS } from '../../constants/Fonts';
 import dayjs from 'dayjs';
@@ -11,8 +11,8 @@ import { Colors, FontSizes } from '../../constants/GloablStyle';
 import { useSelector } from 'react-redux';
 export default function AppointmentDetailScreen() {
   const route = useRoute();
-  const { appointment, doctor } = route.params;
-
+  const { appointment, doctor, fromDetail } = route.params;
+  const navigation = useNavigation();
   const {
     id,
     patientType,
@@ -48,13 +48,28 @@ export default function AppointmentDetailScreen() {
           </View>
 
           <View style={styles.iconContainer}>
-            <View style={styles.circle}>
-              <Text style={styles.iconText}>✓</Text>
-            </View>
+            {!fromDetail && (
+              <TouchableOpacity
+                onPress={() => navigation.navigate('MakePayment')}
+              >
+                <View style={styles.circle}>
+                  <Text style={styles.iconText}>✓</Text>
+                </View>
+              </TouchableOpacity>
+            )}
 
-            <View style={styles.circle}>
-              <Text style={styles.iconText}>✕</Text>
-            </View>
+            <TouchableOpacity
+              onPress={() =>
+                navigation.navigate('CancelAppointment', {
+                  doctor,
+                  appointment,
+                })
+              }
+            >
+              <View style={styles.circle}>
+                <Text style={styles.iconText}>✕</Text>
+              </View>
+            </TouchableOpacity>
           </View>
         </View>
 

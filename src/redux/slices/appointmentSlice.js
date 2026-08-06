@@ -37,7 +37,7 @@ const appointmentSlice = createSlice({
       })
       .addCase(createAppointmentThunk.fulfilled, (state, action) => {
         state.loading = false;
-        state.appointments = action.payload.appointments;
+        state.appointments.push(action.payload);
       })
       .addCase(createAppointmentThunk.rejected, (state, action) => {
         state.loading = false;
@@ -59,7 +59,15 @@ const appointmentSlice = createSlice({
 
       // Cancel Appointment
       .addCase(cancelAppointmentThunk.fulfilled, (state, action) => {
-        state.appointments = action.payload.appointments;
+        state.loading = false;
+
+        const index = state.appointments.findIndex(
+          item => item.id === action.payload.id,
+        );
+
+        if (index !== -1) {
+          state.appointments[index] = action.payload;
+        }
       });
   },
 });

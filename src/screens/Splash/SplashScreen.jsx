@@ -46,7 +46,7 @@ const styles = StyleSheet.create({
   },
   SplashSubTitle: {
     fontFamily: FONTS.SEMIBOLD,
-    color: '#fff',
+    color: Colors.White,
     fontSize: FontSizes.Tiny,
     marginTop: ms(12),
     width: s(142),

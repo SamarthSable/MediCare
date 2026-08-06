@@ -10,6 +10,7 @@ import { ms, s, vs } from 'react-native-size-matters';
 import { FONTS } from '../../constants/Fonts';
 import { toggleFavoriteThunk } from '../../redux/thunks/doctorThunk';
 import { useDispatch } from 'react-redux';
+import { Colors } from '../../constants/GloablStyle';
 
 export default function DoctorFooter({ doctor, setDoctorInfo }) {
   const navigation = useNavigation();
@@ -50,7 +51,7 @@ export default function DoctorFooter({ doctor, setDoctorInfo }) {
           buttonStyle={Styles.buttonStyle}
           iconHeight={vs(14)}
           iconWidth={s(12)}
-          iconColor={doctor.isFav ? '#2260FF' : ''}
+          iconColor={doctor.isFav ? Colors.Primary : ''}
           onPress={() => dispatch(toggleFavoriteThunk(doctor))}
         />
       </View>
@@ -70,12 +71,12 @@ const Styles = StyleSheet.create({
     gap: ms(4),
   },
   buttonStyle: {
-    backgroundColor: '#FFF',
+    backgroundColor: Colors.Background,
     height: vs(22),
     width: s(22),
   },
   infoContainer: {
-    backgroundColor: '#2260FF',
+    backgroundColor: Colors.Primary,
     width: s(46),
     height: vs(22),
     justifyContent: 'center',
@@ -83,7 +84,7 @@ const Styles = StyleSheet.create({
     borderRadius: ms(20),
   },
   info: {
-    color: '#fff',
+    color: Colors.White,
     fontFamily: FONTS.REGULAR,
   },
 });

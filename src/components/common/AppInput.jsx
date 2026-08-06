@@ -9,6 +9,7 @@ import { ms, vs } from 'react-native-size-matters';
 
 // Constants
 import { FONTS } from '../../constants/Fonts';
+import { Colors } from '../../constants/GloablStyle';
 
 const AppInput = ({
   placeholder,
@@ -37,7 +38,7 @@ const AppInput = ({
       <TextInput
         style={styles.input}
         placeholder={placeholder}
-        placeholderTextColor="#809CFF"
+        placeholderTextColor={Colors.Text_Secondary}
         value={value}
         onChangeText={onChangeText}
         keyboardType={keyboardType}
@@ -64,7 +65,7 @@ const styles = StyleSheet.create({
   container: {
     width: '100%',
     height: vs(36),
-    backgroundColor: '#CAD6FF',
+    backgroundColor: Colors.Primary_Light,
     borderRadius: ms(16),
     flexDirection: 'row',
     alignItems: 'center',
@@ -76,7 +77,7 @@ const styles = StyleSheet.create({
     flex: 1,
     fontSize: ms(16),
     fontFamily: FONTS.REGULAR,
-    color: '#000',
+    color: Colors.Text_Primary,
   },
 
   iconContainer: {

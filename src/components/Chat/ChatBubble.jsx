@@ -63,7 +63,7 @@ const styles = StyleSheet.create({
   },
 
   rightBubble: {
-    backgroundColor: '#CAD6FF',
+    backgroundColor: Colors.Primary_Light,
     borderBottomRightRadius: ms(4),
   },
 

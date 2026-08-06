@@ -11,8 +11,14 @@ import Cross from '../../assets/icons/cross.svg';
 import Mark from '../../assets/icons/mark.svg';
 import CustomButton from '../common/CustomButton';
 import { useNavigation } from '@react-navigation/native';
-export default function AppointDocCard({ doctor, varient }) {
+import { Colors, FontSizes } from '../../constants/GloablStyle';
+export default function AppointDocCard({ doctor, appointment, varient }) {
   const navigation = useNavigation();
+
+  if (!doctor) {
+    return null;
+  }
+
   return (
     <View style={styles.container}>
       {/* Top Section */}
@@ -23,24 +29,30 @@ export default function AppointDocCard({ doctor, varient }) {
           <Text style={styles.name}>{doctor.name}</Text>
 
           <Text style={styles.department}>{doctor.department}</Text>
+
           {varient === 0 && (
             <View style={styles.infoRow}>
               <View style={styles.ratingBadge}>
-                <Star width={12} height={12} color="#2260FF" fill="#2260FF" />
+                <Star
+                  width={12}
+                  height={12}
+                  color={Colors.Primary}
+                  fill={Colors.Primary}
+                />
                 <Text style={styles.ratingText}>
                   {doctor.ratings.toFixed(1)}
                 </Text>
               </View>
 
               <TouchableOpacity style={styles.favoriteBtn}>
-                <Heart width={13} height={13} color="#2260FF" />
+                <Heart width={13} height={13} color={Colors.Primary} />
               </TouchableOpacity>
             </View>
           )}
         </View>
       </View>
 
-      {/* Bottom Section */}
+      {/* Completed */}
       {varient === 0 && (
         <View style={styles.buttonContainer}>
           <CustomButton
@@ -62,46 +74,63 @@ export default function AppointDocCard({ doctor, varient }) {
         </View>
       )}
 
+      {/* Upcoming */}
       {varient === 1 && (
         <View>
           <View style={styles.topContainer}>
             <View style={styles.textContainer}>
-              <Appointment color={'#2260FF'} width={13} height={13} />
-              <Text style={styles.detailsText}>Sunday, 12 June</Text>
+              <Appointment color={Colors.Primary} width={13} height={13} />
+              <Text style={styles.detailsText}>{appointment?.day}</Text>
             </View>
 
             <View style={styles.textContainer}>
-              <Clock color={'#2260FF'} width={13} height={13} />
-              <Text style={styles.detailsText}>9:30 AM - 10:00 AM</Text>
+              <Clock color={Colors.Primary} width={13} height={13} />
+              <Text style={styles.detailsText}>
+                {appointment?.selectedTime}
+              </Text>
             </View>
           </View>
+
           <View style={styles.bottomRow}>
             <CustomButton
-              text={'Details'}
+              text="Details"
               buttonStyle={styles.detailsBtton}
               textStyle={styles.reviewText}
               onPress={() =>
                 navigation.navigate('Home', {
-                  screen: 'CancelAppointment',
+                  screen: 'AppointmentDetail',
+                  params: {
+                    doctor,
+                    appointment,
+                    fromDetail: true,
+                  },
                 })
               }
             />
+
             <TouchableOpacity style={styles.favoriteBtn}>
-              <Mark width={13} height={13} color="#2260FF" />
+              <Mark width={13} height={13} />
             </TouchableOpacity>
+
             <TouchableOpacity
               style={styles.favoriteBtn}
               onPress={() =>
                 navigation.navigate('Home', {
                   screen: 'CancelAppointment',
+                  params: {
+                    doctor,
+                    appointment,
+                  },
                 })
               }
             >
-              <Cross width={13} height={13} color="#2260FF" />
+              <Cross width={13} height={13} />
             </TouchableOpacity>
           </View>
         </View>
       )}
+
+      {/* Cancelled */}
       {varient === 2 && (
         <CustomButton
           text="Add Review"
@@ -122,7 +151,7 @@ const styles = StyleSheet.create({
   container: {
     width: '100%',
     alignSelf: 'center',
-    backgroundColor: '#CAD6FF',
+    backgroundColor: Colors.Primary_Light,
     borderRadius: ms(24),
     padding: ms(12),
     marginVertical: vs(8),
@@ -145,14 +174,14 @@ const styles = StyleSheet.create({
   },
 
   name: {
-    color: '#2260FF',
+    color: Colors.Primary,
     fontSize: ms(18),
     fontFamily: FONTS.SEMIBOLD,
   },
 
   department: {
-    color: '#555',
-    fontSize: ms(14),
+    color: Colors.Text_Primary,
+    fontSize: FontSizes.Small,
     fontFamily: FONTS.REGULAR,
   },
 
@@ -166,7 +195,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
 
-    backgroundColor: '#FFFFFF',
+    backgroundColor: Colors.Background,
 
     borderRadius: ms(18),
 
@@ -177,7 +206,7 @@ const styles = StyleSheet.create({
   ratingText: {
     marginLeft: ms(4),
 
-    color: '#2260FF',
+    color: Colors.Primary,
 
     fontSize: ms(13),
 
@@ -192,7 +221,7 @@ const styles = StyleSheet.create({
 
     borderRadius: ms(14),
 
-    backgroundColor: '#FFFFFF',
+    backgroundColor: Colors.White,
 
     justifyContent: 'center',
     alignItems: 'center',
@@ -211,14 +240,14 @@ const styles = StyleSheet.create({
   detailsBtton: {
     flex: 1,
     height: vs(24),
-    backgroundColor: '#2260FF',
+    backgroundColor: Colors.Primary,
     borderRadius: ms(22),
     width: s(180),
     marginLeft: ms(10),
   },
   detailsText: {
     fontFamily: FONTS.EXTRALIGHT,
-    color: '#2260FF',
+    color: Colors.Primary,
   },
   textContainer: {
     flexDirection: 'row',
@@ -226,7 +255,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: ms(8),
     paddingVertical: ms(1),
     gap: ms(5),
-    backgroundColor: '#FFFF',
+    backgroundColor: Colors.Background,
     borderRadius: ms(16),
     marginLeft: ms(12),
   },
@@ -235,12 +264,12 @@ const styles = StyleSheet.create({
 
     height: vs(27),
     width: s(120),
-    backgroundColor: '#fff',
+    backgroundColor: Colors.White,
     borderRadius: ms(22),
   },
 
   reBookText: {
-    color: '#2260FF',
+    color: Colors.Primary,
     fontSize: ms(20),
     fontFamily: FONTS.REGULAR,
   },
@@ -248,12 +277,12 @@ const styles = StyleSheet.create({
   reviewButton: {
     flex: 1,
     height: vs(27),
-    backgroundColor: '#2260FF',
+    backgroundColor: Colors.Primary,
     borderRadius: ms(22),
     width: s(120),
   },
   reviewText: {
-    color: '#FFFFFF',
+    color: Colors.White,
     fontSize: ms(20),
     fontFamily: FONTS.REGULAR,
   },
@@ -266,13 +295,13 @@ const styles = StyleSheet.create({
   reviewBtn: {
     flex: 1,
     height: vs(27),
-    backgroundColor: '#2260FF',
+    backgroundColor: Colors.Primary,
     borderRadius: ms(22),
     width: '90%',
     alignSelf: 'center',
   },
   rvText: {
-    color: '#FFFFFF',
+    color: Colors.White,
     fontSize: ms(20),
     fontFamily: FONTS.REGULAR,
   },

@@ -2,6 +2,7 @@ import React from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { FONTS } from '../../constants/Fonts';
 import { useNavigation } from '@react-navigation/native';
+import { Colors, FontSizes } from '../../constants/GloablStyle';
 export default function PaymentOptionCard({
   title,
   Icon,
@@ -26,7 +27,7 @@ export default function PaymentOptionCard({
       style={[styles.container, isSelected && styles.selectedContainer]}
     >
       <View style={styles.left}>
-        <Icon width={24} height={24} color="#2260FF" />
+        <Icon width={24} height={24} color={Colors.Primary} />
 
         <Text style={styles.title}>{title}</Text>
       </View>
@@ -44,7 +45,7 @@ const styles = StyleSheet.create({
   container: {
     height: 58,
     borderRadius: 18,
-    backgroundColor: '#ECF1FF',
+    backgroundColor: Colors.Input_Background,
     paddingHorizontal: 18,
     marginBottom: 15,
 
@@ -55,7 +56,7 @@ const styles = StyleSheet.create({
 
   selectedContainer: {
     borderWidth: 2,
-    borderColor: '#2260FF',
+    borderColor: Colors.Primary,
   },
 
   left: {
@@ -66,8 +67,8 @@ const styles = StyleSheet.create({
   title: {
     fontFamily: FONTS.REGULAR,
     marginLeft: 14,
-    color: '#809CFF',
-    fontSize: 20,
+    color: Colors.Text_Secondary,
+    fontSize: FontSizes.Body,
   },
 
   radioOuter: {
@@ -75,7 +76,7 @@ const styles = StyleSheet.create({
     height: 24,
     borderRadius: 12,
     borderWidth: 2,
-    borderColor: '#2260FF',
+    borderColor: Colors.Primary,
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -85,9 +86,9 @@ const styles = StyleSheet.create({
     height: 12,
     borderRadius: 6,
     borderWidth: 1,
-    borderColor: '#2260FF',
+    borderColor: Colors.Primary,
   },
   radioInnerActive: {
-    backgroundColor: '#2260FF',
+    backgroundColor: Colors.Primary,
   },
 });

@@ -7,6 +7,7 @@ import CustomButton from '../../components/common/CustomButton';
 import Chip from '../../assets/icons/Chip.svg';
 import Polygon1 from '../../assets/icons/Polygon1';
 import Polygon2 from '../../assets/icons/Polygon2';
+import { Colors, FontSizes } from '../../constants/GloablStyle';
 export default function AddCardScreen() {
   const [holderName, setHolderName] = useState('Samarth Sable');
   const [cardNumber, setCardNumber] = useState('000 000 000 00');
@@ -100,7 +101,7 @@ export default function AddCardScreen() {
       <CustomButton
         text="Save Card"
         buttonStyle={styles.button}
-        onPress={() => navigation.navigate('MakePayment')}
+        onPress={() => navigation.navigate('PaymentMethod')}
       />
     </SafeAreaView>
   );
@@ -109,7 +110,7 @@ export default function AddCardScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: Colors.Background,
     paddingHorizontal: 24,
   },
   button: { alignSelf: 'center' },
@@ -117,7 +118,7 @@ const styles = StyleSheet.create({
     marginTop: 20,
     height: 210,
     borderRadius: 22,
-    backgroundColor: '#2260FF',
+    backgroundColor: Colors.Primary,
     overflow: 'hidden',
     position: 'relative',
   },
@@ -145,13 +146,13 @@ const styles = StyleSheet.create({
     width: 58,
     height: 18,
     borderWidth: 2,
-    borderColor: '#fff',
+    borderColor: Colors.Background,
     borderRadius: 4,
     alignSelf: 'flex-end',
   },
 
   cardNumber: {
-    color: '#fff',
+    color: Colors.White,
     fontSize: 28,
     letterSpacing: 2,
   },
@@ -163,12 +164,12 @@ const styles = StyleSheet.create({
   },
 
   label: {
-    color: '#fff',
-    fontSize: 12,
+    color: Colors.White,
+    fontSize: FontSizes.Tiny,
   },
 
   value: {
-    color: '#fff',
+    color: Colors.White,
     fontSize: 18,
     fontWeight: '700',
   },
@@ -183,16 +184,16 @@ const styles = StyleSheet.create({
     marginBottom: 8,
     fontSize: 18,
     fontWeight: '600',
-    color: '#000',
+    color: Colors.Text_Primary,
   },
 
   input: {
     height: 56,
     borderRadius: 18,
-    backgroundColor: '#EEF3FF',
+    backgroundColor: Colors.Background,
     paddingHorizontal: 18,
     fontSize: 18,
-    color: '#2260FF',
+    color: Colors.Primary,
   },
 
   row: {

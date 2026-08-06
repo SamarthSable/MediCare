@@ -11,11 +11,13 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { ms, s, vs } from 'react-native-size-matters';
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation, useRoute } from '@react-navigation/native';
 import Header from '../../components/common/Header';
 import CustomButton from '../../components/common/CustomButton';
 import { FONTS } from '../../constants/Fonts';
 import { Colors, FontSizes } from '../../constants/GloablStyle';
+import { useDispatch } from 'react-redux';
+import { cancelAppointmentThunk } from '../../redux/thunks/appointmentThunk';
 const reasons = [
   'Rescheduling',
   'Weather Conditions',
@@ -26,7 +28,37 @@ const reasons = [
 export default function CancelAppointmentScreen() {
   const [selectedReason, setSelectedReason] = useState('Weather Conditions');
   const [reason, setReason] = useState('');
+
   const navigation = useNavigation();
+  const route = useRoute();
+  const dispatch = useDispatch();
+
+  const { appointment } = route.params;
+
+  const handleCancelAppointment = async () => {
+    try {
+      await dispatch(
+        cancelAppointmentThunk({
+          appointmentId: appointment.id,
+          appointment: {
+            ...appointment,
+            isCancelled: true,
+            cancelReason: selectedReason,
+            customReason: reason,
+          },
+        }),
+      ).unwrap();
+
+      Alert.alert('Success', 'Appointment cancelled successfully.');
+
+      navigation.navigate('Appointment', {
+        selectedIndex: 2,
+      });
+    } catch (error) {
+      Alert.alert('Error', error?.message || 'Failed to cancel appointment.');
+    }
+  };
+
   return (
     <SafeAreaView style={styles.container}>
       <KeyboardAvoidingView
@@ -34,7 +66,8 @@ export default function CancelAppointmentScreen() {
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       >
         <Header title="Cancel Appointment" />
-        <ScrollView>
+
+        <ScrollView showsVerticalScrollIndicator={false}>
           <Text style={styles.description}>
             Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
             eiusmod tempor incididunt ut labore et dolore magna aliqua.
@@ -87,12 +120,7 @@ export default function CancelAppointmentScreen() {
           <View style={styles.buttonContainer}>
             <CustomButton
               text="Cancel Appointment"
-              onPress={() => {
-                Alert.alert('Appointment cancelled Successfully');
-                navigation.navigate('Appointment', {
-                  selectedIndex: 2,
-                });
-              }}
+              onPress={handleCancelAppointment}
             />
           </View>
         </ScrollView>

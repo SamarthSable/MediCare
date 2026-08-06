@@ -9,6 +9,7 @@ import PaypalIcon from '../../assets/icons/PaypalIcon.svg';
 import GoogleIcon from '../../assets/icons/GoogleIcon.svg';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { FONTS } from '../../constants/Fonts';
+import { Colors } from '../../constants/GloablStyle';
 
 export default function PaymentMethodScreen() {
   const [selected, setSelected] = useState('google');
@@ -38,6 +39,7 @@ export default function PaymentMethodScreen() {
         value="apple"
         selected={selected}
         onPress={setSelected}
+        newPage={'MakePayment'}
       />
 
       <PaymentOptionCard
@@ -46,6 +48,7 @@ export default function PaymentMethodScreen() {
         value="paypal"
         selected={selected}
         onPress={setSelected}
+        newPage={'MakePayment'}
       />
 
       <PaymentOptionCard
@@ -54,6 +57,7 @@ export default function PaymentMethodScreen() {
         value="google"
         selected={selected}
         onPress={setSelected}
+        newPage={'MakePayment'}
       />
     </SafeAreaView>
   );
@@ -63,13 +67,13 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     paddingHorizontal: 24,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: Colors.Background,
   },
 
   heading: {
     fontFamily: FONTS.REGULAR,
     fontSize: 20,
-    color: '#000',
+    color: Colors.Text_Primary,
     marginBottom: 18,
     marginTop: 25,
   },
