@@ -24,10 +24,13 @@ const reasons = [
 ];
 import { useNavigation } from '@react-navigation/native';
 import { Colors, FontSizes } from '../../constants/GloablStyle';
+import { showSnackbar } from '../../redux/slices/snackbarSlice';
+import { useDispatch } from 'react-redux';
 export default function ReviewScreen() {
   const [selectedReason, setSelectedReason] = useState('Weather Conditions');
   const [reason, setReason] = useState('');
   const navigation = useNavigation();
+  const dispatch = useDispatch();
   return (
     <SafeAreaView style={styles.container}>
       <KeyboardAvoidingView
@@ -65,7 +68,13 @@ export default function ReviewScreen() {
             <CustomButton
               text="Add Review"
               onPress={() => {
-                Alert.alert('Review Added Successfully');
+                dispatch(
+                  showSnackbar({
+                    message: 'Review Added Successfully.',
+                    type: 'success',
+                  }),
+                );
+
                 navigation.navigate('Home');
               }}
             />

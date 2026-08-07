@@ -34,6 +34,7 @@ import Facebook from '../../../assets/svg/Facebook.svg';
 import Finger from '../../../assets/svg/Finger.svg';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import { Colors } from '../../../constants/GloablStyle';
+import { showSnackbar } from '../../../redux/slices/snackbarSlice';
 
 export default function SignupScreen() {
   const dispatch = useDispatch();
@@ -65,7 +66,12 @@ export default function SignupScreen() {
       !formData.mobile.trim() ||
       !formData.dob.trim()
     ) {
-      Alert.alert('Validation', 'Please fill all fields.');
+      dispatch(
+        showSnackbar({
+          message: 'Please fill all fields.',
+          type: 'error',
+        }),
+      );
       return;
     }
 
@@ -82,11 +88,23 @@ export default function SignupScreen() {
     );
 
     if (signupThunk.fulfilled.match(result)) {
-      Alert.alert('Success', 'Account created successfully.');
+      dispatch(
+        showSnackbar({
+          message: 'Account created successfully.',
+          type: 'success',
+        }),
+      );
+
+      navigation.navigate('Login');
     }
 
     if (signupThunk.rejected.match(result)) {
-      Alert.alert('Signup Failed', result.payload || 'Something went wrong');
+      dispatch(
+        showSnackbar({
+          message: result.payload || 'Signup failed. Something went wrong.',
+          type: 'error',
+        }),
+      );
     }
   };
 

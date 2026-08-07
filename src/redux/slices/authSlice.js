@@ -13,6 +13,7 @@ const initialState = {
   token: null,
   isAuthenticated: false,
   loading: true,
+  profileUpdate: false,
   error: null,
 };
 
@@ -106,15 +107,15 @@ const authSlice = createSlice({
         state.error = action.payload;
       })
       .addCase(updateProfileThunk.pending, state => {
-        state.loading = true;
+        state.profileUpdate = true;
         state.error = null;
       })
       .addCase(updateProfileThunk.fulfilled, (state, action) => {
-        state.loading = false;
+        state.profileUpdate = false;
         state.user = action.payload;
       })
       .addCase(updateProfileThunk.rejected, (state, action) => {
-        state.loading = false;
+        state.profileUpdate = false;
         state.error = action.payload;
       });
   },

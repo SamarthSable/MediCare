@@ -1,20 +1,48 @@
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import React from 'react';
-import { useNavigation } from '@react-navigation/native';
+import { useDispatch } from 'react-redux';
+import { ms, s, vs } from 'react-native-size-matters';
+
 import SocialButton from '../common/SocialButton';
+
 import Appointment from '../../assets/icons/Appointment.svg';
 import Heart from '../../assets/svg/Heart.svg';
 import QuestionMark from '../../assets/svg/QuestionMark.svg';
 import IVector from '../../assets/svg/IVector.svg';
-import { ms, s, vs } from 'react-native-size-matters';
+
 import { FONTS } from '../../constants/Fonts';
-import { toggleFavoriteThunk } from '../../redux/thunks/doctorThunk';
-import { useDispatch } from 'react-redux';
 import { Colors } from '../../constants/GloablStyle';
 
+import { toggleFavoriteThunk } from '../../redux/thunks/doctorThunk';
+import { showSnackbar } from '../../redux/slices/snackbarSlice';
+
 export default function DoctorFooter({ doctor, setDoctorInfo }) {
-  const navigation = useNavigation();
   const dispatch = useDispatch();
+
+  const handleToggleFavorite = async () => {
+    try {
+      const updatedDoctor = await dispatch(
+        toggleFavoriteThunk(doctor),
+      ).unwrap();
+
+      dispatch(
+        showSnackbar({
+          message: updatedDoctor.isFav
+            ? 'Doctor added to favorites'
+            : 'Doctor removed from favorites',
+          type: 'success',
+        }),
+      );
+    } catch (error) {
+      dispatch(
+        showSnackbar({
+          message: 'Something went wrong',
+          type: 'error',
+        }),
+      );
+    }
+  };
+
   return (
     <View style={Styles.container}>
       <TouchableOpacity
@@ -51,30 +79,34 @@ export default function DoctorFooter({ doctor, setDoctorInfo }) {
           buttonStyle={Styles.buttonStyle}
           iconHeight={vs(14)}
           iconWidth={s(12)}
-          iconColor={doctor.isFav ? Colors.Primary : ''}
-          onPress={() => dispatch(toggleFavoriteThunk(doctor))}
+          iconColor={doctor.isFav ? Colors.Primary : undefined}
+          onPress={handleToggleFavorite}
         />
       </View>
     </View>
   );
 }
+
 const Styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: ms(10),
-    marginTop: ms(5),
     justifyContent: 'space-between',
+    marginTop: ms(5),
+    gap: ms(10),
   },
+
   buttonContainer: {
     flexDirection: 'row',
     gap: ms(4),
   },
+
   buttonStyle: {
     backgroundColor: Colors.Background,
     height: vs(22),
     width: s(22),
   },
+
   infoContainer: {
     backgroundColor: Colors.Primary,
     width: s(46),
@@ -83,6 +115,7 @@ const Styles = StyleSheet.create({
     alignItems: 'center',
     borderRadius: ms(20),
   },
+
   info: {
     color: Colors.White,
     fontFamily: FONTS.REGULAR,

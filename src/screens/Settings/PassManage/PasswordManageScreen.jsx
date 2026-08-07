@@ -19,10 +19,15 @@ import Ionicons from 'react-native-vector-icons/Ionicons';
 // Constants
 import { STRINGS } from '../../../constants/Strings';
 import { Colors } from '../../../constants/GloablStyle';
+import { updateProfileThunk } from '../../../redux/thunks/authThunk';
+import { useDispatch, useSelector } from 'react-redux';
+import { showSnackbar } from '../../../redux/slices/snackbarSlice';
 
 export default function PasswordManageScreen() {
   const navigation = useNavigation();
+  const dispatch = useDispatch();
   // Store password fields
+  const { user } = useSelector(state => state.auth);
   const [formData, setFormData] = useState({
     currentPassword: '',
     newPassword: '',
@@ -43,10 +48,109 @@ export default function PasswordManageScreen() {
   };
 
   // Update password
-  const handleCreatePassword = () => {
-    // console.log(formData);
+  const handleCreatePassword = async () => {
+    const { currentPassword, newPassword, confirmPassword } = formData;
 
-    navigation.navigate('Login');
+    // Validation
+    if (!currentPassword.trim()) {
+      dispatch(
+        showSnackbar({
+          message: 'Please enter your current password.',
+          type: 'warning',
+        }),
+      );
+      return;
+    }
+
+    if (currentPassword !== user.password) {
+      dispatch(
+        showSnackbar({
+          message: 'Current password is incorrect.',
+          type: 'error',
+        }),
+      );
+      return;
+    }
+
+    if (!newPassword.trim()) {
+      dispatch(
+        showSnackbar({
+          message: 'Please enter a new password.',
+          type: 'warning',
+        }),
+      );
+      return;
+    }
+
+    if (newPassword.length < 6) {
+      dispatch(
+        showSnackbar({
+          message: 'Password must be at least 6 characters long.',
+          type: 'warning',
+        }),
+      );
+      return;
+    }
+
+    if (!confirmPassword.trim()) {
+      dispatch(
+        showSnackbar({
+          message: 'Please confirm your new password.',
+          type: 'warning',
+        }),
+      );
+      return;
+    }
+
+    if (newPassword !== confirmPassword) {
+      dispatch(
+        showSnackbar({
+          message: 'New password and confirm password do not match.',
+          type: 'error',
+        }),
+      );
+      return;
+    }
+
+    if (currentPassword === newPassword) {
+      dispatch(
+        showSnackbar({
+          message: 'New password must be different from the current password.',
+          type: 'warning',
+        }),
+      );
+      return;
+    }
+
+    try {
+      await dispatch(
+        updateProfileThunk({
+          userId: user.id,
+          userData: {
+            password: newPassword,
+          },
+        }),
+      ).unwrap();
+
+      dispatch(
+        showSnackbar({
+          message: 'Password changed successfully.',
+          type: 'success',
+        }),
+      );
+
+      navigation.goBack();
+    } catch (error) {
+      dispatch(
+        showSnackbar({
+          message:
+            typeof error === 'string'
+              ? error
+              : error?.message || 'Something went wrong.',
+          type: 'error',
+        }),
+      );
+    }
   };
 
   return (

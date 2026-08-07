@@ -1,20 +1,50 @@
 import { View, Text, Image, StyleSheet, TouchableOpacity } from 'react-native';
 import React from 'react';
 import { ms, s, vs } from 'react-native-size-matters';
+import { useDispatch } from 'react-redux';
 
 import Star from '../../assets/svg/Star.svg';
 import Chat from '../../assets/svg/Chat.svg';
 import Heart from '../../assets/svg/Heart.svg';
 import QuestionMark from '../../assets/svg/QuestionMark.svg';
+
 import ProfessionalHeader from '../doctor/ProfessionalHeader';
 import FavoriteFooter from '../doctor/FavoriteFooter';
 import DoctorFooter from '../doctor/DoctorFooter';
+
 import { FONTS } from '../../constants/Fonts';
-import { toggleFavoriteThunk } from '../../redux/thunks/doctorThunk';
-import { useDispatch } from 'react-redux';
 import { Colors, FontSizes } from '../../constants/GloablStyle';
+
+import { toggleFavoriteThunk } from '../../redux/thunks/doctorThunk';
+import { showSnackbar } from '../../redux/slices/snackbarSlice';
+
 export default function DoctorCard({ doctor, varient, setDoctorInfo }) {
   const dispatch = useDispatch();
+
+  const handleToggleFavorite = async () => {
+    try {
+      const updatedDoctor = await dispatch(
+        toggleFavoriteThunk(doctor),
+      ).unwrap();
+
+      dispatch(
+        showSnackbar({
+          message: updatedDoctor.isFav
+            ? 'Doctor added to favorites'
+            : 'Doctor removed from favorites',
+          type: 'success',
+        }),
+      );
+    } catch (error) {
+      dispatch(
+        showSnackbar({
+          message: 'Something went wrong',
+          type: 'error',
+        }),
+      );
+    }
+  };
+
   return (
     <View style={styles.container}>
       <Image source={{ uri: doctor.avatar }} style={styles.image} />
@@ -23,6 +53,7 @@ export default function DoctorCard({ doctor, varient, setDoctorInfo }) {
         {(varient === 'Rating' || varient === 'Favorite') && (
           <ProfessionalHeader doctor={doctor} varient={varient} />
         )}
+
         <View
           style={[
             styles.info,
@@ -35,10 +66,9 @@ export default function DoctorCard({ doctor, varient, setDoctorInfo }) {
             <Text style={styles.name}>{doctor.name}</Text>
             <Text style={styles.dept}>{doctor.department}</Text>
           </View>
+
           {varient === 'Favorite' && (
-            <TouchableOpacity
-              onPress={() => dispatch(toggleFavoriteThunk(doctor))}
-            >
+            <TouchableOpacity onPress={handleToggleFavorite}>
               <Heart
                 color={Colors.Primary}
                 fill={Colors.Primary}
@@ -48,6 +78,7 @@ export default function DoctorCard({ doctor, varient, setDoctorInfo }) {
             </TouchableOpacity>
           )}
         </View>
+
         {varient === 'Home' && (
           <View style={styles.bottomRow}>
             <View style={styles.ratingRow}>
@@ -63,6 +94,7 @@ export default function DoctorCard({ doctor, varient, setDoctorInfo }) {
                 <Text style={styles.badgeText}>{doctor.comments}</Text>
               </View>
             </View>
+
             <View style={styles.iconRow}>
               <View style={styles.iconCircle}>
                 <QuestionMark />
@@ -70,7 +102,7 @@ export default function DoctorCard({ doctor, varient, setDoctorInfo }) {
 
               <TouchableOpacity
                 style={styles.iconCircle}
-                onPress={() => dispatch(toggleFavoriteThunk(doctor))}
+                onPress={handleToggleFavorite}
               >
                 <Heart
                   color={Colors.Primary}
@@ -80,7 +112,9 @@ export default function DoctorCard({ doctor, varient, setDoctorInfo }) {
             </View>
           </View>
         )}
+
         {varient === 'Favorite' && <FavoriteFooter />}
+
         {(varient === 'Doctor' ||
           varient === 'Male' ||
           varient === 'Female' ||
@@ -91,6 +125,7 @@ export default function DoctorCard({ doctor, varient, setDoctorInfo }) {
     </View>
   );
 }
+
 const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
@@ -143,10 +178,12 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     marginTop: vs(2),
   },
+
   ratingRow: {
     flexDirection: 'row',
     gap: ms(8),
   },
+
   badge: {
     flexDirection: 'row',
     alignItems: 'center',

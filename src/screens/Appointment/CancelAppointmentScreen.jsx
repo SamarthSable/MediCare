@@ -7,7 +7,6 @@ import {
   StyleSheet,
   KeyboardAvoidingView,
   ScrollView,
-  Alert,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { ms, s, vs } from 'react-native-size-matters';
@@ -18,6 +17,7 @@ import { FONTS } from '../../constants/Fonts';
 import { Colors, FontSizes } from '../../constants/GloablStyle';
 import { useDispatch } from 'react-redux';
 import { cancelAppointmentThunk } from '../../redux/thunks/appointmentThunk';
+import { showSnackbar } from '../../redux/slices/snackbarSlice';
 const reasons = [
   'Rescheduling',
   'Weather Conditions',
@@ -49,13 +49,26 @@ export default function CancelAppointmentScreen() {
         }),
       ).unwrap();
 
-      Alert.alert('Success', 'Appointment cancelled successfully.');
+      dispatch(
+        showSnackbar({
+          message: 'Appointment cancelled successfully.',
+          type: 'success',
+        }),
+      );
 
       navigation.navigate('Appointment', {
         selectedIndex: 2,
       });
     } catch (error) {
-      Alert.alert('Error', error?.message || 'Failed to cancel appointment.');
+      dispatch(
+        showSnackbar({
+          message:
+            typeof error === 'string'
+              ? error
+              : error?.message || 'Failed to cancel appointment.',
+          type: 'error',
+        }),
+      );
     }
   };
 

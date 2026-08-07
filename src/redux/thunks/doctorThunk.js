@@ -22,3 +22,13 @@ export const toggleFavoriteThunk = createAsyncThunk(
     }
   },
 );
+export const refreshDoctors = createAsyncThunk(
+  'doctor/refreshDoctors',
+  async (_, { rejectWithValue }) => {
+    try {
+      return await getDoctors();
+    } catch (error) {
+      return rejectWithValue(error.message);
+    }
+  },
+);

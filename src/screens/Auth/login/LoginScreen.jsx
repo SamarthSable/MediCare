@@ -34,6 +34,7 @@ import SocialButton from '../../../components/common/SocialButton';
 // Constants
 import { STRINGS } from '../../../constants/Strings';
 import { Colors } from '../../../constants/GloablStyle';
+import { showSnackbar } from '../../../redux/slices/snackbarSlice';
 
 export default function LoginScreen() {
   const dispatch = useDispatch();
@@ -56,7 +57,12 @@ export default function LoginScreen() {
 
   const handleLogin = async () => {
     if (!formData.email.trim() || !formData.password.trim()) {
-      Alert.alert('Validation', 'Please enter email and password.');
+      dispatch(
+        showSnackbar({
+          message: 'Please enter email and password.',
+          type: 'error',
+        }),
+      );
       return;
     }
 
@@ -68,10 +74,23 @@ export default function LoginScreen() {
     );
 
     if (loginThunk.fulfilled.match(result)) {
+      dispatch(
+        showSnackbar({
+          message: 'Login Successful.',
+          type: 'success',
+        }),
+      );
+
+      navigation.navigate('Main');
     }
 
     if (loginThunk.rejected.match(result)) {
-      Alert.alert('Login Failed', result.payload || 'Something went wrong');
+      dispatch(
+        showSnackbar({
+          message: result.payload || 'Login failed. Something went wrong.',
+          type: 'error',
+        }),
+      );
     }
   };
 

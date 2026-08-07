@@ -7,6 +7,7 @@ import {
   StyleSheet,
   TextInput,
   KeyboardAvoidingView,
+  Alert,
 } from 'react-native';
 import dayjs from 'dayjs';
 import { ms, s, vs } from 'react-native-size-matters';
@@ -18,6 +19,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Colors, FontSizes } from '../../constants/GloablStyle';
 import { useDispatch, useSelector } from 'react-redux';
 import { createAppointmentThunk } from '../../redux/thunks/appointmentThunk';
+import { showSnackbar } from '../../redux/slices/snackbarSlice';
 export default function ScheduleScreen() {
   const route = useRoute();
   const navigation = useNavigation();
@@ -36,6 +38,20 @@ export default function ScheduleScreen() {
       )
       .map(item => item.selectedTime);
   }, [appointments, doctor.id, selectedDate]);
+
+  // Checks For past slots to disable Booking
+  const isPastSlot = time => {
+    const [timePart, meridian] = time.split(' ');
+    let [hours, minutes] = timePart.split(':').map(Number);
+
+    if (meridian === 'PM' && hours !== 12) hours += 12;
+    if (meridian === 'AM' && hours === 12) hours = 0;
+
+    const slotDateTime = new Date(selectedDate);
+    slotDateTime.setHours(hours, minutes, 0, 0);
+
+    return slotDateTime.getTime() < Date.now();
+  };
   for (let i = -2; i <= 3; i++) {
     dates.push(dayjs(selectedDate).add(i, 'day'));
   }
@@ -67,14 +83,71 @@ export default function ScheduleScreen() {
   const { user } = useSelector(state => state.auth);
   const dispatch = useDispatch();
   const handleAppointment = async () => {
+    // Full Name Validation
+    if (!fullName || fullName.trim().length < 3) {
+      dispatch(
+        showSnackbar({
+          message: 'Please enter your full name (minimum 3 characters).',
+          type: 'warning',
+        }),
+      );
+      return;
+    }
+
+    // Age Validation
+    if (!age || isNaN(age)) {
+      dispatch(
+        showSnackbar({
+          message: 'Please enter a valid age.',
+          type: 'warning',
+        }),
+      );
+      return;
+    }
+
+    const ageNumber = Number(age);
+
+    if (ageNumber <= 0 || ageNumber > 120) {
+      dispatch(
+        showSnackbar({
+          message: 'Age must be between 1 and 120 years.',
+          type: 'warning',
+        }),
+      );
+      return;
+    }
+
+    // Problem Validation
+    if (!problem.trim()) {
+      dispatch(
+        showSnackbar({
+          message: 'Please describe your health problem.',
+          type: 'warning',
+        }),
+      );
+      return;
+    }
+
+    // Time Slot Validation
+    if (bookedSlots.includes(selectedTime)) {
+      dispatch(
+        showSnackbar({
+          message:
+            'This time slot has already been booked. Please choose another one.',
+          type: 'error',
+        }),
+      );
+      return;
+    }
+
     const appointment = {
       userId: user.id,
       doctorId: doctor.id,
       patientType,
-      fullName,
-      age: Number(age),
+      fullName: fullName.trim(),
+      age: ageNumber,
       gender,
-      problem,
+      problem: problem.trim(),
       day: dayjs(selectedDate).format('MMM D, YYYY'),
       selectedDate,
       selectedTime,
@@ -84,12 +157,27 @@ export default function ScheduleScreen() {
     try {
       await dispatch(createAppointmentThunk(appointment)).unwrap();
 
+      dispatch(
+        showSnackbar({
+          message: 'Appointment booked successfully!',
+          type: 'success',
+        }),
+      );
+
       navigation.navigate('AppointmentDetail', {
         appointment,
         doctor,
       });
     } catch (error) {
-      console.log(error);
+      dispatch(
+        showSnackbar({
+          message:
+            typeof error === 'string'
+              ? error
+              : error?.message || 'Something went wrong. Please try again.',
+          type: 'error',
+        }),
+      );
     }
   };
   return (
@@ -101,6 +189,7 @@ export default function ScheduleScreen() {
         <ScrollView
           showsVerticalScrollIndicator={false}
           contentContainerStyle={styles.content}
+          keyboardShouldPersistTaps="handled"
         >
           <AppointmentHeader />
           <View style={styles.calendarContainer}>
@@ -139,16 +228,18 @@ export default function ScheduleScreen() {
             {timeSlots.map(item => {
               const active = selectedTime === item;
               const booked = bookedSlots.includes(item);
+              const past = isPastSlot(item);
+              const disabled = booked || past;
 
               return (
                 <TouchableOpacity
                   key={item}
                   activeOpacity={0.8}
-                  disabled={booked}
+                  disabled={disabled}
                   style={[
                     styles.timeChip,
                     active && styles.activeTimeChip,
-                    booked && styles.bookedTimeChip,
+                    disabled && styles.bookedTimeChip,
                   ]}
                   onPress={() => setSelectedTime(item)}
                 >
@@ -156,7 +247,7 @@ export default function ScheduleScreen() {
                     style={[
                       styles.timeText,
                       active && styles.activeTimeText,
-                      booked && styles.bookedTimeText,
+                      disabled && styles.bookedTimeText,
                     ]}
                   >
                     {item}
@@ -376,7 +467,7 @@ const styles = StyleSheet.create({
 
     borderRadius: ms(18),
 
-    backgroundColor: Colors.Background,
+    backgroundColor: Colors.Input_Background,
 
     justifyContent: 'center',
     alignItems: 'center',
@@ -535,12 +626,10 @@ const styles = StyleSheet.create({
     fontFamily: FONTS.SEMIBOLD,
   },
   bookedTimeChip: {
-    backgroundColor: '#E5E5E5',
-    borderWidth: 1,
-    borderColor: '#BDBDBD',
+    backgroundColor: Colors.Primary_Light,
   },
 
   bookedTimeText: {
-    color: '#9E9E9E',
+    color: Colors.Text_Primary,
   },
 });

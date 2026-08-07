@@ -1,9 +1,14 @@
 import { createSlice } from '@reduxjs/toolkit';
-import { fetchDoctors, toggleFavoriteThunk } from '../thunks/doctorThunk';
+import {
+  fetchDoctors,
+  refreshDoctors,
+  toggleFavoriteThunk,
+} from '../thunks/doctorThunk';
 
 const initialState = {
   doctors: [],
   loading: false,
+  refreshing: false,
   error: null,
 };
 
@@ -40,6 +45,19 @@ const doctorSlice = createSlice({
         if (index !== -1) {
           state.doctors[index] = action.payload;
         }
+      })
+      .addCase(refreshDoctors.pending, state => {
+        state.refreshing = true;
+      })
+
+      .addCase(refreshDoctors.fulfilled, (state, action) => {
+        state.refreshing = false;
+        state.doctors = action.payload;
+      })
+
+      .addCase(refreshDoctors.rejected, (state, action) => {
+        state.refreshing = false;
+        state.error = action.payload;
       });
   },
 });

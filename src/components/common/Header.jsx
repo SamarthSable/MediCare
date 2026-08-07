@@ -16,7 +16,10 @@ const Header = ({ title, color, varient, vectorColor }) => {
 
   return (
     <View style={styles.container}>
-      <TouchableOpacity onPress={() => navigation.goBack()}>
+      <TouchableOpacity
+        onPress={() => navigation.goBack()}
+        style={styles.backVector}
+      >
         <Vector color={vectorColor ? vectorColor : Colors.Primary} />
       </TouchableOpacity>
 
@@ -76,7 +79,13 @@ const styles = StyleSheet.create({
     paddingHorizontal: ms(24),
     paddingVertical: vs(14),
   },
-
+  backVector: {
+    height: ms(30),
+    width: ms(30),
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderRadius: '50%',
+  },
   title: {
     flex: 1,
     textAlign: 'center',

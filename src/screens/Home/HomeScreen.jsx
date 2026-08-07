@@ -1,7 +1,14 @@
-import { View, Text, Image, FlatList, TouchableOpacity } from 'react-native';
+import {
+  View,
+  Text,
+  Image,
+  FlatList,
+  TouchableOpacity,
+  RefreshControl,
+} from 'react-native';
 import React, { useEffect, useState } from 'react';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { ms, s, vs } from 'react-native-size-matters';
 import { useNavigation } from '@react-navigation/native';
 import Styles from './Styles';
@@ -16,13 +23,16 @@ import Doc from '../../assets/icons/Doc.svg';
 import Fav from '../../assets/icons/Fav.svg';
 import Search from '../../assets/icons/Search.svg';
 import Filter from '../../assets/icons/Filter.svg';
-
+import { refreshDoctors } from '../../redux/thunks/doctorThunk';
+import { getAppointmentsThunk } from '../../redux/thunks/appointmentThunk';
 export default function HomeScreen() {
   const navigation = useNavigation();
   const { doctors, error } = useSelector(state => state.doctors);
   const user = useSelector(state => state.auth.user);
-  const [filteredDoctors, setFilteredDoctors] = useState([]);
 
+  const [filteredDoctors, setFilteredDoctors] = useState([]);
+  const dispatch = useDispatch();
+  const { refreshing } = useSelector(state => state.doctors);
   useEffect(() => {
     setFilteredDoctors(doctors);
   }, [doctors]);
@@ -39,7 +49,14 @@ export default function HomeScreen() {
 
     setFilteredDoctors(filtered);
   };
-
+  const onRefresh = async () => {
+    try {
+      await dispatch(refreshDoctors()).unwrap();
+      await dispatch(getAppointmentsThunk());
+    } catch (error) {
+      console.log(error);
+    }
+  };
   if (error) {
     return (
       <SafeAreaView style={{ flex: 1 }}>
@@ -137,6 +154,9 @@ export default function HomeScreen() {
         contentContainerStyle={{
           paddingBottom: ms(50),
         }}
+        refreshControl={
+          <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+        }
         ListHeaderComponent={<ScheduleCard />}
         showsVerticalScrollIndicator={false}
       />

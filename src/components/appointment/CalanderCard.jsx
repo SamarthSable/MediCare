@@ -70,7 +70,7 @@ export default function CalanderCard({ doctor }) {
             textDayFontSize: FontSizes.Small,
             textDayFontFamily: FONTS.MEDIUM,
 
-            textDisabledColor: Colors.White,
+            textDisabledColor: Colors.disable,
 
             'stylesheet.calendar.main': {
               week: {
@@ -94,6 +94,7 @@ const styles = StyleSheet.create({
     borderRadius: ms(28),
     padding: ms(15),
     marginTop: 10,
+    marginBottom: ms(30),
   },
 
   monthHeader: {

@@ -8,12 +8,15 @@ import Chip from '../../assets/icons/Chip.svg';
 import Polygon1 from '../../assets/icons/Polygon1';
 import Polygon2 from '../../assets/icons/Polygon2';
 import { Colors, FontSizes } from '../../constants/GloablStyle';
+import { showSnackbar } from '../../redux/slices/snackbarSlice';
+import { useDispatch } from 'react-redux';
 export default function AddCardScreen() {
   const [holderName, setHolderName] = useState('Samarth Sable');
   const [cardNumber, setCardNumber] = useState('000 000 000 00');
   const [expiry, setExpiry] = useState('04/28');
   const [cvv, setCvv] = useState('0000');
   const navigation = useNavigation();
+  const dispatch = useDispatch();
   return (
     <SafeAreaView style={styles.container}>
       <Header title="Add Card" />
@@ -101,7 +104,15 @@ export default function AddCardScreen() {
       <CustomButton
         text="Save Card"
         buttonStyle={styles.button}
-        onPress={() => navigation.navigate('PaymentMethod')}
+        onPress={() => {
+          dispatch(
+            showSnackbar({
+              message: 'Card Added Successfully.',
+              type: 'success',
+            }),
+          );
+          navigation.navigate('PaymentMethod');
+        }}
       />
     </SafeAreaView>
   );

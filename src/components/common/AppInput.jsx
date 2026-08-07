@@ -9,7 +9,7 @@ import { ms, vs } from 'react-native-size-matters';
 
 // Constants
 import { FONTS } from '../../constants/Fonts';
-import { Colors } from '../../constants/GloablStyle';
+import { Colors, FontSizes } from '../../constants/GloablStyle';
 
 const AppInput = ({
   placeholder,
@@ -75,7 +75,7 @@ const styles = StyleSheet.create({
 
   input: {
     flex: 1,
-    fontSize: ms(16),
+    fontSize: FontSizes.medium,
     fontFamily: FONTS.REGULAR,
     color: Colors.Text_Primary,
   },

@@ -18,6 +18,13 @@ export const Colors = {
   modalBackground: '#2260FF59',
   toggel: '#D9D9D9',
   activeTab: '#00278C',
+
+  disable: '#A9BCFE',
+
+  // snackBar
+  sucess: '#2E7D32',
+  error: '#D32F2F',
+  warning: '#ED6C02',
 };
 
 export const FontSizes = {
