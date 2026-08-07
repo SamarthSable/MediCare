@@ -15,10 +15,10 @@ import SocialButton from '../../components/common/SocialButton';
 import DoctorCard from '../../components/doctor/DoctorCard';
 import DoctorInfo from '../../components/doctor/DoctorInfo';
 import FavServiceItem from '../../components/doctor/FavServiceItem';
-import { ms, s, vs } from 'react-native-size-matters';
+import { ms } from 'react-native-size-matters';
 
 import { stopScheduling } from '../../redux/slices/appointmentSlice';
-import { Colors } from '../../constants/GloablStyle';
+import { Colors, CommonSizes } from '../../constants/GloablStyle';
 
 export default function DoctorsScreen() {
   const dispatch = useDispatch();
@@ -134,8 +134,8 @@ export default function DoctorsScreen() {
                 Styles.buttonStyle,
                 filter === 'Rating' && Styles.activeFilterButton,
               ]}
-              iconHeight={vs(14)}
-              iconWidth={s(14)}
+              iconHeight={CommonSizes.Icon_14.height}
+              iconWidth={CommonSizes.Icon_14.width}
               iconColor={filter === 'Rating' ? Colors.White : Colors.Primary}
               onPress={() => handelFilter('Rating')}
             />
@@ -146,8 +146,8 @@ export default function DoctorsScreen() {
                 Styles.buttonStyle,
                 filter === 'Favorite' && Styles.activeFilterButton,
               ]}
-              iconHeight={vs(14)}
-              iconWidth={s(14)}
+              iconHeight={CommonSizes.Icon_14.height}
+              iconWidth={CommonSizes.Icon_14.width}
               iconColor={filter === 'Favorite' ? Colors.White : Colors.Primary}
               onPress={() => handelFilter('Favorite')}
             />
@@ -158,8 +158,8 @@ export default function DoctorsScreen() {
                 Styles.buttonStyle,
                 filter === 'Female' && Styles.activeFilterButton,
               ]}
-              iconHeight={vs(14)}
-              iconWidth={s(14)}
+              iconHeight={CommonSizes.Icon_14.height}
+              iconWidth={CommonSizes.Icon_14.width}
               iconColor={filter === 'Female' ? Colors.White : Colors.Primary}
               onPress={() => handelFilter('Female')}
             />
@@ -170,8 +170,8 @@ export default function DoctorsScreen() {
                 Styles.buttonStyle,
                 filter === 'Male' && Styles.activeFilterButton,
               ]}
-              iconHeight={vs(14)}
-              iconWidth={s(14)}
+              iconHeight={CommonSizes.Icon_14.height}
+              iconWidth={CommonSizes.Icon_14.width}
               iconColor={filter === 'Male' ? Colors.White : Colors.Primary}
               onPress={() => handelFilter('Male')}
             />

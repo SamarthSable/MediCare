@@ -1,6 +1,12 @@
 import { ms, s, vs } from 'react-native-size-matters';
 import { FONTS } from '../../constants/Fonts';
-import { Colors, FontSizes } from '../../constants/GloablStyle';
+import {
+  Colors,
+  FontSizes,
+  Radius,
+  Spacing,
+  VerticalSpacing,
+} from '../../constants/GloablStyle';
 
 const { StyleSheet } = require('react-native');
 
@@ -13,10 +19,10 @@ const Styles = StyleSheet.create({
 
   sortContainer: {
     flexDirection: 'row',
-    gap: ms(6),
+    gap: Spacing.xs,
     alignItems: 'center',
-    paddingHorizontal: ms(24),
-    paddingVertical: ms(10),
+    paddingHorizontal: Spacing.giant,
+    paddingVertical: Spacing.md,
   },
 
   SortByName: {
@@ -25,7 +31,7 @@ const Styles = StyleSheet.create({
     height: vs(21),
     justifyContent: 'center',
     alignItems: 'center',
-    borderRadius: ms(20),
+    borderRadius: Radius.lg,
   },
   sortText: {
     color: Colors.White,
@@ -41,17 +47,17 @@ const Styles = StyleSheet.create({
 
   tabContainer: {
     flexDirection: 'row',
-    borderRadius: ms(30),
+    borderRadius: Radius.giant,
     padding: ms(5),
-    marginVertical: vs(10),
+    marginVertical: VerticalSpacing.lg,
     gap: 5,
   },
 
   tab: {
     flex: 1,
-    paddingVertical: vs(8),
+    paddingVertical: VerticalSpacing.md,
     alignItems: 'center',
-    borderRadius: ms(30),
+    borderRadius: Radius.giant,
     backgroundColor: Colors.Primary_Light,
   },
 
@@ -73,14 +79,14 @@ const Styles = StyleSheet.create({
     alignItems: 'center',
     flexDirection: 'row',
 
-    marginBottom: vs(15),
+    marginBottom: VerticalSpacing.xxl,
     gap: 5,
   },
 
   categoryTab: {
-    paddingHorizontal: ms(16),
-    paddingVertical: vs(6),
-    borderRadius: ms(20),
+    paddingHorizontal: Spacing.xxl,
+    paddingVertical: VerticalSpacing.sm,
+    borderRadius: Radius.lg,
     backgroundColor: Colors.Primary_Light,
     alignItems: 'center',
     justifyContent: 'center',

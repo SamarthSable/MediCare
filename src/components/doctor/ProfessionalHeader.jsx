@@ -5,7 +5,13 @@ import Professional from '../../assets/svg/Professional.svg';
 import { ms, s, vs } from 'react-native-size-matters';
 import { FONTS } from '../../constants/Fonts';
 import Star from '../../assets/svg/Star.svg';
-import { Colors, FontSizes } from '../../constants/GloablStyle';
+import {
+  Colors,
+  FontSizes,
+  Radius,
+  Spacing,
+  VerticalSpacing,
+} from '../../constants/GloablStyle';
 export default function ProfessionalHeader({ doctor, varient }) {
   return (
     <View style={Styles.container}>
@@ -30,7 +36,7 @@ const Styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     flexDirection: 'row',
-    marginBottom: ms(4),
+    marginBottom: Spacing.xxs,
   },
   heading: {
     color: Colors.Primary,
@@ -50,9 +56,9 @@ const Styles = StyleSheet.create({
     alignItems: 'center',
     gap: s(4),
     backgroundColor: Colors.Background,
-    paddingHorizontal: ms(4),
-    paddingVertical: vs(2),
-    borderRadius: ms(20),
+    paddingHorizontal: Spacing.xxs,
+    paddingVertical: VerticalSpacing.xxs,
+    borderRadius: Radius.lg,
   },
 
   badgeText: {
@@ -63,10 +69,10 @@ const Styles = StyleSheet.create({
   iconCircle: {
     width: ms(21),
     height: ms(21),
-    borderRadius: ms(14),
+    borderRadius: Radius.xs,
     backgroundColor: Colors.Primary,
     justifyContent: 'center',
     alignItems: 'center',
-    marginHorizontal: ms(4),
+    marginHorizontal: Spacing.xxs,
   },
 });

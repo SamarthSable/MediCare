@@ -1,7 +1,11 @@
 import { StyleSheet } from 'react-native';
-import { ms, vs, s } from 'react-native-size-matters';
 import { FONTS } from '../../../constants/Fonts';
-import { Colors, FontSizes } from '../../../constants/GloablStyle';
+import {
+  Colors,
+  FontSizes,
+  Spacing,
+  VerticalSpacing,
+} from '../../../constants/GloablStyle';
 
 const Styles = StyleSheet.create({
   container: {
@@ -9,23 +13,23 @@ const Styles = StyleSheet.create({
     alignItems: 'center',
   },
   description: {
-    paddingHorizontal: ms(20),
+    paddingHorizontal: Spacing.huge,
   },
   welcomeContainer: {
     width: '100%',
-    paddingHorizontal: ms(24),
-    // marginTop: vs(30),
+    paddingHorizontal: Spacing.giant,
+    // marginTop: VerticalSpacing.huge,
   },
 
   formContainer: {
     width: '100%',
-    paddingHorizontal: ms(24),
-    // marginTop: vs(16),
+    paddingHorizontal: Spacing.giant,
+    // marginTop: VerticalSpacing.xl,
   },
 
   inputLabel: {
     alignSelf: 'flex-start',
-    marginBottom: vs(4),
+    marginBottom: VerticalSpacing.xs,
     fontFamily: FONTS.MEDIUM,
     color: Colors.Text_Primary,
     // fontWeight: 'bold',
@@ -35,8 +39,8 @@ const Styles = StyleSheet.create({
   bottomContainer: {
     width: '100%',
     alignItems: 'center',
-    marginTop: vs(30),
-    paddingHorizontal: ms(24),
+    marginTop: VerticalSpacing.huge,
+    paddingHorizontal: Spacing.giant,
   },
 });
 

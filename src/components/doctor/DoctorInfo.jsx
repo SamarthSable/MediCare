@@ -1,12 +1,17 @@
 import React from 'react';
 
-import { ms, s, vs } from 'react-native-size-matters';
+import { ms, vs } from 'react-native-size-matters';
 import { FONTS } from '../../constants/Fonts';
 import { View, Text, ScrollView, StyleSheet } from 'react-native';
 import DoctorInfoCard from '../doctor/DoctorInfoCard';
 import { useSelector } from 'react-redux';
 import CalanderCard from '../appointment/CalanderCard';
-import { Colors, FontSizes } from '../../constants/GloablStyle';
+import {
+  Colors,
+  FontSizes,
+  Spacing,
+  VerticalSpacing,
+} from '../../constants/GloablStyle';
 export default function DoctorInfo({ doctor, onBack }) {
   const { isScheduling } = useSelector(state => state.appointment);
   return (
@@ -51,11 +56,11 @@ const Styles = StyleSheet.create({
   container: {
     flex: 1,
 
-    paddingHorizontal: ms(15),
+    paddingHorizontal: Spacing.xl,
   },
 
   scrollContent: {
-    paddingBottom: vs(30),
+    paddingBottom: VerticalSpacing.huge,
   },
 
   section: {

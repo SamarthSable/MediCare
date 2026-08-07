@@ -3,8 +3,8 @@ import React, { useEffect } from 'react';
 import Logo from '../../assets/svg/logo.svg';
 import { STRINGS } from '../../constants/Strings';
 import { FONTS } from '../../constants/Fonts';
-import { s, vs, ms } from 'react-native-size-matters';
-import { Colors, FontSizes } from '../../constants/GloablStyle';
+import { s, ms } from 'react-native-size-matters';
+import { Colors, FontSizes, Spacing } from '../../constants/GloablStyle';
 const SplashScreen = ({ navigation }) => {
   useEffect(() => {
     const timer = setTimeout(() => {}, 2000);
@@ -31,7 +31,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   logo: {
-    margin: ms(16),
+    margin: Spacing.xxl,
   },
   SplashTitle: {
     fontFamily: FONTS.THIN,
@@ -48,7 +48,7 @@ const styles = StyleSheet.create({
     fontFamily: FONTS.SEMIBOLD,
     color: Colors.White,
     fontSize: FontSizes.Tiny,
-    marginTop: ms(12),
+    marginTop: Spacing.lg,
     width: s(142),
     textAlign: 'center',
   },

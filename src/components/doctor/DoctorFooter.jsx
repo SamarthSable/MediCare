@@ -11,7 +11,7 @@ import QuestionMark from '../../assets/svg/QuestionMark.svg';
 import IVector from '../../assets/svg/IVector.svg';
 
 import { FONTS } from '../../constants/Fonts';
-import { Colors } from '../../constants/GloablStyle';
+import { Colors, CommonSizes } from '../../constants/GloablStyle';
 
 import { toggleFavoriteThunk } from '../../redux/thunks/doctorThunk';
 import { showSnackbar } from '../../redux/slices/snackbarSlice';
@@ -56,28 +56,28 @@ export default function DoctorFooter({ doctor, setDoctorInfo }) {
         <SocialButton
           Icon={Appointment}
           buttonStyle={Styles.buttonStyle}
-          iconHeight={vs(14)}
+          iconHeight={CommonSizes.Icon_14.height}
           iconWidth={s(12)}
         />
 
         <SocialButton
           Icon={IVector}
           buttonStyle={Styles.buttonStyle}
-          iconHeight={vs(12)}
-          iconWidth={s(12)}
+          iconHeight={CommonSizes.Icon_12.height}
+          iconWidth={CommonSizes.Icon_12.width}
         />
 
         <SocialButton
           Icon={QuestionMark}
           buttonStyle={Styles.buttonStyle}
-          iconHeight={vs(14)}
+          iconHeight={CommonSizes.Icon_14.height}
           iconWidth={s(12)}
         />
 
         <SocialButton
           Icon={Heart}
           buttonStyle={Styles.buttonStyle}
-          iconHeight={vs(14)}
+          iconHeight={CommonSizes.Icon_14.height}
           iconWidth={s(12)}
           iconColor={doctor.isFav ? Colors.Primary : undefined}
           onPress={handleToggleFavorite}
@@ -103,8 +103,8 @@ const Styles = StyleSheet.create({
 
   buttonStyle: {
     backgroundColor: Colors.Background,
-    height: vs(22),
-    width: s(22),
+    height: CommonSizes.Icon_22.height,
+    width: CommonSizes.Icon_22.width,
   },
 
   infoContainer: {

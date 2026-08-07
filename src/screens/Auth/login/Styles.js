@@ -1,7 +1,12 @@
 import { StyleSheet } from 'react-native';
 import { ms, vs, s } from 'react-native-size-matters';
 import { FONTS } from '../../../constants/Fonts';
-import { Colors, FontSizes } from '../../../constants/GloablStyle';
+import {
+  Colors,
+  FontSizes,
+  Spacing,
+  VerticalSpacing,
+} from '../../../constants/GloablStyle';
 const Styles = StyleSheet.create({
   container: {
     flex: 1,
@@ -11,8 +16,8 @@ const Styles = StyleSheet.create({
 
   welcomeContainer: {
     width: '100%',
-    paddingHorizontal: ms(24),
-    // marginTop: vs(30),
+    paddingHorizontal: Spacing.giant,
+    // marginTop: VerticalSpacing.huge,
   },
 
   welcomeTitle: {
@@ -22,7 +27,7 @@ const Styles = StyleSheet.create({
   },
 
   welcomeDescription: {
-    marginTop: vs(8),
+    marginTop: VerticalSpacing.md,
     fontFamily: FONTS.REGULAR,
     fontSize: FontSizes.Small,
     color: Colors.Text_Primary,
@@ -32,13 +37,13 @@ const Styles = StyleSheet.create({
 
   formContainer: {
     width: '100%',
-    paddingHorizontal: ms(24),
+    paddingHorizontal: Spacing.giant,
     marginTop: vs(16),
   },
 
   inputLabel: {
     alignSelf: 'flex-start',
-    marginBottom: vs(8),
+    marginBottom: VerticalSpacing.md,
     fontFamily: FONTS.MEDIUM,
     color: Colors.Text_Primary,
     fontWeight: 'bold',
@@ -58,8 +63,8 @@ const Styles = StyleSheet.create({
   bottomContainer: {
     width: '100%',
     alignItems: 'center',
-    marginTop: vs(30),
-    paddingHorizontal: ms(24),
+    marginTop: VerticalSpacing.huge,
+    paddingHorizontal: Spacing.giant,
   },
 
   orText: {
@@ -72,11 +77,11 @@ const Styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
-    gap: ms(12),
+    gap: Spacing.lg,
   },
 
   signupText: {
-    marginTop: vs(20),
+    marginTop: VerticalSpacing.xxxl,
     fontFamily: FONTS.REGULAR,
     color: Colors.Text_Primary,
   },

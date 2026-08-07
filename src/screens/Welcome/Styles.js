@@ -1,7 +1,12 @@
 import { StyleSheet } from 'react-native';
 import { FONTS } from '../../constants/Fonts';
 import { s, vs, ms } from 'react-native-size-matters';
-import { Colors, FontSizes } from '../../constants/GloablStyle';
+import {
+  Colors,
+  FontSizes,
+  Spacing,
+  VerticalSpacing,
+} from '../../constants/GloablStyle';
 const Styles = StyleSheet.create({
   container: {
     flex: 1,
@@ -10,7 +15,7 @@ const Styles = StyleSheet.create({
     backgroundColor: Colors.White,
   },
   logo: {
-    margin: ms(16),
+    margin: Spacing.xxl,
   },
   title: {
     fontFamily: FONTS.THIN,
@@ -27,7 +32,7 @@ const Styles = StyleSheet.create({
     fontFamily: FONTS.SEMIBOLD,
     color: Colors.Primary,
     fontSize: FontSizes.Small,
-    marginTop: ms(12),
+    marginTop: Spacing.lg,
     width: s(142),
     textAlign: 'center',
   },
@@ -36,7 +41,7 @@ const Styles = StyleSheet.create({
     color: Colors.Black,
     textAlign: 'center',
     marginTop: ms(90),
-    marginBottom: ms(15),
+    marginBottom: Spacing.xl,
     // position: 'absolute',
     // top: vs(400),
     fontFamily: FONTS.LIGHT,
@@ -46,12 +51,12 @@ const Styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    paddingHorizontal: ms(24),
+    paddingHorizontal: Spacing.giant,
     paddingTop: vs(150),
   },
   buttonContainer: {
     width: '100%',
-    paddingHorizontal: ms(24),
+    paddingHorizontal: Spacing.giant,
     paddingBottom: vs(60),
     justifyContent: 'center',
     alignItems: 'center',

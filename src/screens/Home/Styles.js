@@ -1,7 +1,7 @@
 import { StyleSheet } from 'react-native';
 import { ms, vs } from 'react-native-size-matters';
 import { FONTS } from '../../constants/Fonts';
-import { Colors } from '../../constants/GloablStyle';
+import { Colors, Radius, Spacing } from '../../constants/GloablStyle';
 
 const Styles = StyleSheet.create({
   container: {
@@ -15,12 +15,12 @@ const Styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     width: '100%',
-    paddingHorizontal: ms(30),
-    marginBottom: ms(16),
+    paddingHorizontal: Spacing.jumbo,
+    marginBottom: Spacing.xxl,
   },
   topLeft: {
     flexDirection: 'row',
-    gap: ms(6),
+    gap: Spacing.xs,
     alignItems: 'center',
   },
   topRight: {
@@ -29,7 +29,7 @@ const Styles = StyleSheet.create({
     gap: ms(2),
   },
   btn: {
-    width: ms(30),
+    width: Spacing.jumbo,
     height: vs(25),
   },
   search: {
@@ -43,7 +43,7 @@ const Styles = StyleSheet.create({
   },
   input: {
     height: vs(30),
-    borderRadius: ms(25),
+    borderRadius: Radius.xxxl,
     marginBottom: 0,
   },
   iconContainer: {

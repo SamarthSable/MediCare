@@ -1,23 +1,30 @@
 import { StyleSheet } from 'react-native';
 import { ms, vs } from 'react-native-size-matters';
-import { Colors, FontSizes } from '../../constants/GloablStyle';
+import {
+  Colors,
+  FontSizes,
+  Radius,
+  Spacing,
+  VerticalSpacing,
+  fontWeights,
+} from '../../constants/GloablStyle';
 
 const styles = StyleSheet.create({
   wrapper: {
     width: '100%',
     backgroundColor: Colors.Primary_Light,
     paddingHorizontal: ms(25),
-    paddingVertical: ms(6),
+    paddingVertical: Spacing.xs,
   },
 
   dateBox: {
     width: ms(45),
     height: vs(60),
     backgroundColor: Colors.Background,
-    borderRadius: ms(20),
+    borderRadius: Radius.lg,
     justifyContent: 'center',
     alignItems: 'center',
-    marginRight: ms(10),
+    marginRight: Spacing.md,
   },
 
   activeDateBox: {
@@ -26,13 +33,13 @@ const styles = StyleSheet.create({
 
   day: {
     fontSize: FontSizes.Heading_Medium,
-    fontWeight: '500',
+    fontWeight: fontWeights.medium,
     color: Colors.Text_Primary,
   },
 
   week: {
     fontSize: FontSizes.Tiny,
-    marginTop: vs(2),
+    marginTop: VerticalSpacing.xxs,
     color: Colors.Text_Primary,
   },
 
@@ -42,16 +49,16 @@ const styles = StyleSheet.create({
 
   container: {
     backgroundColor: Colors.Background,
-    marginTop: vs(15),
-    borderRadius: ms(22),
-    padding: ms(10),
-    paddingBottom: ms(20),
+    marginTop: VerticalSpacing.xxl,
+    borderRadius: Radius.xl,
+    padding: Spacing.md,
+    paddingBottom: Spacing.huge,
   },
 
   header: {
     textAlign: 'center',
     color: Colors.Primary,
-    fontWeight: '600',
+    fontWeight: fontWeights.semibold,
   },
 
   timeline: {
@@ -65,7 +72,7 @@ const styles = StyleSheet.create({
   time: {
     color: Colors.Primary,
     fontSize: FontSizes.Tiny,
-    marginVertical: vs(2),
+    marginVertical: VerticalSpacing.xxs,
   },
 
   scheduleArea: {
@@ -77,7 +84,7 @@ const styles = StyleSheet.create({
     borderTopWidth: 1,
     borderColor: Colors.Primary,
     borderStyle: 'dashed',
-    marginTop: vs(10),
+    marginTop: VerticalSpacing.lg,
   },
 
   bottomLine: {
@@ -89,12 +96,12 @@ const styles = StyleSheet.create({
 
   card: {
     position: 'absolute',
-    top: vs(20),
+    top: VerticalSpacing.xxxl,
     left: 0,
     right: 0,
     backgroundColor: Colors.Primary_Light,
-    borderRadius: ms(16),
-    padding: ms(12),
+    borderRadius: Radius.sm,
+    padding: Spacing.lg,
   },
 
   cardHeader: {
@@ -105,7 +112,7 @@ const styles = StyleSheet.create({
 
   name: {
     color: Colors.Primary,
-    fontWeight: '700',
+    fontWeight: fontWeights.bold,
     fontSize: ms(14),
     flex: 1,
   },
@@ -115,9 +122,9 @@ const styles = StyleSheet.create({
   },
 
   icon: {
-    marginLeft: ms(10),
+    marginLeft: Spacing.md,
     color: Colors.Primary,
-    fontWeight: 'bold',
+    fontWeight: fontWeights.bold,
     fontSize: ms(14),
   },
 

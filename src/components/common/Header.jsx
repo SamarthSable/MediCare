@@ -10,7 +10,7 @@ import { FONTS } from '../../constants/Fonts';
 import SocialButton from './SocialButton';
 import Call from '../../assets/svg/Call.svg';
 import VideoCall from '../../assets/svg/VideoCall.svg';
-import { Colors, FontSizes } from '../../constants/GloablStyle';
+import { Colors, FontSizes, CommonSizes } from '../../constants/GloablStyle';
 const Header = ({ title, color, varient, vectorColor }) => {
   const navigation = useNavigation();
 
@@ -28,14 +28,14 @@ const Header = ({ title, color, varient, vectorColor }) => {
         <View style={styles.btnContainer}>
           <SocialButton
             Icon={Search}
-            iconHeight={vs(12)}
-            iconWidth={s(12)}
+            iconHeight={CommonSizes.Icon_12.height}
+            iconWidth={CommonSizes.Icon_12.width}
             buttonStyle={styles.buttonStyle}
           />
           <SocialButton
             Icon={Filter}
-            iconHeight={vs(12)}
-            iconWidth={s(12)}
+            iconHeight={CommonSizes.Icon_12.height}
+            iconWidth={CommonSizes.Icon_12.width}
             buttonStyle={styles.buttonStyle}
           />
         </View>
@@ -53,14 +53,14 @@ const Header = ({ title, color, varient, vectorColor }) => {
         <View style={styles.btnContainer}>
           <SocialButton
             Icon={Call}
-            iconHeight={vs(12)}
-            iconWidth={s(12)}
+            iconHeight={CommonSizes.Icon_12.height}
+            iconWidth={CommonSizes.Icon_12.width}
             buttonStyle={styles.buttonStyle}
           />
           <SocialButton
             Icon={VideoCall}
-            iconHeight={vs(12)}
-            iconWidth={s(12)}
+            iconHeight={CommonSizes.Icon_12.height}
+            iconWidth={CommonSizes.Icon_12.width}
             buttonStyle={styles.buttonStyle}
           />
         </View>
@@ -94,8 +94,8 @@ const styles = StyleSheet.create({
     color: Colors.Primary,
   },
   buttonStyle: {
-    height: vs(22),
-    width: s(22),
+    height: CommonSizes.Icon_22.height,
+    width: CommonSizes.Icon_22.width,
     alignSelf: 'center',
   },
   btnContainer: {

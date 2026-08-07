@@ -1,8 +1,8 @@
 import { View, Text, StyleSheet, Switch } from 'react-native';
 import React, { useState } from 'react';
-import { ms, scale, vs } from 'react-native-size-matters';
+import { ms } from 'react-native-size-matters';
 import { FONTS } from '../../constants/Fonts';
-import { Colors } from '../../constants/GloablStyle';
+import { Colors, Spacing, VerticalSpacing } from '../../constants/GloablStyle';
 
 export default function Notification({ title }) {
   const [isEnabled, setIsEnabled] = useState(false);
@@ -33,11 +33,11 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
 
-    paddingHorizontal: ms(18),
-    paddingVertical: vs(6),
+    paddingHorizontal: Spacing.xxxl,
+    paddingVertical: VerticalSpacing.sm,
 
     alignSelf: 'center',
-    marginVertical: vs(6),
+    marginVertical: VerticalSpacing.sm,
   },
   title: {
     fontSize: ms(20),

@@ -9,7 +9,7 @@ import { ms, vs } from 'react-native-size-matters';
 
 // Constants
 import { FONTS } from '../../constants/Fonts';
-import { Colors, FontSizes } from '../../constants/GloablStyle';
+import { Colors, FontSizes, Radius } from '../../constants/GloablStyle';
 
 export default function CustomButton({
   text,
@@ -36,7 +36,7 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.Primary,
     width: ms(240),
     height: vs(40),
-    borderRadius: 30,
+    borderRadius: Radius.giant,
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: ms(5),

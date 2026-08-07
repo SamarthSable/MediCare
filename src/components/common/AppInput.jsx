@@ -5,11 +5,17 @@ import React from 'react';
 import { StyleSheet, TextInput, TouchableOpacity, View } from 'react-native';
 
 // Third-party imports
-import { ms, vs } from 'react-native-size-matters';
+import { vs } from 'react-native-size-matters';
 
 // Constants
 import { FONTS } from '../../constants/Fonts';
-import { Colors, FontSizes } from '../../constants/GloablStyle';
+import {
+  Colors,
+  FontSizes,
+  Radius,
+  Spacing,
+  VerticalSpacing,
+} from '../../constants/GloablStyle';
 
 const AppInput = ({
   placeholder,
@@ -66,11 +72,11 @@ const styles = StyleSheet.create({
     width: '100%',
     height: vs(36),
     backgroundColor: Colors.Primary_Light,
-    borderRadius: ms(16),
+    borderRadius: Radius.sm,
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: ms(8),
-    marginBottom: vs(10),
+    paddingHorizontal: Spacing.sm,
+    marginBottom: VerticalSpacing.lg,
   },
 
   input: {

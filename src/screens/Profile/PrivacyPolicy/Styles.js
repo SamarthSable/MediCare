@@ -1,11 +1,15 @@
 import { StyleSheet } from 'react-native';
 import { FONTS } from '../../../constants/Fonts';
-import { ms } from 'react-native-size-matters';
-import { Colors, FontSizes, fontWeights } from '../../../constants/GloablStyle';
+import {
+  Colors,
+  FontSizes,
+  fontWeights,
+  Spacing,
+} from '../../../constants/GloablStyle';
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    paddingHorizontal: ms(20),
+    paddingHorizontal: Spacing.huge,
     backgroundColor: Colors.Background,
   },
   update: {
@@ -18,7 +22,7 @@ const styles = StyleSheet.create({
     fontFamily: FONTS.MEDIUM,
     fontSize: FontSizes.Body,
     fontWeight: fontWeights.medium,
-    padding: ms(10),
+    padding: Spacing.md,
   },
   para: {
     fontFamily: FONTS.EXTRALIGHT,

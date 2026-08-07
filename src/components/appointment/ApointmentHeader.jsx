@@ -13,7 +13,7 @@ import VideoCall from '../../assets/svg/VideoCall.svg';
 import Call from '../../assets/svg/Call.svg';
 import Heart from '../../assets/svg/Heart.svg';
 import QuestionMark from '../../assets/svg/QuestionMark.svg';
-import { Colors, FontSizes } from '../../constants/GloablStyle';
+import { Colors, FontSizes, CommonSizes } from '../../constants/GloablStyle';
 const AppointmentHeader = ({ varient }) => {
   const navigation = useNavigation();
 
@@ -29,20 +29,20 @@ const AppointmentHeader = ({ varient }) => {
         </TouchableOpacity>
         <SocialButton
           Icon={Call}
-          iconHeight={vs(14)}
-          iconWidth={s(14)}
+          iconHeight={CommonSizes.Icon_14.height}
+          iconWidth={CommonSizes.Icon_14.width}
           buttonStyle={styles.buttonStyle}
         />
         <SocialButton
           Icon={VideoCall}
-          iconHeight={vs(14)}
-          iconWidth={s(14)}
+          iconHeight={CommonSizes.Icon_14.height}
+          iconWidth={CommonSizes.Icon_14.width}
           buttonStyle={styles.buttonStyle}
         />
         <SocialButton
           Icon={Message}
-          iconHeight={vs(14)}
-          iconWidth={s(14)}
+          iconHeight={CommonSizes.Icon_14.height}
+          iconWidth={CommonSizes.Icon_14.width}
           buttonStyle={styles.buttonStyle}
         />
       </View>
@@ -50,14 +50,14 @@ const AppointmentHeader = ({ varient }) => {
       <View style={styles.btnContainer}>
         <SocialButton
           Icon={QuestionMark}
-          iconHeight={vs(12)}
-          iconWidth={s(12)}
+          iconHeight={CommonSizes.Icon_12.height}
+          iconWidth={CommonSizes.Icon_12.width}
           buttonStyle={styles.leftbuttonStyle}
         />
         <SocialButton
           Icon={Heart}
-          iconHeight={vs(12)}
-          iconWidth={s(12)}
+          iconHeight={CommonSizes.Icon_12.height}
+          iconWidth={CommonSizes.Icon_12.width}
           iconColor={Colors.Primary}
           buttonStyle={styles.leftbuttonStyle}
         />
@@ -95,8 +95,8 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.Primary,
   },
   leftbuttonStyle: {
-    height: vs(22),
-    width: s(22),
+    height: CommonSizes.Icon_22.height,
+    width: CommonSizes.Icon_22.width,
     alignSelf: 'center',
     // backgroundColor: Colors.Primary,
   },
