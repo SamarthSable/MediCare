@@ -1,7 +1,12 @@
 import { StyleSheet } from 'react-native';
 import { ms, vs } from 'react-native-size-matters';
 import { FONTS } from '../../constants/Fonts';
-import { Colors, Radius, Spacing } from '../../constants/GloablStyle';
+import {
+  Colors,
+  FontSizes,
+  Radius,
+  Spacing,
+} from '../../constants/GloablStyle';
 
 const Styles = StyleSheet.create({
   container: {
@@ -53,6 +58,16 @@ const Styles = StyleSheet.create({
     width: 60,
     height: 60,
     borderRadius: 30,
+  },
+  emptyList: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: vs(40),
+  },
+
+  emptyListText: {
+    fontSize: FontSizes.inputTitle,
+    color: Colors.Text_Secondary,
   },
 });
 

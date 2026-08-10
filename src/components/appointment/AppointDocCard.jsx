@@ -59,6 +59,14 @@ export default function AppointDocCard({ doctor, appointment, varient }) {
             text="Re-Book"
             buttonStyle={styles.reBookButton}
             textStyle={styles.reBookText}
+            onPress={() =>
+              navigation.navigate('Home', {
+                screen: 'Doctors',
+                params: {
+                  doctor,
+                },
+              })
+            }
           />
 
           <CustomButton

@@ -9,12 +9,12 @@ import {
   ScrollView,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { ms, s, vs } from 'react-native-size-matters';
+import { ms, vs } from 'react-native-size-matters';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import Header from '../../components/common/Header';
 import CustomButton from '../../components/common/CustomButton';
 import { FONTS } from '../../constants/Fonts';
-import { Colors, FontSizes } from '../../constants/GloablStyle';
+import { Colors, FontSizes, Radius } from '../../constants/GloablStyle';
 import { useDispatch } from 'react-redux';
 import { cancelAppointmentThunk } from '../../redux/thunks/appointmentThunk';
 import { showSnackbar } from '../../redux/slices/snackbarSlice';
@@ -165,7 +165,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: vs(7),
     paddingHorizontal: ms(8),
-    borderRadius: ms(22),
+    borderRadius: Radius.xl,
   },
 
   selectedContainer: {

@@ -44,12 +44,12 @@ export const fontWeights = {
   bold: 700,
 };
 
-// Line heights (ms-based) — only values reused 3+ places across the project
+// Line heights
 export const LineHeights = {
   lg: ms(22),
 };
 
-// Horizontal spacing (ms-based)
+// Horizontal spacing
 export const Spacing = {
   xxs: ms(4),
   xs: ms(6),
@@ -64,7 +64,7 @@ export const Spacing = {
   jumbo: ms(30),
 };
 
-// Vertical spacing (vs-based)
+// Vertical spacing
 export const VerticalSpacing = {
   xxs: vs(2),
   xs: vs(4),
@@ -77,7 +77,7 @@ export const VerticalSpacing = {
   huge: vs(30),
 };
 
-// Border radius (ms-based)
+// Border radius
 export const Radius = {
   xs: ms(14),
   sm: ms(16),
@@ -90,7 +90,7 @@ export const Radius = {
   giant: ms(30),
 };
 
-// Commonly reused icon sizes (preserved with their original scale functions)
+//  icon sizes
 export const CommonSizes = {
   Icon_12: { height: vs(12), width: s(12) },
   Icon_14: { height: vs(14), width: s(14) },

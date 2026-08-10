@@ -158,6 +158,11 @@ export default function HomeScreen() {
           <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
         }
         ListHeaderComponent={<ScheduleCard />}
+        ListEmptyComponent={
+          <View style={Styles.emptyList}>
+            <Text style={Styles.emptyListText}>No doctors found</Text>
+          </View>
+        }
         showsVerticalScrollIndicator={false}
       />
     </SafeAreaView>

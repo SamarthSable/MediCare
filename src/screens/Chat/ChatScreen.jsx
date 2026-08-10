@@ -79,7 +79,7 @@ export default function ChatScreen() {
     const newMessage = {
       id: Date.now().toString(),
       type: 'text',
-      sender: 'user',
+      sender: 'doctor',
       message,
       time: '10:00',
     };

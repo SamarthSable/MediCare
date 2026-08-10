@@ -40,6 +40,7 @@ export default function ScheduleScreen() {
   }, [appointments, doctor.id, selectedDate]);
 
   // Checks For past slots to disable Booking
+  // Converts the displayed AM/PM time into a Date so past slots can be disabled for the selected day.
   const isPastSlot = time => {
     const [timePart, meridian] = time.split(' ');
     let [hours, minutes] = timePart.split(':').map(Number);
@@ -55,6 +56,7 @@ export default function ScheduleScreen() {
   for (let i = -2; i <= 3; i++) {
     dates.push(dayjs(selectedDate).add(i, 'day'));
   }
+
   const [selectedTime, setSelectedTime] = useState('10:00 AM');
 
   const timeSlots = [
@@ -87,7 +89,7 @@ export default function ScheduleScreen() {
     if (!fullName || fullName.trim().length < 3) {
       dispatch(
         showSnackbar({
-          message: 'Please enter your full name (minimum 3 characters).',
+          message: 'Please enter your full name .',
           type: 'warning',
         }),
       );

@@ -164,7 +164,7 @@ export default function ScheduleCard() {
           return false;
         }
 
-        // If selected day is today, ignore past times
+        // If selected day is today ignore past times
         if (selectedDate === today) {
           return convertTimeToMinutes(item.selectedTime) >= currentMinutes;
         }

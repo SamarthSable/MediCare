@@ -48,11 +48,41 @@ export default function CalanderCard({ doctor }) {
           hideExtraDays
           firstDay={1}
           enableSwipeMonths
-          onDayPress={day => {
-            navigation.navigate('Schedule', {
-              selectedDate: day.dateString,
-              doctor: doctor,
-            });
+          dayComponent={({ date, state }) => {
+            const isDisabled = state === 'disabled';
+            const isSelected = date.dateString === selectedDate;
+
+            // Past/disabled dates are rendered as a normal View.
+            // This removes the TouchableOpacity press/opacity effect.
+            if (isDisabled) {
+              return (
+                <View style={styles.day}>
+                  <Text style={styles.disabledDayText}>{date.day}</Text>
+                </View>
+              );
+            }
+
+            // Today and future dates remain pressable.
+            return (
+              <TouchableOpacity
+                activeOpacity={0.7}
+                onPress={() => {
+                  setSelectedDate(date.dateString);
+
+                  navigation.navigate('Schedule', {
+                    selectedDate: date.dateString,
+                    doctor,
+                  });
+                }}
+                style={[styles.day, isSelected && styles.selectedDay]}
+              >
+                <Text
+                  style={[styles.dayText, isSelected && styles.selectedDayText]}
+                >
+                  {date.day}
+                </Text>
+              </TouchableOpacity>
+            );
           }}
           markedDates={{
             [selectedDate]: {
@@ -62,14 +92,11 @@ export default function CalanderCard({ doctor }) {
           }}
           theme={{
             calendarBackground: Colors.White,
-
             todayTextColor: Colors.Primary,
             selectedDayBackgroundColor: Colors.Primary,
             selectedDayTextColor: Colors.White,
-
             textDayFontSize: FontSizes.Small,
             textDayFontFamily: FONTS.MEDIUM,
-
             textDisabledColor: Colors.disable,
 
             'stylesheet.calendar.main': {
@@ -147,5 +174,32 @@ const styles = StyleSheet.create({
 
   calendar: {
     borderRadius: ms(25),
+  },
+  day: {
+    width: ms(32),
+    height: ms(32),
+    borderRadius: ms(16),
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+
+  selectedDay: {
+    backgroundColor: Colors.Primary,
+  },
+
+  dayText: {
+    color: Colors.Text_Primary,
+    fontSize: FontSizes.Small,
+    fontFamily: FONTS.MEDIUM,
+  },
+
+  selectedDayText: {
+    color: Colors.White,
+  },
+
+  disabledDayText: {
+    color: Colors.disable,
+    fontSize: FontSizes.Small,
+    fontFamily: FONTS.MEDIUM,
   },
 });

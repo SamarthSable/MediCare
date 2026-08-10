@@ -27,12 +27,11 @@ export const loginUser = async (email, password) => {
   const expiresAt = Date.now() + 60 * 60 * 1000;
   // expires after 1 hour
 
-  await AsyncStorage.setItem('token', token);
-
-  await AsyncStorage.setItem('expiresAt', JSON.stringify(expiresAt));
-
-  await AsyncStorage.setItem('user', JSON.stringify(user));
-
+  await AsyncStorage.multiSet([
+    ['token', token],
+    ['expiresAt', String(expiresAt)],
+    ['user', JSON.stringify(user)],
+  ]);
   return {
     token,
     user,
@@ -57,9 +56,11 @@ export const signupUser = async data => {
   const token = String(uuid.v4());
   const expiresAt = Date.now() + 60 * 60 * 1000;
 
-  await AsyncStorage.setItem('expiresAt', JSON.stringify(expiresAt));
-  await AsyncStorage.setItem('token', token);
-  await AsyncStorage.setItem('user', JSON.stringify(user));
+  await AsyncStorage.multiSet([
+    ['expiresAt', JSON.stringify(expiresAt)],
+    ['token', token],
+    ['user', JSON.stringify(user)],
+  ]);
 
   return {
     token,
@@ -92,9 +93,7 @@ export const restoreSession = async () => {
 
 // Logout
 export const logoutUser = async () => {
-  await AsyncStorage.removeItem('token');
-  await AsyncStorage.removeItem('user');
-  await AsyncStorage.removeItem('expiresAt');
+  await AsyncStorage.multiRemove(['token', 'user', 'expiresAt']);
 };
 
 //Delete
@@ -107,9 +106,7 @@ export const deleteAccount = async userId => {
     throw new Error('Failed to delete account');
   }
 
-  await AsyncStorage.removeItem('token');
-  await AsyncStorage.removeItem('user');
-  await AsyncStorage.removeItem('expiresAt');
+  await AsyncStorage.multiRemove(['token', 'user', 'expiresAt']);
 
   return true;
 };

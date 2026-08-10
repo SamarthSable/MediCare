@@ -2,7 +2,7 @@ import { View, Text, TouchableOpacity, FlatList } from 'react-native';
 import React, { useCallback, useMemo, useState } from 'react';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useDispatch, useSelector } from 'react-redux';
-import { useFocusEffect } from '@react-navigation/native';
+import { useFocusEffect, useRoute } from '@react-navigation/native';
 import Header from '../../components/common/Header';
 import Heart from '../../assets/svg/Heart.svg';
 import Star from '../../assets/svg/Star.svg';
@@ -22,13 +22,13 @@ import { Colors, CommonSizes } from '../../constants/GloablStyle';
 
 export default function DoctorsScreen() {
   const dispatch = useDispatch();
-
+  const routes = useRoute();
   const { doctors, error } = useSelector(state => state.doctors);
   const { isScheduling } = useSelector(state => state.appointment);
 
   const [filter, setFilter] = useState('Doctor');
   const [activeTab, setActiveTab] = useState('doctors');
-  const [doctorInfo, setDoctorInfo] = useState(null);
+  const [doctorInfo, setDoctorInfo] = useState(null || routes.params?.doctor);
   const filteredDoctors = useMemo(() => {
     switch (filter) {
       case 'Rating':
